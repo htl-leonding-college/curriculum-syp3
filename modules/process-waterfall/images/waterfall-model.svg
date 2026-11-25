@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 482" width="910" height="482" font-family="Helvetica, Arial, sans-serif" fill="#21303F">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#5A6B7D"/></marker></defs>
+<rect x="40" y="30" width="230" height="52" rx="6" fill="#E3ECF8" stroke="#7C93AD" stroke-width="1.2"/>
+<text x="155.0" y="61.6" font-size="16" font-weight="bold" text-anchor="middle">Problem analysis</text>
+<path d="M270,56.0 H344.0 V100" fill="none" stroke="#5A6B7D" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M160,128.0 H80 V84" fill="none" stroke="#5A6B7D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="160" y="102" width="230" height="52" rx="6" fill="#E4F0E4" stroke="#8FB08F" stroke-width="1.2"/>
+<text x="275.0" y="133.6" font-size="16" font-weight="bold" text-anchor="middle">Requirements definition</text>
+<path d="M390,128.0 H464.0 V172" fill="none" stroke="#5A6B7D" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M280,200.0 H200 V156" fill="none" stroke="#5A6B7D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="280" y="174" width="230" height="52" rx="6" fill="#FAF0D9" stroke="#C9AE6E" stroke-width="1.2"/>
+<text x="395.0" y="205.6" font-size="16" font-weight="bold" text-anchor="middle">Design</text>
+<path d="M510,200.0 H584.0 V244" fill="none" stroke="#5A6B7D" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M400,272.0 H320 V228" fill="none" stroke="#5A6B7D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="400" y="246" width="230" height="52" rx="6" fill="#F9E6DC" stroke="#C98F6E" stroke-width="1.2"/>
+<text x="515.0" y="277.6" font-size="16" font-weight="bold" text-anchor="middle">Implementation</text>
+<path d="M630,272.0 H704.0 V316" fill="none" stroke="#5A6B7D" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M520,344.0 H440 V300" fill="none" stroke="#5A6B7D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="520" y="318" width="230" height="52" rx="6" fill="#ECE6F7" stroke="#9C8FB8" stroke-width="1.2"/>
+<text x="635.0" y="349.6" font-size="16" font-weight="bold" text-anchor="middle">Test</text>
+<path d="M750,344.0 H824.0 V388" fill="none" stroke="#5A6B7D" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M640,416.0 H560 V372" fill="none" stroke="#5A6B7D" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="640" y="390" width="230" height="52" rx="6" fill="#E0F2F1" stroke="#6FA8A3" stroke-width="1.2"/>
+<text x="755.0" y="421.6" font-size="16" font-weight="bold" text-anchor="middle">Deployment &amp; maintenance</text>
+<text x="40" y="474" font-size="12" text-anchor="start" fill="#5A6B7D">solid: hand over to the next phase · dashed: feedback to the previous phase</text>
+</svg>

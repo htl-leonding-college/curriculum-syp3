@@ -1,0 +1,113 @@
+= Waterfall and the V-model — questions
+:topic-id: process-waterfall
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Name the phases of the waterfall model and say how one phase hands over to the next
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Problem analysis, requirements definition, design, implementation, test,
+deployment and maintenance — run once, one after the other, over the whole
+project.
+
+Each phase ends with a result, usually a document, and the next phase starts
+from it: the design starts from the requirements definition, the implementation
+from the design. Feedback is possible, but only back to the previous phase and
+only when the current phase is finished. An error in the requirements that shows
+up in the test therefore travels back through several phases, which is why late
+errors are the expensive ones in this model.
+
+Points the answer must contain:
+
+* The six phases in order
+* Each phase hands a result to the next
+* Feedback goes back one phase at a time
+* Errors found late are expensive
+====
+
+== Explain the V-model: which test level checks which level on the left?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+The V-model folds the waterfall at the implementation. Each level where the
+system is specified or designed has a test level that checks it:
+
+[cols="1,1",options="header"]
+|===
+|Specified in |Tested in
+
+|requirements definition |acceptance test
+|architectural design |system test
+|detailed design |integration test
+|module implementation |module test
+|===
+
+The point is not the shape but the pairing: when a level on the left is written,
+the test on the right is planned at the same time. The acceptance test is
+written with the requirements, not after the code.
+
+Points the answer must contain:
+
+* The four pairs
+* Tests are planned when the matching level on the left is written
+====
+
+== What is the difference between validation and verification?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+Verification asks "are we doing things right?" and checks the product against
+its specification. Validation asks "are we doing the right things?" and checks
+it against the client's actual need.
+
+A system can pass every verification and fail validation — it does exactly what
+the Pflichtenheft says, and the Pflichtenheft describes the wrong system. In the
+V-model only the acceptance test with the client validates; module, integration
+and system test verify.
+
+Points the answer must contain:
+
+* Verification: against the specification
+* Validation: against the real need of the client
+* Passing verification does not imply passing validation
+====
+
+== When does a sequential model fit, and what is its main risk?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+It fits when the requirements are known and stable, when an external body checks
+documents (medical devices, rail, public administration), or when a fixed price
+is agreed for a fixed scope. In those cases a long loop wastes little, and the
+documents the model produces are needed anyway.
+
+The main risk is the length of the loop: the client sees the working system for
+the first time at the acceptance test, often months after the requirements were
+written. If the requirements were wrong, everything built on them has to be
+redone.
+
+Points the answer must contain:
+
+* Stable, completely describable requirements, or documents required externally
+* Risk: feedback from the client comes very late
+====

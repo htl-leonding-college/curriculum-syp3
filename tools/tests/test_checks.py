@@ -277,6 +277,20 @@ def test_images_unclear_is_accepted(repo: Repo) -> None:
     assert repo.run("images") == []
 
 
+def test_images_quoted_without_source(repo: Repo) -> None:
+    repo.write_model([topic("course-overview", kind="theorie", lesson=1), ready("git-basics")])
+    block = IMAGE_BLOCK.replace(".Kanban board", ".Kanban board (quoted)")
+    repo.write_module("git-basics", index=GOOD_INDEX + block, questions=GOOD_QUESTIONS)
+    assert "'quoted' verlangt die Quelle" in repo.messages("images")
+
+
+def test_images_quoted_with_source(repo: Repo) -> None:
+    repo.write_model([topic("course-overview", kind="theorie", lesson=1), ready("git-basics")])
+    block = IMAGE_BLOCK.replace(".Kanban board", ".Kanban board (quoted: Agile Velocity)")
+    repo.write_module("git-basics", index=GOOD_INDEX + block, questions=GOOD_QUESTIONS)
+    assert repo.run("images") == []
+
+
 # --- 9 Modulskelett -------------------------------------------------------
 def test_skeleton_missing_exercises(repo: Repo) -> None:
     repo.write_model([topic("course-overview", kind="theorie", lesson=1), ready("git-basics")])

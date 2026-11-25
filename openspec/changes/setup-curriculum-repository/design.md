@@ -601,6 +601,16 @@ image::scrum-framework.png[Scrum framework,600]
 image::kanban.png[Kanban board,600]
 ```
 
+*Nachtrag 2026-11-25:* vierte Klasse `quoted` für fremde Bilder, die im Text
+besprochen werden (Zitat, § 42f UrhG). Pflicht ist die Quelle; dekorative fremde
+Bilder kommen nicht auf die Site, nur in den Moodle-Kurs (`define-syp3-curriculum`,
+D12).
+
+```adoc
+.Building a user story, step 1 (quoted: Agile Velocity, https://…)
+image::user-story-1.png[Building a user story,600]
+```
+
 *Begründung für die Erfassung zum Zeitpunkt des Einfügens:* Herkunft ist der einzige
 Bestandteil, der sich nachträglich nicht beschaffen lässt. Bei 48 Modulen und
 größenordnungsmäßig 100 Bildern ist in zwei Jahren nicht mehr feststellbar, welches PNG

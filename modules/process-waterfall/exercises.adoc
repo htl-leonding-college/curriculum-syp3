@@ -1,0 +1,64 @@
+= Waterfall and the V-model — exercises
+:topic-id: process-waterfall
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Follow an error back up the waterfall
+
+kind: drill
+
+A school library system is built by the waterfall model. In the test phase it
+turns out that pupils can borrow at most three books — the librarian meant three
+books *per subject*. List every phase and every document that has to change,
+in order.
+
+.Solution
+[%collapsible]
+====
+Requirements definition (the rule is wrong), design (the data model has no
+subject per loan limit), implementation (the check), test (the test cases were
+written against the wrong rule). Four phases for one sentence — which is the
+cost of the long loop. With a short loop the librarian would have seen the rule
+in the first increment.
+====
+
+== Pair the levels of the V-model
+
+kind: drill
+
+For a museum ticket system, write one concrete test for each test level of the
+V-model and name the level on the left it checks.
+
+.Solution
+[%collapsible]
+====
+Module test: the price calculation returns the reduced price for a pupil
+(detailed design). Integration test: the booking module reserves a guided-tour slot
+through the scheduling module (detailed design, interfaces). System test: a booking from
+slot selection to printed ticket works end to end (architectural design and
+requirements). Acceptance test: the front desk sells tickets for one day
+with the system (requirements definition, validated against the real need).
+====
+
+== Validation or verification?
+
+kind: drill
+
+Decide for each: (a) a unit test passes, (b) the client watches a demo and says
+"that is not how we work", (c) a reviewer checks the code against the design,
+(d) a pilot user works with the system for a week.
+
+.Solution
+[%collapsible]
+====
+(a) and (c) verify — they compare against a specification. (b) and (d) validate —
+they compare against the real need. (b) is a failed validation that no amount of
+verification would have found.
+====

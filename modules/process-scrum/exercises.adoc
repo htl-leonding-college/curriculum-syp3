@@ -1,0 +1,86 @@
+= Scrum in outline — exercises
+:topic-id: process-scrum
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== A product backlog for a bicycle rental
+
+kind: drill
+
+A bicycle rental wants software. The roles are customer, counter staff, workshop
+and owner. Collect at least two wishes per role as a mind map, write them as
+user stories, mark each as must have or should have, and estimate them in story
+points.
+
+.Solution
+[%collapsible]
+====
+Typical must haves: "As counter staff I want to rent out a bike to a customer",
+"As counter staff I want to take a bike back and calculate the price", "As the
+workshop I want to mark a bike as under repair". Typical should haves: "As the
+owner I want the revenue per month", "As a customer I want to reserve a bike
+online". The estimates matter less than the discussion: if two members give 2
+and 13 for the same story, they understood it differently — that is what the
+estimate is for.
+====
+
+== From story to tasks to board
+
+kind: drill
+
+Take "As counter staff I want to take a bike back and calculate the price".
+Break it into tasks, draw a sprint backlog with three columns and place the tasks
+as they might stand in the middle of the sprint.
+
+.Solution
+[%collapsible]
+====
+Tasks, for example: extend the domain model by return time, price calculation
+by hours started, input form for the return, check that the bike was rented,
+receipt. In the middle of a sprint the domain model is usually done, the
+calculation in progress, the form and the receipt open — the order follows the
+dependencies.
+====
+
+== Repair three user stories with INVEST
+
+kind: drill
+
+What is wrong with each, and how would you rewrite it?
+
+. "As a user I want the system to be fast."
+. "As a developer I want to create the table `rental`."
+. "As the owner I want the whole accounting in the system."
+
+.Solution
+[%collapsible]
+====
+. Not testable: "fast" has no measure. As a constraint: "the list of bikes
+  opens in under one second".
+. Not valuable for the customer — it is a task, not a story. It belongs into the
+  sprint backlog under a story such as "rent out a bike".
+. Not small and not estimable — it is an epic. Split it into "revenue per
+  month", "open invoices", "export for the tax adviser".
+====
+
+== Acceptance criteria or definition of done?
+
+kind: drill
+
+Sort: (a) all tests pass, (b) a bike under repair cannot be rented, (c) the code
+was reviewed, (d) the price is rounded to whole euros, (e) the feature was shown
+in the review.
+
+.Solution
+[%collapsible]
+====
+Acceptance criteria of one story: (b) and (d). Definition of done, valid for
+every story: (a), (c) and (e).
+====

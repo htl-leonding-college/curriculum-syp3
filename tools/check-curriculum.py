@@ -472,6 +472,18 @@ def check_images(model: Curriculum) -> list[Finding]:
                         line=image.line,
                     )
                 )
+            if image.provenance == "quoted" and not image.provenance_detail.strip():
+                findings.append(
+                    Finding(
+                        check="images",
+                        message=(
+                            f"Bild '{image.target}': 'quoted' verlangt die Quelle "
+                            "(Urheber, Werk oder Adresse)"
+                        ),
+                        path=path,
+                        line=image.line,
+                    )
+                )
     return findings
 
 

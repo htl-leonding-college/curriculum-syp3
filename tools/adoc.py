@@ -19,11 +19,11 @@ OUTCOME_RE = re.compile(r"^\*+\s*\[\[([A-Za-z0-9_-]+)\]\]\s*(.*?)\s*$")
 COVERS_RE = re.compile(r"^covers:\s*(.+?)\s*$", re.IGNORECASE)
 COLLAPSIBLE_RE = re.compile(r"^\[%collapsible[^\]]*\]\s*$")
 DELIMITER_RE = re.compile(r"^(-{4,}|\.{4,}|={4,}|\*{4,})$")
-PROVENANCE_RE = re.compile(r"\((own|free|unclear)(?::\s*(.*?))?\)\s*$")
+PROVENANCE_RE = re.compile(r"\((own|free|quoted|unclear)(?::\s*(.*?))?\)\s*$")
 URL_RE = re.compile(r"https?://\S+")
 
 #: Herkunftsklassen eines Bildes (P11).
-PROVENANCE_CLASSES = ("own", "free", "unclear")
+PROVENANCE_CLASSES = ("own", "free", "quoted", "unclear")
 
 
 @dataclass(frozen=True)

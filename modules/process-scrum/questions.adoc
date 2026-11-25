@@ -1,0 +1,154 @@
+= Scrum in outline — questions
+:topic-id: process-scrum
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== State the four values of the Agile Manifesto. What distinguishes agile from sequential models?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Individuals and interactions over processes and tools; working software over
+comprehensive documentation; customer collaboration over contract negotiation;
+responding to change over following a plan. The items on the right keep their
+value — the ones on the left are valued more.
+
+A sequential model specifies the whole system first and then builds it. An agile
+model specifies while it builds, in short cycles, and shows the customer working
+software after each one. The difference is the length of the loop: errors in the
+requirements show up after weeks instead of months.
+
+Points the answer must contain:
+
+* The four values, each as "A over B"
+* Agile: specified during implementation, short cycles, working software early
+====
+
+== How does Extreme Programming relate to Scrum?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Both are agile models. Scrum organises the work — roles, sprint, backlogs,
+meetings — and says nothing about how code is written. XP prescribes engineering
+practices: user stories, small releases, acceptance tests by the customer, pair
+programming, test-first development.
+
+That is why they are combined: many Scrum teams use XP practices inside their
+sprints.
+
+Points the answer must contain:
+
+* Scrum: organisation of the work
+* XP: engineering practices
+* They are combined, not alternatives
+====
+
+== Describe the Scrum flow and the three roles
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+Product backlog -> sprint backlog -> sprint (fixed length, originally 30 days,
+with a daily scrum every 24 hours) -> increment, working software that could be
+shipped.
+
+[cols="1,2",options="header"]
+|===
+|Role |Responsible for
+
+|Product owner |the content: owns and orders the product backlog, accepts results
+|Scrum master |the process: removes obstacles, keeps the rules
+|Team members |the work: build the increment, organise themselves
+|===
+
+Points the answer must contain:
+
+* The four stations of the flow, sprint with fixed length and daily cycle
+* Product owner — content, Scrum master — process, team — work
+====
+
+== How does a product backlog come about, and what are story points?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+First the requirements are collected per role (for example as a mind map), then
+each becomes a user story. The stories get a priority and are ordered, so the
+backlog splits into must have and should have. Then the team estimates each
+story.
+
+Story points are a relative measure: a story of 5 is about as much work as a 2
+and a 3 together. Only a fixed set of values is used (0, 0.5, 1, 2, 3, 5, 8, 13,
+20, 100), because the gaps grow with the size, just as the uncertainty does.
+They are not hours; only the team's velocity — points per sprint — turns them
+into a forecast.
+
+Points the answer must contain:
+
+* Collect, write as stories, prioritise, estimate
+* Story points are relative, from a fixed scale, not hours
+====
+
+== How does a story get from the product backlog to "done" in a sprint?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+In sprint planning the team takes the top stories into the sprint backlog and
+breaks each into tasks — "register new customers" becomes domain model, input
+form, controller, e-mail validation, password generation. On the task board the
+tasks move from open to in progress to done. The burndown chart shows the open
+work day by day against an ideal line, so a sprint that falls behind is visible
+long before its end.
+
+Points the answer must contain:
+
+* Stories are broken into tasks in sprint planning
+* Task board with open, in progress, done
+* Burndown chart: remaining work per day against the ideal
+====
+
+== Write a good user story and place it in the levels of detail
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+Template: As a <role> I want <goal> so that <reason>. For example: "As a
+warehouse manager I want to book incoming goods so that the stock is correct."
+
+Acceptance criteria bound it, written before the sprint: "the stock of the
+product rises by the booked quantity", "a booking without supplier is rejected".
+
+INVEST checks it: independent, negotiable, valuable, estimable, small, testable.
+
+In the levels of detail it sits between the epic above it ("stock management")
+and the tasks below it (form, booking logic, test). A story that does not fit
+into one sprint is an epic and has to be split.
+
+Points the answer must contain:
+
+* Template with role, goal and reason
+* Acceptance criteria, written before the sprint
+* INVEST
+* Theme > epic > user story > task
+====

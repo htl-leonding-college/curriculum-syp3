@@ -203,7 +203,9 @@ bleiben stabil.
 == Quellen und Rechte
 
 Bilder tragen beim Einfügen ihre Herkunft: `own`, `free` (mit Lizenzname und
-Quelladresse) oder `unclear`. Der Job `rights-check` meldet `unclear` sichtbar,
+Quelladresse), `quoted` (Zitat mit Quelle, nur für Bilder, die im Text besprochen
+werden) oder `unclear`. Dekorative fremde Bilder kommen nicht auf die Site, sondern
+nur in den Moodle-Kurs. Der Job `rights-check` meldet `unclear` sichtbar,
 verhindert die Veröffentlichung aber nicht.
 
 Das Manz-Schulbuch bleibt inhaltliche Quelle. Übernommen werden nur Inhalte in

@@ -1,0 +1,200 @@
+= Waterfall and the V-model
+:topic-id: process-waterfall
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Name the phases of the waterfall model and describe how a phase hands over to the next
+* [[lo-2]] Explain the V-model: which test level checks which specification or design level
+* [[lo-3]] Distinguish validation from verification
+* [[lo-4]] Judge when a sequential model fits a project and name its main risk
+
+== Kinds of process models
+
+Process models (Vorgehensmodelle) fall into three families. They run the same
+phases — analysis, design, implementation, test — and differ in how often they
+run them.
+
+.Kinds of process models — the same phases, run once, a few times, or continuously (own)
+image::kinds-of-process-models.svg["Waterfall model runs analysis, design, implementation and test once; iterative processes such as RUP and OEP run them a few times; XP runs them in many tiny steps",800]
+
+[cols="1,2,2",options="header"]
+|===
+|Family |Examples |One pass covers
+
+|basic (sequential) process models
+|waterfall model, V-model
+|the whole project
+
+|iterative process models
+|Rational Unified Process (RUP), Object Engineering Process (OEP)
+|a part of the system, a few times
+
+|agile process models
+|Extreme Programming (XP), Scrum
+|a small piece, every few days or weeks
+|===
+
+This lesson covers the first family; module `process-scrum` covers the agile one.
+
+== The waterfall model
+
+The waterfall model (Wasserfallmodell) runs the phases one after the other. Each
+phase ends with a document, and the next phase starts from that document.
+
+.Waterfall model — each phase hands its result down; feedback goes back one step only (own)
+image::waterfall-model.svg["Six phases as a staircase: problem analysis, requirements definition, design, implementation, test, deployment and maintenance; solid arrows lead down to the next phase, dashed arrows lead back to the previous one",760]
+
+[cols="1,2",options="header"]
+|===
+|Phase |Result
+
+|Problem analysis (Problemanalyse)
+|the problem and the initial situation are understood
+
+|Requirements definition (Anforderungsdefinition)
+|what the system must do — in this course: the Pflichtenheft
+
+|Design (Entwurf)
+|how the system is built: architecture, modules, interfaces
+
+|Implementation (Implementierung)
+|code that follows the design
+
+|Test
+|evidence that the code meets the requirements
+
+|Deployment and maintenance (Einsatz und Wartung)
+|the system in use, errors fixed, small changes made
+|===
+
+The dashed arrows matter. Even the classic waterfall allows going back — but
+only one step, and only at the end of a phase. A wrong requirement discovered
+during test has to travel back through design and implementation before it is
+fixed. That is why errors found late are expensive.
+
+== The V-model
+
+The V-model folds the waterfall at the implementation. Every level on the left,
+where the system is specified and designed, has a partner on the right, where it
+is tested.
+
+.V-model — each design level on the left is checked by a test level on the right (own)
+image::v-model.svg["V-shaped diagram: requirements definition, architectural design, detailed design and module implementation on the left going down; module test, integration test, system test and acceptance test on the right going up; dashed arrows connect each pair",760]
+
+[cols="1,1,2",options="header"]
+|===
+|Left: specified in |Right: tested in |The test asks
+
+|Requirements definition
+|Acceptance test
+|Does the client accept the system?
+
+|Architectural design
+|System test
+|Does the whole system do what the requirements say?
+
+|Detailed design
+|Integration test
+|Do the modules work together through their interfaces?
+
+|Module implementation
+|Module test
+|Does each module do what its design says?
+|===
+
+The gain over the plain waterfall: the tests are planned at the time the level
+on the left is written. The acceptance test is written together with the
+requirements, not after the code.
+
+== Validation and verification
+
+[cols="1,2,2",options="header"]
+|===
+| |Question |Checked against
+
+|Validation (Validierung)
+|"Are we doing the right things?"
+|the client's actual need
+
+|Verification (Verifizierung)
+|"Are we doing things right?"
+|the specification
+|===
+
+A system can pass every verification and still fail validation: it does exactly
+what the Pflichtenheft says, and the Pflichtenheft describes the wrong system.
+Only the acceptance test with the client validates; all other test levels
+verify.
+
+== When a sequential model fits
+
+* The requirements are known, stable and can be written down completely.
+* Being wrong is expensive or dangerous, and an external body checks documents
+  (medical devices, rail, public administration).
+* The contract is a fixed price for a fixed scope.
+
+Its main risk is the long loop: the client sees the system for the first time at
+the acceptance test, months after the requirements were written.
+
+== Decisions
+
+* Waterfall and V-model are taught in outline, for the vocabulary that the
+  diploma thesis and the job expect — not as the way the project is run.
+* The V-model is taught mainly for one idea: every specification has a test
+  level that checks it. Spec-driven development keeps that idea with a much
+  shorter loop.
+* The spiral model (Boehm) is left out.
+
+== Pitfalls
+
+* Believing the waterfall forbids going back. It allows it, one step at a time,
+  and makes it expensive.
+* Calling every test "validation". Only the check against the client's real need
+  is validation.
+* Drawing the V-model with a test level but no partner on the left. Each test
+  needs something written down to test against.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Vorgehensmodell
+|process model
+
+|Wasserfallmodell
+|waterfall model
+
+|Problemanalyse, Anforderungsdefinition, Entwurf
+|problem analysis, requirements definition, design
+
+|Implementierung, Einsatz und Wartung
+|implementation, deployment and maintenance
+
+|Grobentwurf, Feinentwurf
+|architectural design, detailed design
+
+|Modul-, Integrations-, System-, Abnahmetest
+|module, integration, system, acceptance test
+
+|Validierung, Verifizierung
+|validation, verification
+|===
+
+== Further reading
+
+* Module `process-models-overview` — the three tempos of one pattern
+* Module `process-scrum` — the agile family
+* Module `governance-acceptance` — the acceptance test from the client's side

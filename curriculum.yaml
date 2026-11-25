@@ -306,6 +306,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [process-models-overview]
+    status: ready
 
   - id: process-scrum
     title: Scrum in outline
@@ -317,6 +318,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [process-waterfall]
+    status: ready
 
   - id: uml-overview
     title: UML diagram types and when to use them
