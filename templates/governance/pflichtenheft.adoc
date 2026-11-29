@@ -86,12 +86,19 @@ quantifizierbar — sonst ist das Ausmaß der Zielerreichung später nicht prüf
 |1
 |===
 
+Nutzenrelevante Ziele beschreiben die Wirkung (Outcome) mit dem Nutzen
+(Benefit) in Klammern, Systemziele das, was das System leisten muss. Die
+Liefergegenstände (Outputs) selbst stehen nicht hier, sondern als Anforderungen
+in Kapitel 4.
+
 == 4. Anforderungen (Soll-Zustand) / Requirements (target state)
 
 Die Anforderungen sind *nummeriert*. Die Nummer macht sie referenzierbar: ein
 Testfall, ein Review-Kommentar und das Abnahmeprotokoll zeigen auf dieselbe
 Nummer und meinen denselben Satz. Jede Anforderung lässt sich auf ein Ziel aus
 Kapitel 3 zurückführen; eine, bei der das nicht geht, ist jemandes Privatwunsch.
+Die Anforderungen sind die Outputs des Projekts, die Ziele die Wirkung, zu der
+sie führen sollen.
 
 === 4.1 Anforderungen an die Applikation / Application requirements
 

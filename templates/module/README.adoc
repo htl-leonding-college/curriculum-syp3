@@ -187,12 +187,12 @@ Option.
 
 == Sprache
 
-Modultext auf Englisch, auch die Fachbegriffe: *outcome goal*, nicht
+Modultext auf Englisch, auch die Fachbegriffe: *result goal*, nicht
 *Ergebnisziel*. Die deutschen Begriffe stehen als Paare im Abschnitt
 `Terminology` am Ende des Moduls. Im Text erlaubt sind nur:
 
 * der deutsche Begriff in Klammern nach dem englischen, bei der ersten
-  Verwendung im Fließtext oder in einer Tabellenzeile: `*outcome goal*
+  Verwendung im Fließtext oder in einer Tabellenzeile: `*result goal*
   (Ergebnisziel)`. In Theoriemodulen *erwünscht* bei jedem Fachbegriff, dem die
   Klasse auf Deutsch begegnet (Formulare, Buch, Prüfung); in
   Technologiemodulen nur, wo nötig. Nicht bei Lehnwörtern (stakeholder,

@@ -132,7 +132,8 @@ all:
 |what is to be done, as an overview
 
 |Nutzen / benefit
-|what the organisation gains when the project is done
+|the measurable improvement the organisation gains — and the dis-benefits,
+ the negative consequences somebody will bear (see `governance-stakeholders-goals`)
 
 |Konsequenzen bei Nichtdurchführung / consequences of not doing it
 |what happens if nobody does it — the honest test of the benefit
@@ -171,12 +172,13 @@ they will be implemented. The Manz textbook lists fourteen parts:
 
 |Projektergebnis / project result
 |the main deliverables in checkable form: what, how well, how much, by when
-|what exists in June and how you recognise it is done
+|the *outputs*: what exists in June and how you recognise it is done
 
 |Projektziele / project goals
 |derived from background and result; quantifiable and achievable — and,
  optionally in the book, the non-goals
-|the goals table with the check for each goal; *non-goals are mandatory here*
+|the goals table with the check for each goal, result goals written as
+ *outcomes* with the benefit in brackets; *non-goals are mandatory here*
 
 |Projektbeschreibung / project description
 |the main tasks with the results expected from each, the quality and the methods
@@ -221,7 +223,9 @@ they will be implemented. The Manz textbook lists fourteen parts:
 
 Three of these carry most of the weight. The *project background* must be
 recognisable to somebody who does not know your solution. The *goals* must be
-checkable by a third party without asking what you meant. The *milestones* must
+checkable by a third party without asking what you meant — and they say what
+changes for the client, not what you build: the result lists the outputs, the
+goals the outcomes they lead to. The *milestones* must
 be results with dates, not activities.
 
 Two parts the book has elsewhere are added in this course, each for a reason:

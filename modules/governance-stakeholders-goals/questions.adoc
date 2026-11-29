@@ -173,7 +173,7 @@ Points the answer must contain:
 * Rewrite it as what a user can then do
 ====
 
-== In which three dimensions is a project goal stated, and what is an outcome goal?
+== In which three dimensions is a project goal stated, and what is a result goal?
 
 covers: lo-4
 
@@ -190,20 +190,23 @@ by the hours that actually exist, which leaves *scope and quality* as the only
 adjustable dimension. A team that refuses to cut scope cuts quality instead,
 quietly, somewhere around March.
 
-An *outcome goal* says what exists at the end and is checked at the acceptance,
-on the product: "members can be enrolled in courses online". A *process goal*
+A *result goal* says what the project achieves for the client, written as an
+outcome with its benefit: "members enrol in courses online instead of at the
+office (benefit: no queue at the start of term)". It is checked through the
+requirements that serve it at the acceptance. A *process goal*
 says how the work is done and is checked during the project, on the way of
 working: "the team meets weekly and records its decisions in the repository".
 
 Both belong in the charter, each marked as what it is. The usual failure is a
 charter full of process goals — meetings, tools, methods — with no statement
-of what will exist in June.
+of what the project is meant to achieve.
 
 Points the answer must contain:
 
 * Scope and quality, schedule, cost — coupled
 * In a school project only scope and quality is really adjustable
-* Outcome goal: the result, checked at the acceptance
+* Result goal: what the project achieves, written as an outcome; checked
+  through its requirements at the acceptance
 * Process goal: the way of working, checked during the project
 ====
 
@@ -305,4 +308,32 @@ Points the answer must contain:
   criterion and an extent
 * The levels: overall goal, goal classes, sub-goals
 * Top-down, bottom-up and mixed, each with its direction
+====
+
+== What are output, outcome and benefit, and how do they shape a project goal?
+
+covers: lo-8
+
+.Answer
+[%collapsible]
+====
+The *output* is what the project delivers — the app. The *outcome* is the change
+that follows when the output is used — trainers record attendance on their
+phones instead of on paper. The *benefit* is the measurable improvement that
+results from it — two hours less administration per week. A consequence that a
+stakeholder sees as negative is a *dis-benefit* (a term from PRINCE2), for
+example the introduction older trainers need.
+
+The output is only a means to an end. That is why a goal is written as an
+outcome with its benefit in brackets, and why the outputs appear as
+requirements, each naming the goal it serves. Outcomes and benefits often only
+become visible after the project has closed, so the acceptance checks the
+outputs.
+
+Points the answer must contain:
+
+* Output: delivered; outcome: the change in use; benefit: measurable improvement
+* Dis-benefit: a negative consequence, to be named like a benefit
+* Goal = outcome (benefit); outputs = requirements tracing to a goal
+* The acceptance checks outputs; benefits often appear after the project
 ====

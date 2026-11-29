@@ -46,8 +46,8 @@ Projektauslöser / Trigger: TODO
 
 == Projektergebnis / Project result
 
-TODO: Welches Ergebnis liegt am Projektende vor? Überprüfbar beschrieben: Was?
-Wie gut? Wie viel? Bis wann?
+TODO: Welches Ergebnis liegt am Projektende vor — die Liefergegenstände
+(Outputs)? Überprüfbar beschrieben: Was? Wie gut? Wie viel? Bis wann?
 
 [cols="1,3",options="header"]
 |===
@@ -61,8 +61,14 @@ Wie gut? Wie viel? Bis wann?
 
 TODO: Abgeleitet aus Projekthintergrund und Projektergebnis. Jedes Ziel prüfbar
 formuliert — woran erkennt ein Außenstehender, dass es erreicht ist? Art: *E* =
-Ergebnisziel (am Produkt geprüft), *V* = Vorgehensziel (an der Arbeitsweise
-geprüft).
+Ergebnisziel, *V* = Vorgehensziel (an der Arbeitsweise geprüft).
+
+Ein Ergebnisziel beschreibt die Wirkung (Outcome) beim Auftraggeber, nicht den
+Liefergegenstand; der Nutzen (Benefit) steht in Klammern dahinter. Beispiel:
+"Trainer erfassen die Anwesenheit am Handy statt auf Papierlisten (Nutzen: rund
+zwei Stunden weniger Verwaltung pro Woche)". Geprüft wird es über die
+Anforderungen, die ihm dienen; die Wirkung selbst zeigt sich oft erst nach
+Projektende.
 
 [cols="1,3,2,1,1",options="header"]
 |===

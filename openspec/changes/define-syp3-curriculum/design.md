@@ -391,6 +391,21 @@ Entscheidung des Lehrenden 2026-11-25.
 - Abschluss: Überleitung zu L19/L20 — Wasserfall und Scrum füllen dieselben Zeilen in
   anderem Takt.
 
+### D15 — Outputs, Outcomes und Benefits
+
+Entscheidung des Lehrenden 2026-11-29. Quelle: PMflex-Projektmanagement-Leitfaden
+(BVA), Abschnitt 2.1.3, übersetzt aus dem PM² Guide der Europäischen Kommission,
+Abschnitt 2.1.3; *dis-benefit* aus PRINCE2.
+
+- Kern in L4 `governance-stakeholders-goals`, mit Verweisen in L6 (Feld Nutzen,
+  Projektergebnis = Outputs), L8 (Zielarten im Pflichtenheft) und L17 (die
+  Abnahme prüft Outputs).
+- Ergebnisziele werden als Wirkung (Outcome) formuliert, der Nutzen steht in
+  Klammern. Outputs sind keine Ziele, sondern Anforderungen, die auf ein Ziel
+  verweisen. Keine eigene Spalte für die Zielart Output/Outcome/Benefit.
+- Ergebnisziel heißt im Text *result goal* statt *outcome goal*, damit
+  *outcome* für die Wirkung frei ist.
+
 ## Jahresrahmen
 
 ```

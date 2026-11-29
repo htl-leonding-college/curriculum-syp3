@@ -114,11 +114,13 @@ handed in, and what is agreed around all of that.
 |3
 |Objectives (Zielsetzung)
 |the goals with priorities, realistic and checkable — benefit goals (nutzenrelevante Ziele), system
- goals, process goals
+ goals, process goals. Benefit goals name the outcome and its benefit; system
+ goals name what the system must provide
 
 |4
 |Requirements (target state)
-|at the application software, at the system platform, and at the supplier
+|at the application software, at the system platform, and at the supplier —
+ the outputs, each tracing back to an objective
 
 |5
 |Volume estimate (Mengengerüst)

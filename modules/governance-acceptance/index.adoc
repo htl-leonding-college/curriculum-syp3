@@ -104,6 +104,14 @@ Each names an action, an observable result and the conditions under which it is
 tried. "On the club's laptop" is not pedantry — it is where the acceptance will
 actually happen, and it is where surprises live.
 
+Every one of these checks an *output*: something the delivered system does. The
+goals in the charter are written as outcomes with their benefit — "trainers
+record attendance on their phones (about two hours less administration per
+week)" — and the benefit usually becomes measurable only months after the
+handover. The acceptance therefore cannot check it. It checks the outputs that
+serve each goal, and a goal counts as covered when its outputs are accepted.
+Whether the benefit arrives is a question for the client after the project.
+
 == Running the acceptance
 
 The session itself has a fixed shape, and it is short when the work has been

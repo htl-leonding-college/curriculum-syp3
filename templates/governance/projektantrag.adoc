@@ -53,7 +53,9 @@ TODO: Was ist zu tun — als Überblick, nicht als Lösung.
 
 == Nutzen / Benefit
 
-TODO: Was gewinnt der Auftraggeber, wenn das Projekt durchgeführt ist?
+TODO: Was gewinnt der Auftraggeber, wenn das Projekt durchgeführt ist —
+möglichst messbar (Benefit)? Welche negativen Folgen trägt jemand
+(Dis-benefit), z. B. Einschulung, Umstellung, Datenschutz?
 
 == Konsequenzen bei Nichtdurchführung / Consequences of not doing it
 

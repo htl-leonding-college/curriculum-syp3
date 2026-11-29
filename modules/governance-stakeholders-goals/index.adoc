@@ -20,13 +20,15 @@ endif::[]
 * [[lo-3]] Distinguish goals from non-goals and explain why non-goals are written
   down
 * [[lo-4]] Name the three dimensions a project goal is measured in, and tell
-  outcome goals from process goals
+  result goals from process goals
 * [[lo-5]] Agree a goal using the four questions: what for, for whom, end
   result, success criteria
 * [[lo-6]] Recognise conflicting, complementary and independent goals, and
   weight sub-goals instead of pretending they are equal
 * [[lo-7]] Explain how a goal hierarchy operationalises the overall goal, and
   build one top-down, bottom-up or with the mixed approach
+* [[lo-8]] Tell outputs, outcomes and benefits apart, and write a goal as an
+  outcome with its benefit
 
 == Stakeholders
 
@@ -143,22 +145,94 @@ This dimension has two halves and both belong in the goal: the *scope* (which
 functions) and the *quality* (how well they have to work — the non-functional
 side, see `sdd-why-specs`).
 
-=== Outcome goals and process goals
+=== Outputs, outcomes and benefits
+
+Project teams tend to put all their effort into what they deliver. But what a
+project delivers is only a means to an end: the real purpose is an effect at the
+client, and that effect is worth something measurable. Three words keep the
+three apart.
+
+.From project to benefit — after PM² and PMflex (own)
+[plantuml,outputs-outcomes-benefits,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "Project" as P #E3ECF8
+rectangle "Output\nwhat is delivered" as O #FAF0D9
+rectangle "Outcome\nwhat changes\nwhen it is used" as C #E4F0E4
+rectangle "Benefit\nthe measurable\nimprovement" as B #E4F0E4
+P --> O : "delivers"
+O --> C : "leads to"
+C --> B : "yields"
+@enduml
+----
 
 [cols="1,2,2",options="header"]
 |===
-| |*Outcome goal* (Ergebnisziel) |*Process goal* (Vorgehensziel)
+| |Means |Attendance app for a sports club
+
+|*Output* (Liefergegenstand)
+|the product or service the project delivers; it brings something new
+|an app in which trainers record attendance
+
+|*Outcome* (Wirkung)
+|the change that follows when the output is used
+|trainers record attendance on their phones instead of on paper lists
+
+|*Benefit* (Nutzen)
+|the measurable improvement that results from the outcome
+|about two hours less administration per week; the grant application is on
+ time because the figures are ready
+
+|*Dis-benefit* (negativer Nutzen)
+|a consequence of the outcome that a stakeholder sees as negative
+|older trainers need an introduction; data protection has to be settled
+|===
+
+The term _dis-benefit_ comes from PRINCE2. It belongs in the charter as much as
+the benefit: whoever bears it is a stakeholder, and an unnamed dis-benefit
+turns up again as resistance at the acceptance.
+
+Two consequences for the charter:
+
+* *A goal is written as an outcome, with its benefit in brackets*: "Trainers
+  record attendance on their phones (benefit: about two hours less
+  administration per week)." A goal that names only an output — "an attendance
+  app" — says what will be built, not why.
+* *Outputs are not goals; they are requirements.* What the system must do is
+  written in the functional specification and later in the specs, and every
+  requirement names the goal it serves. A requirement that serves no goal is
+  somebody's private wish; a goal that no requirement serves will not be
+  reached.
+
+Outcomes and benefits often only become visible after the project has closed.
+The acceptance therefore checks the outputs — see `governance-acceptance`.
+
+=== Result goals and process goals
+
+[cols="1,2,2",options="header"]
+|===
+| |*Result goal* (Ergebnisziel) |*Process goal* (Vorgehensziel)
 
 |Says
-|what exists at the end
+|what the project achieves for the client — written as an outcome
 |how the work gets done on the way there
 
 |Example
-|"members can be enrolled in courses online"
+|"members enrol in courses online instead of at the office (benefit: no
+ queue at the start of term)"
 |"the team meets weekly and keeps decisions in the repository"
 
 |Checked
-|at the acceptance, on the product
+|through the requirements that serve it, at the acceptance; the effect itself
+ in a pilot or after the project
 |during the project, on the way of working
 
 |If it is missing
@@ -168,7 +242,7 @@ side, see `sdd-why-specs`).
 
 Both belong in the charter, marked as what they are. The frequent mistake is a
 charter full of process goals — meetings, tools, methods — with no statement
-of what will exist at the end.
+of what the project is meant to achieve.
 
 === Operationalising goals: the goal hierarchy
 
@@ -333,7 +407,11 @@ scope for *this* project, in *this* year.
 * Goals are written so a third party can check them; unverifiable goals go back
   to the team for rewriting.
 * Every goal states scope and quality, schedule and cost, and is marked as
-  outcome goal or process goal.
+  result goal or process goal.
+* Result goals are written as outcomes with the benefit in brackets; outputs
+  appear as requirements, each tracing back to a goal.
+* Outputs, outcomes and benefits follow PM² and PMflex; the dis-benefit follows
+  PRINCE2.
 * Competing goals are named as competing, with the decision which one wins.
 * Every charter has a non-goals section. An empty one is not accepted — if
   nothing is out of scope, the scope was not thought through.
@@ -346,6 +424,10 @@ scope for *this* project, in *this* year.
 * Goals that measure your effort instead of the result ("we implement a REST
   API"). Nobody outside your team cares how it is built; they care what it does.
 * A charter of pure process goals: much method, no promised result.
+* Goals that are outputs in disguise ("an app for …"). Ask what changes for the
+  client when the app is used — that is the goal.
+* Promising a benefit at the acceptance. It usually appears only months after
+  the handover; the acceptance can check the outputs, not the benefit.
 * Goals written after the fact, matched to what was finished. That is what the
   frozen charter exists to prevent.
 * Non-goals that are secretly plans ("no mobile app *for now*"). Then it is not a
@@ -367,7 +449,13 @@ scope for *this* project, in *this* year.
 |objectives
 
 |Ergebnisziel
-|outcome goal
+|result goal
+
+|Liefergegenstand, Wirkung, Nutzen
+|output, outcome, benefit
+
+|negativer Nutzen
+|dis-benefit
 
 |Vorgehensziel
 |process goal
@@ -435,6 +523,13 @@ scope for *this* project, in *this* year.
 * Template `templates/governance/projektauftrag.adoc` — the goals table you fill
 * Module `governance-weighted-scoring` — how sub-goals get their weights (year 4)
 * Module `governance-acceptance` — where these goals are checked again
+* PMflex Projektmanagement-Leitfaden, Bundesverwaltungsamt, section 2.1.3
+  "Outputs, Outcomes und Benefits eines Projekts",
+  https://www.bva.bund.de/SharedDocs/Downloads/DE/Behoerden/Beratung/GrossPM/PMflex/01_Leitfaeden/PMflex-Projektmanagement-Leitfaden.pdf
+* The PM² Project Management Methodology Guide, European Commission, section
+  2.1.3 "Project Outputs, Outcomes, Benefits" — the English original of the
+  PMflex section
+* PRINCE2 (AXELOS) — the term dis-benefit
 * Module `sdd-why-specs` — where the quality half of the goal is written down
 * ÖNORM ISO 21500 — the stakeholder definition used above
 * Manz textbook, chapter 2 lesson 3 "Zielbestimmung" — the goal hierarchy, the
