@@ -27,6 +27,9 @@ endif::[]
 that loop leaves behind, because the artefacts — not the commands — are what the
 project is assessed on.
 
+.The openspec workflow — explore the idea with the agent, propose a specification, apply it (own)
+image::openspec-workflow.jpeg["A person with an idea; /opsx:explore leads to a discussion with an AI agent, /opsx:propose to a specification, /opsx:apply to the built application",700]
+
 Everything rests on one distinction:
 
 [plantuml,artefact-tenses,svg]
@@ -56,6 +59,31 @@ there is only one place a fact can live.
 A useful test when you cannot decide where something goes: *would this sentence
 still be true in a year?* If yes, it is target state (Zielzustand). If it only makes sense
 while the work is being done, it belongs to the change.
+
+The whole life of one change, from the existing application to the archive:
+
+.The life of a change — the delta spec is built, synced into the target state, then archived (own)
+image::openspec-changes.jpeg["App and spec as input; /opsx:explore leads to a discussion, /opsx:propose to a delta spec, /opsx:apply builds the changes, /opsx:sync folds the delta into the updated specification (new spec = old spec + delta spec), /opsx:archive moves the change into the archive",800]
+
+[cols="1,2",options="header"]
+|===
+|Command |What it leaves behind
+
+|`/opsx:explore`
+|nothing in the repository — a clearer idea
+
+|`/opsx:propose`
+|`changes/<id>/` with proposal, delta specs, design and tasks
+
+|`/opsx:apply`
+|the code, and ticked tasks
+
+|`/opsx:sync`
+|`specs/` updated: new target state = old target state + delta
+
+|`/opsx:archive`
+|the change folder in `changes/archive/`
+|===
 
 == The four artefacts
 
