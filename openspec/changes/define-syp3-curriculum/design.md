@@ -354,13 +354,19 @@ UML 2.5
 
 | Diagramm | behandelt | weggelassen |
 |---|---|---|
-| Class (DOM) | Klasse, Attribut mit Typ, Assoziation mit Name und Multiplizität, Komposition, Generalisierung, Assoziationsklasse, Enum | Operationen, Sichtbarkeit, Interfaces, Abhängigkeit, Qualifizierer, Stereotype, n-äre Assoziation |
+| Class (DOM) | Klasse, Attribut mit Typ, Assoziation mit Name und Multiplizität, Komposition, Aggregation, Generalisierung (Vererbung), Assoziationsklasse, Enum; Realisierung und Abhängigkeit nur gezeigt, im DOM nicht verwendet | Operationen, Sichtbarkeit, Interfaces im DOM, Qualifizierer, Stereotype, n-äre Assoziation |
 | Object | `name : Klasse`, Attributwerte, Links | alles andere |
 | Use Case | Akteur, Use Case, Systemgrenze, Assoziation, `<<include>>`, Akteur-Generalisierung, kurze textuelle Beschreibung | `<<extend>>` mit Extension Points (höchstens erwähnt) |
 | Activity | Start, Ende, Aktion, Verzweigung/Zusammenführung mit Bedingungen, Fork/Join, Swimlanes | Objektfluss, Signale, Ausnahmen, Regionen |
 | State | Start, Ende, Zustand, Übergang `Ereignis [Bedingung] / Aktion` | zusammengesetzte Zustände, History, parallele Regionen |
 | Component / Deployment | Komponente, angebotene/benötigte Schnittstelle, Knoten, Artefakt, Kommunikationspfad | Ports, Delegation, Ausführungsumgebungen im Detail |
 | C4 | Level 1 Context, Level 2 Container | Level 3 und 4 (dafür Component und Class) |
+
+**Nachtrag 2026-11-29 (Lehrender):** Aggregation ergänzt, mit dem Unterschied zur
+Komposition (Teil wird mit dem Ganzen zerstört bzw. überlebt es); Beispiel Labor ◇
+Gerät neben Gerät ◆ Zubehör. Übersicht aller sechs Beziehungsarten; Realisierung und
+Abhängigkeit als Entwurfsbeziehungen gekennzeichnet. Begriff bleibt *Generalisierung*
+(UML), *Vererbung* steht daneben.
 
 **DOM statt Implementierungsmodell.** Klassendiagramme zeigen nur fachliche Entitäten,
 vergleichbar einem ERD, ohne technische Klassen und ohne Operationen. Beispiele:

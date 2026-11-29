@@ -103,27 +103,34 @@ Points the answer must contain:
 * Multiplicities are read from the opposite class
 ====
 
-== When is a relationship a composition, and when a plain association?
+== What is the difference between a composition and an aggregation?
 
 covers: lo-3
 
 .Answer
 [%collapsible]
 ====
-A composition is a part-of relationship where the part belongs to exactly one
-whole and does not exist without it — the order lines of an order, the
-accessories of a device. When the whole is deleted, the parts go with it.
+Both are part-of relationships with a diamond at the whole.
 
-If the "part" can exist on its own or move to another whole, it is a plain
-association: a device can move to another lab, a pupil can change class.
+In a composition (filled diamond) the part belongs to exactly one whole and is
+destroyed with it: when a device is scrapped, its accessories go too. Removing a
+part from a composition destroys the part.
+
+In an aggregation (hollow diamond) the part survives the whole: when a lab is
+closed, its devices stay and move to another lab. Removing a part from an
+aggregation only ends the relationship.
+
+UML 2.5 leaves the meaning of aggregation open; if it is not clear, a plain
+association is the safer choice.
 
 Points the answer must contain:
 
-* Part belongs to exactly one whole and lives and dies with it
+* Filled vs. hollow diamond at the whole
+* Composition: part destroyed with the whole; aggregation: part survives
 * An example of each
 ====
 
-== When is a generalisation the right choice, and when an enumeration?
+== When is a generalisation (inheritance) the right choice, and when an enumeration?
 
 covers: lo-3
 
@@ -207,4 +214,26 @@ Points the answer must contain:
 * `name : Class` for every object
 * Attribute values, not types
 * Links without multiplicities; the loan carries its date
+====
+
+== A diagram of your project shows `Device` with a dashed arrow and a hollow triangle pointing to `Loanable`, and a dashed open arrow from `LoanService` to `Device`. What do they mean, and do they belong in the DOM?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The dashed line with a hollow triangle is a realisation: `Device` implements the
+interface `Loanable`, in Java `implements`. The dashed open arrow is a
+dependency: `LoanService` uses `Device`, for example as a parameter.
+
+Neither belongs in the domain object model. Interfaces and "uses" relationships
+describe how the code is built; the DOM only shows what the client talks about.
+`LoanService` is a technical class anyway.
+
+Points the answer must contain:
+
+* Realisation: a class implements an interface
+* Dependency: a class uses another
+* Both are design relationships, not part of the DOM
 ====

@@ -17,7 +17,7 @@ endif::[]
 
 * [[lo-1]] Explain what a domain object model is, what it leaves out, and how it compares to an ERD
 * [[lo-2]] Model classes with typed attributes and associations with a name and multiplicities
-* [[lo-3]] Use composition, generalisation and enumerations where the domain calls for them
+* [[lo-3]] Use composition, aggregation, generalisation and enumerations where the domain calls for them, and recognise realisation and dependency as design relationships
 * [[lo-4]] Model a many-to-many relationship that carries its own data as an association class
 * [[lo-5]] Draw an object diagram as a snapshot of a class diagram
 
@@ -57,6 +57,9 @@ will look familiar:
 |composition
 |weak entity, foreign key with `ON DELETE CASCADE`
 
+|aggregation
+|foreign key that may be set to `NULL` when the whole is deleted
+
 |generalisation
 |— (mapped to one or several tables)
 
@@ -69,7 +72,8 @@ will look familiar:
 [quote]
 ____
 Pupils borrow devices from the school labs. Each device has an inventory number
-and a condition: ok, defective or scrapped. Every device is stored in one lab.
+and a condition: ok, defective or scrapped. Every device is stored in one lab, and each lab is
+supervised by one teacher.
 Oscilloscopes have a number of channels, multimeters a maximum voltage. Some
 devices come with accessories such as probes and cables; an accessory belongs to
 its device. For each loan we record when it started and when the device was
@@ -83,7 +87,7 @@ associations, fixed lists of values become enumerations.
 |===
 |In the text |In the model
 
-|pupil, device, lab, accessory
+|pupil, device, lab, accessory, teacher
 |classes
 
 |inventory number, number of channels, maximum voltage
@@ -92,8 +96,11 @@ associations, fixed lists of values become enumerations.
 |ok, defective, scrapped
 |enumeration `Condition`
 
-|stored in, comes with, borrow
+|supervised by, borrow
 |associations
+
+|a device is _stored in_ a lab, but can move to another
+|aggregation
 
 |oscilloscope, multimeter _are_ devices
 |generalisation
@@ -135,7 +142,7 @@ enumeration or a class of the model.
 
 == Association, name and multiplicity
 
-.Association: each device is stored in exactly one lab, a lab holds any number of devices (own)
+.Association: each lab is supervised by exactly one teacher, a teacher supervises any number of labs (own)
 [plantuml,dom-association,svg]
 ----
 @startuml
@@ -147,21 +154,21 @@ skinparam shadowing false
 skinparam defaultFontName Helvetica
 hide circle
 hide empty methods
-class Device {
-  inventoryNo : String
-}
 class Lab {
   roomNo : String
 }
-Device "*" -right- "1" Lab : stored in >
+class Teacher {
+  name : String
+}
+Lab "*" -right- "1" Teacher : supervised by >
 @enduml
 ----
 
 An association (Assoziation) is a line between two classes. Its name is a verb;
-the arrowhead `>` gives the reading direction: _device stored in lab_.
+the arrowhead `>` gives the reading direction: _lab supervised by teacher_.
 
-Multiplicities (Multiplizitäten) are read from the opposite class: one lab holds
-`*` devices, one device is stored in `1` lab.
+Multiplicities (Multiplizitäten) are read from the opposite class: one teacher
+supervises `*` labs, one lab is supervised by `1` teacher.
 
 [cols="1,2",options="header"]
 |===
@@ -184,11 +191,14 @@ Multiplicities (Multiplizitäten) are read from the opposite class: one lab hold
 |===
 
 Every association has two multiplicities. Asking both questions — "how many
-labs per device?", "how many devices per lab?" — finds most modelling errors.
+teachers per lab?", "how many labs per teacher?" — finds most modelling errors.
 
-== Composition
+== Composition and aggregation
 
-.Composition: an accessory belongs to exactly one device and goes with it (own)
+Both are part-of relationships: a whole and its parts. They differ in what
+happens to the parts when the whole goes.
+
+.Composition: an accessory belongs to exactly one device and is destroyed with it (own)
 [plantuml,dom-composition,svg]
 ----
 @startuml
@@ -210,13 +220,54 @@ Device "1" *-right- "*" Accessory : comes with >
 @enduml
 ----
 
-A composition (Komposition) is a part-of relationship with a filled diamond at
-the whole. The part belongs to exactly one whole and does not exist without it:
-when a device is scrapped, its probes go with it. A lab is not composed of its
-devices — a device can move to another lab, so `stored in` is a plain
-association.
+.Aggregation: a lab holds devices, but they survive the lab (own)
+[plantuml,dom-aggregation,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Lab {
+  roomNo : String
+}
+class Device {
+  inventoryNo : String
+}
+Lab "0..1" o-right- "*" Device : stores >
+@enduml
+----
 
-== Generalisation
+[cols="1,2,2",options="header"]
+|===
+| |Composition (Komposition) |Aggregation (Aggregation)
+
+|Symbol
+|filled diamond at the whole
+|hollow diamond at the whole
+
+|The part belongs to
+|exactly one whole
+|at most one whole at a time; it can move to another
+
+|When the whole is deleted
+|the parts are destroyed with it
+|the parts stay; they are only no longer part of it
+
+|Example
+|device and its accessories: when the device is scrapped, its probes go too
+|lab and its devices: when the lab is closed, the devices go to another lab
+|===
+
+Removing a part from a composition destroys it. Removing a part from an
+aggregation only ends the relationship — the device still exists and waits for
+its next lab. That is why the lab side reads `0..1`.
+
+== Generalisation (inheritance)
 
 .Generalisation: oscilloscopes and multimeters are devices (own)
 [plantuml,dom-generalisation,svg]
@@ -248,6 +299,11 @@ A generalisation (Generalisierung) is an "is a" relationship, drawn with a
 hollow triangle at the general class. An oscilloscope _is a_ device: it has an
 inventory number and is stored in a lab like every device, and has a number of
 channels on top.
+
+UML calls this relationship generalisation; Java implements it as inheritance
+(Vererbung) with `extends`. In the domain object model the question is only
+whether one thing _is a_ special kind of another — how the code inherits is
+decided later.
 
 Use it only when the special classes have their own attributes or associations.
 A device type that differs only in its name is an attribute or an enumeration,
@@ -335,6 +391,83 @@ pupil borrows the same device twice, model `Loan` as an ordinary class between
 `Pupil` and `Device` with `1` and `*` on both sides. For a first model the
 association class is the clearer picture.
 
+== Relationship types at a glance
+
+UML has six kinds of relationship between classes. The domain object model uses
+four of them; realisation and dependency describe the design and turn up in
+diagrams of the code.
+
+.Relationship types between classes — the whole or the general class on the left (own)
+[plantuml,dom-relationship-types,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty members
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 140
+class "Device    " as B6
+class "LoanService" as A6
+class "Device   " as B5
+class "Loanable" as A5 <<interface>>
+class "Oscilloscope" as B4
+class "Device  " as A4
+class "Device " as B3
+class "Lab " as A3
+class "Accessory" as B2
+class "Device" as A2
+class "Teacher" as B1
+class "Lab" as A1
+A1 -- B1 : association
+A2 *-- B2 : composition
+A3 o-- B3 : aggregation
+A4 <|-- B4 : generalisation\n(inheritance)
+A5 <|.. B5 : realisation
+B6 <.. A6 : dependency
+@enduml
+----
+
+[cols="2,3,3,1",options="header"]
+|===
+|Relationship |Symbol |Means |In the DOM
+
+|association (Assoziation)
+|plain line
+|two classes are related; name and multiplicities say how
+|yes
+
+|composition (Komposition)
+|filled diamond at the whole
+|part of exactly one whole, destroyed with it
+|yes
+
+|aggregation (Aggregation)
+|hollow diamond at the whole
+|part of a whole, survives without it
+|yes
+
+|generalisation (Generalisierung), inheritance (Vererbung)
+|solid line, hollow triangle at the general class
+|"is a": the special class has everything the general one has, and more
+|yes
+
+|realisation (Realisierung), implementation
+|dashed line, hollow triangle at the interface
+|a class implements an interface (Java: `implements`)
+|no — interfaces are a design decision
+
+|dependency (Abhängigkeit)
+|dashed line, open arrow at the class used
+|a class uses another, e.g. as a parameter
+|no — "uses" is about code, not about the domain
+|===
+
 == The whole model
 
 .Domain object model of the lab equipment loan (own)
@@ -375,14 +508,18 @@ class Accessory {
 class Lab {
   roomNo : String
 }
+class Teacher {
+  name : String
+}
 class Loan {
   from : Date
   until : Date [0..1]
 }
 Pupil "*" -right- "*" Device : borrows >
 (Pupil, Device) .. Loan
-Device "*" -right- "1" Lab : stored in >
-Device "1" *-- "*" Accessory : comes with >
+Lab "0..1" o-left- "*" Device : stores >
+Lab "*" -- "1" Teacher : supervised by >
+Device "1" *-up- "*" Accessory : comes with >
 Device <|-- Oscilloscope
 Device <|-- Multimeter
 Device -[hidden]- Condition
@@ -508,9 +645,12 @@ real situation cannot be drawn with it, the class diagram is wrong.
   visibility, no technical classes. Operations and design classes belong to
   the detailed design.
 * Notation taught: class, attribute with type, association with name and
-  multiplicities, composition, generalisation, association class, enumeration.
-  Aggregation (hollow diamond), interfaces, dependencies, qualifiers, stereotypes
-  and n-ary associations are left out.
+  multiplicities, composition, aggregation, generalisation, association class,
+  enumeration. Realisation and dependency are shown so that they can be read,
+  but not used in the DOM. Qualifiers, stereotypes and n-ary associations are
+  left out.
+* The UML term is generalisation; inheritance is named alongside because that
+  is what Java and most textbooks call it.
 * No database IDs and no foreign keys in the model; associations replace them.
 
 == Pitfalls
@@ -518,8 +658,13 @@ real situation cannot be drawn with it, the class diagram is wrong.
 * Foreign keys as attributes (`pupilId : Long`) instead of an association.
 * Only one multiplicity per association, or `1` where the domain allows none
   (`0..1`).
-* Composition for every "has a". A lab _has_ devices, but they can move — that
-  is an association.
+* Composition for every "has a". A lab _has_ devices, but they can move to
+  another lab — that is an aggregation, not a composition.
+* Overusing aggregation. UML 2.5 leaves its meaning deliberately open ("shared
+  aggregation"). If it is not clear that the parts survive the whole and belong
+  to it, a plain association says enough.
+* Interfaces, realisation or dependencies in the domain object model. They
+  describe how the code is built.
 * A subclass for every type of thing, without any attribute of its own.
 * Data of a many-to-many relationship put into one of the two classes, e.g.
   `returnDate` in `Device`.
@@ -541,11 +686,20 @@ real situation cannot be drawn with it, the class diagram is wrong.
 |Assoziation, Multiplizität, Leserichtung
 |association, multiplicity, reading direction
 
-|Komposition
-|composition
+|Komposition, Aggregation
+|composition, aggregation
 
-|Generalisierung, Ober-, Unterklasse
-|generalisation, superclass, subclass
+|Generalisierung, Vererbung
+|generalisation, inheritance
+
+|Oberklasse, Unterklasse
+|superclass, subclass
+
+|Realisierung, Schnittstelle
+|realisation, interface
+
+|Abhängigkeit
+|dependency
 
 |Aufzählung
 |enumeration

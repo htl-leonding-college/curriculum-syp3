@@ -213,8 +213,9 @@ Book <|-- Novel
   `Loan` association class with `from` and `until` is needed.
 . `Novel` has no attribute and no association of its own; a genre is an
   attribute or an enumeration.
-. A book can move to another shelf: the composition is a plain association, and
-  it has no name.
+. A book can move to another shelf and survives when the shelf is removed: the
+  filled diamond (composition) should be a hollow one (aggregation) or a plain
+  association — and it has no name.
 ====
 
 == From a snapshot back to the model
