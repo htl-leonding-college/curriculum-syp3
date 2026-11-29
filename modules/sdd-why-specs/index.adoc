@@ -64,7 +64,7 @@ both.
 
 |Answers
 |*what* is needed and *what for*
-|*how* and *with what* it will be realised
+|*what* the system will do and in which quality — precise and checkable
 
 |Written when
 |before the tender, before any offer
@@ -76,7 +76,7 @@ both.
 
 |Contains
 |requirements from the user's world, no technology
-|realisation requirements: functions, data, interfaces, quality, test cases
+|what the system must do: functions, data, interfaces, quality, test cases — no design
 |===
 
 The order is the point: *requirements elicitation (Anforderungserhebung) →
@@ -84,6 +84,10 @@ requirements specification → offer → functional specification → build →
 acceptance against the functional specification*. The client says
 what they need; the contractor answers with what they will build, in enough
 detail that both sides can later agree on whether it was delivered.
+
+Neither document says *how* the system is built. That is decided afterwards,
+in the design (Entwurf): architecture, modules, data model. In this course the
+split is the same — `spec.md` says what, `design.md` says how.
 
 === What a functional specification contains
 
@@ -393,6 +397,9 @@ both, and keeping the difference visible, is the whole arrangement.
 
 |Pflichtenheft
 |functional specification (written by the contractor)
+
+|Entwurf
+|design — how the system is built
 
 |Anforderungserhebung
 |requirements elicitation

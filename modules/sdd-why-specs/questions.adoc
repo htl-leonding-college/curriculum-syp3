@@ -71,7 +71,7 @@ covers: lo-5
 
 |Answers
 |*what* is needed and *what for*
-|*how* and *with what* it will be realised
+|*what* the system will do and in which quality — precise and checkable
 
 |Written when
 |before the tender, before any offer
@@ -86,7 +86,8 @@ The sequence is what makes the pair make sense: *elicitation → requirements sp
 offer → functional specification → build → acceptance against the functional specification*. The client
 states the need in the language of their own world, without prescribing
 technology; the contractor answers with what will be built, in enough detail that
-both sides can later agree on whether it was delivered.
+both sides can later agree on whether it was delivered. How it is built is
+decided afterwards, in the design.
 
 [cols="1,2",options="header"]
 |===
@@ -106,8 +107,10 @@ Points the answer must contain:
 
 * Requirements specification: written by the client, says what is needed and what for, basis for
   the tender
-* Functional specification: written by the contractor, says how it will be realised, basis
-  of the contract and of the acceptance
+* Functional specification: written by the contractor, says precisely what will be built and
+  in which quality, basis of the contract and of the acceptance
+* The how — architecture, modules, data model — is decided in the design, not in either
+  document
 * The sequence: elicitation, requirements specification, offer, functional specification, build, acceptance
 * Nothing of it was abolished — the same content lives in charter and specs, in
   another form
