@@ -496,8 +496,35 @@ Grenze ist.
 - Für git ein Fine-grained Token nur für das eine Repo.
 - Ausblick, nicht umgesetzt: Der Pod-Agent startet je Projekt eigene Subagenten und
   Pods.
-- Ob die LeoCloud langlaufende interaktive Pods mit Internetzugang erlaubt, wird
-  getestet (Aufgabe 7.2).
+- Die Schüler installieren im Tutorial den LeoCloud-Skill so, wie `llms.txt` es
+  vorsieht, in ihr Projekt-Repo (`.claude/skills/leocloud`, `.claude/skills/ghcr`) —
+  zugleich die Übung zu Harness engineering. Nicht ins Curriculum-Repo.
+
+**Ergebnis des LeoCloud-Tests (Aufgabe 7.2, 2026-11-29, Namespace des Lehrenden):**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Deployment `ubuntu:24.04`, `sleep infinity`, PVC (1 Gi) als `/root` | läuft; Pod Security `baseline` lässt root zu |
+| Internet: `api.anthropic.com`, `github.com` | erreichbar |
+| tmux, git, Claude Code installieren | geht (Claude Code 2.1.332, nach `~/.local/bin`) |
+| Pod-Neustart | Home im PVC bleibt, Claude Code damit auch; tmux (apt) ist weg |
+| `claude --dangerously-skip-permissions` als root | verweigert: „cannot be used with root/sudo privileges" |
+| dasselbe mit `IS_SANDBOX=1` | startet |
+| `leocloud auth login` auf einem entfernten Rechner | Weiterleitung auf `localhost` scheitert; geht mit `--port <p>` und SSH-Tunnel oder durch Zurückkopieren der Adresse |
+
+Folgerungen (Entscheidung des Lehrenden 2026-11-29, 12b):
+
+- Image bleibt `ubuntu` (7a); der `command` des Deployments installiert tmux bei jedem
+  Start nach, Claude Code liegt im PVC-Home.
+- Claude läuft im Pod mit `IS_SANDBOX=1`. Lernaussage: Das Werkzeug verweigert den
+  Yolo-Modus als root; mit der Variable bestätigt man ausdrücklich, dass der Pod die
+  Grenze ist.
+- Die Schüler melden sich lokal bei der LeoCloud an; der lokale Agent arbeitet mit
+  dieser `~/.kube/config`. Den Login startet der Schüler selbst, nicht der Agent (so
+  verlangt es auch der LeoCloud-Skill).
+- Der LeoCloud-Skill verlangt für Anwendungen ein selbst gebautes Image statt eines
+  öffentlichen. Die Agent-Box ist ein Werkzeug, keine Anwendung; das Tutorial sagt das
+  dem Agenten ausdrücklich.
 
 **L12 — Tutorial Ralph-Loop.** Eine Shell-Schleife ruft den Agenten mit demselben
 Prompt immer wieder auf; der Zustand liegt in Dateien im Repo, nicht im Kontext. Der
