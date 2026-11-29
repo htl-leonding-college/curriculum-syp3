@@ -1,6 +1,8 @@
-= Providing context and continuing across sessions — exercises
+= Tutorial: an agent session on your own machine — exercises
 :topic-id: ai-tutorial-local
 :icons: font
+:source-highlighter: rouge
+:experimental:
 
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -10,56 +12,54 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== Same task, two contexts
+== Two agents, two sessions
 
 kind: drill
 
-Give an agent the same task twice: once with only the task, once with the spec,
-the relevant file and the error message. Compare the two results.
+Run two agents at the same time in two tmux sessions, `syp-login` and
+`syp-export`, each with the matching Claude session name. Switch between them
+without opening a second terminal window. Then end one of them completely, so
+that `tmux ls` shows only the other.
 
 .Solution
 [%collapsible]
 ====
-The first answer usually invents names that do not exist in your project and
-ignores your conventions; the second fits. The comparison is the point — it makes
-"context matters" an observation rather than a claim.
+[source,bash]
+----
+tmux new -s syp-login        # claude -n syp-login, then Ctrl+b d
+tmux new -s syp-export       # claude -n syp-export
+----
+
+Inside tmux, kbd:[Ctrl+b] kbd:[s] shows the list of sessions and switches
+between them. To end one: quit Claude Code in it and type `exit`, or
+`tmux kill-session -t syp-login` from outside.
+
+Two agents in the same working folder overwrite each other's changes. Give
+them different tasks in different files — or wait for the graph tutorial,
+which gives each agent its own worktree.
 ====
 
-== Write a continuation note and hand it over
+== Hand over to a classmate
 
 kind: drill
 
-Work on something for twenty minutes, write a continuation note, and give it to a
-classmate who then continues in a fresh session.
+Work for ten minutes on a task, update the continuation prompt and push it. Your
+neighbour pulls, starts a new session in their clone and says "read
+continuations". They go on without asking you anything.
 
 .Solution
 [%collapsible]
 ====
-Whatever they have to ask you is what was missing from the note. Usually it is the
-decision, not the state: they can see where the code is, but not which of two
-paths you had already rejected — which is why they take it again.
+If your neighbour has to ask, the continuation prompt lacks something; the
+question shows what. Ask your agent to add it, and try again. The `claude -r`
+conversation cannot be handed over — it lies on your computer.
 ====
 
-== Provoke a context overflow
-
-kind: drill
-
-Run a long session with many files and watch for the moment the agent
-contradicts an earlier decision. Note what triggered it.
-
-.Solution
-[%collapsible]
-====
-Typically after long file dumps or a long back-and-forth. Restart with a two-line
-summary of the decision it forgot and observe that the problem disappears — that
-is the practical difference between "it forgot" and "the text left the window".
-====
-
-== Add continuation notes to your project routine
+== One week with the cycle
 
 kind: project
 
-Agree in your team where continuation notes live in the repository, and write the
-first one at the end of today's session.
-
-// Aufgabe am eigenen Projekt — keine Musterlösung.
+Work on your project for one week only in named tmux sessions and in the
+continuation cycle. Commit the `continuations` folder with your code. In the
+next review, show one place where the continuation prompt saved you from
+explaining something again — and one where it was wrong or out of date.
