@@ -82,6 +82,9 @@ claude                      # start the agent inside it
 ----
 
 kbd:[Ctrl+b] then kbd:[d] detaches: tmux keeps running, the window is free.
+If the shortcut does not work (for example in some Mac terminals), type
+`tmux detach` instead; while Claude Code is running in the session, type
+`! tmux detach` at its prompt.
 
 [source,bash]
 ----
@@ -183,7 +186,7 @@ your laptop is closed.
 |===
 |Event |tmux session |conversation |continuation prompt
 
-|kbd:[Ctrl+b] kbd:[d], terminal window closed
+|kbd:[Ctrl+b] kbd:[d] or `tmux detach`, terminal window closed
 |yes |yes |yes
 
 |`/clear`

@@ -19,15 +19,15 @@ covers: lo-1
 [%collapsible]
 ====
 Run the agent inside a tmux session from the start (`tmux new -s syp-export`,
-then `claude`). Detach with kbd:[Ctrl+b] kbd:[d]: tmux and the agent keep
-running, and the window can be closed. In a new window, `tmux ls` lists the
-sessions and `tmux attach -t syp-export` brings you back to the agent. Without
-tmux the agent stops with the window.
+then `claude`). Detach with kbd:[Ctrl+b] kbd:[d] or `tmux detach`: tmux and
+the agent keep running, and the window can be closed. In a new window, `tmux ls`
+lists the sessions and `tmux attach -t syp-export` brings you back to the agent.
+Without tmux the agent stops with the window.
 
 Points the answer must contain:
 
 * Start in a named tmux session
-* Detach with kbd:[Ctrl+b] kbd:[d], attach with `tmux attach -t <name>`
+* Detach with kbd:[Ctrl+b] kbd:[d] (or `tmux detach`), attach with `tmux attach -t <name>`
 ====
 
 == Why give a session a name with `/rename`, and how do you use the name later?

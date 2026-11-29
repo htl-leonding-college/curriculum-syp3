@@ -26,7 +26,7 @@ that `tmux ls` shows only the other.
 ====
 [source,bash]
 ----
-tmux new -s syp-login        # claude -n syp-login, then Ctrl+b d
+tmux new -s syp-login        # claude -n syp-login, then Ctrl+b d (or ! tmux detach)
 tmux new -s syp-export       # claude -n syp-export
 ----
 
