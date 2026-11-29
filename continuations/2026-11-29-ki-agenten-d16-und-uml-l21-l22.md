@@ -1,10 +1,11 @@
 # Continuation Prompt — Curriculum SYP 3. Jahrgang
 
-**Stand:** 2026-11-29 (spätabends) · Plattform-Change **43/52**, Curriculum-Change **25/36**
+**Stand:** 2026-11-29 (nachts) · Plattform-Change **43/52**, Curriculum-Change **28/36**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
-**Module:** 40 von 55 Themen ready
+**Module:** 38 von 55 Themen ready (L11 und L12 stehen bis zur Neufassung auf planned)
 **Git:** gepusht bis `7c38142` (L22 Aggregation). Lokal, **nicht gepusht**:
-`38040ce` (D16), `51026fa` (LeoCloud-Test in D16) und der Commit mit diesem Prompt.
+`38040ce` (D16), `51026fa` (LeoCloud-Test), `6cb3678` (Prompt), `ca5c3ee` (neue IDs),
+`aee8c9c` (L8), `d09a634` (L9) und der Commit mit diesem Prompt.
 
 > Löst `2026-11-29-vorgehensmodelle-und-uml-zuschnitt.md` ab (in
 > `continuations/archiv/`). Dort: D12–D15, Umgebung, Konventionen im Detail.
@@ -20,9 +21,28 @@
 /opsx:apply define-syp3-curriculum
 ```
 
-Reihenfolge: **7.1** (neue IDs/Titel in `curriculum.yaml` für L8, L9, L11, L12, L25,
-`coverage.md` auf die neuen Requirements) → **7.3** L8 Übersicht → 7.4 L9 → 7.5 L11 →
-7.6 L12 → 7.7 L25 → 7.8 Quellen prüfen.
+Erledigt: 7.1 (neue IDs, Verzeichnisse per `git mv`), 7.2 (LeoCloud-Test), 7.3 L8
+`ai-overview`, 7.4 L9 `ai-tutorial-local`. **Offen: 7.5 L11 → 7.6 L12 → 7.7 L25 → 7.8
+Quellen prüfen.**
+
+**Zuerst die zwei offenen Fragen an den Lehrenden** (am Ende der letzten Sitzung
+gestellt, noch unbeantwortet):
+
+1. Passt L9 in dieser Form? 1a (Empfehlung): ja, L11 genauso. 1b: anpassen.
+2. Manifest in L11: 2a (Empfehlung) nur in den Hints als Vergleichslösung, der lokale
+   Agent erzeugt es; 2b vollständig im Text, der Agent wendet nur an.
+
+**Form der Tutorials (Entscheidung 2b, 2026-11-29):** keine Schritt-für-Schritt-Rezepte,
+sondern Aufgaben („Task 1: …“), die sagen, was danach funktionieren muss; darunter ein
+aufklappbarer Block `.Hints` und eine Zeile `*Check:*`. Vorbild ist L9
+(`modules/ai-tutorial-local/index.adoc`): Bild „What you set up“, „Before you start“,
+vier Tasks, Übersichtstabelle, dann die Pflichtabschnitte. Fakten zu Claude Code gegen
+`claude --help` und https://code.claude.com/docs prüfen.
+
+Die neuen IDs: `ai-overview` (L8, ready), `ai-tutorial-local` (L9, ready),
+`ai-tutorial-leocloud` (L11, planned), `ai-tutorial-ralph-loop` (L12, planned),
+`ai-tutorial-graph` (L25, planned). L11 und L12 enthalten noch den alten Inhalt (mit
+Verweisen auf alte IDs) und werden ganz ersetzt.
 
 Kern von D16:
 
@@ -63,6 +83,13 @@ D13) und L18 (6.3, D14). L23 erst auf Zuruf des Lehrenden beginnen.
   „Generalisation (inheritance)". D13 nachgetragen.
 * **D16** und Spec `praxis-ai` neu, Aufgaben 7.1–7.8.
 * **LeoCloud-Test** (7.2 erledigt).
+* **L8 `ai-overview`** neu: Fig. 1, Geltungsbereich (Tabelle, Bild `ai-config-scope`),
+  Skill/Command/MCP, die fünf Stufen (Bild `ai-five-stages`, Continuation-Zyklus als
+  Bild `ai-continuation-cycle`, Memory und Dreaming, Yolo-Modus, Ralph-Loop,
+  Worktrees), 6 Fragen, 3 Übungen.
+* **L9 `ai-tutorial-local`** neu: tmux, `/rename` + `claude -r <name>`,
+  Continuation-Zyklus, `/remote-control` (braucht claude.ai-Abo; Rechner und Prozess
+  müssen laufen), Tabelle „What survives what“, 5 Fragen, 3 Übungen.
 
 ---
 
@@ -120,7 +147,7 @@ D13) und L18 (6.3, D14). L23 erst auf Zuruf des Lehrenden beginnen.
 ## Verifikation
 
 ```bash
-python3 tools/check-curriculum.py      # 55 Themen, 40 ready, 0 Befunde
+python3 tools/check-curriculum.py      # 55 Themen, 38 ready, 0 Befunde
 python3 -m pytest tools/tests -q       # 68 passed
 PYTHON=python3 bash local-convert.sh   # exit 0
 python3 tools/rights-report.py         # 41 Bilder: own=24, quoted=8, unclear=9 → exit 1 (bekannt)
