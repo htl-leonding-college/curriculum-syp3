@@ -18,6 +18,7 @@ endif::[]
 * [[lo-2]] Explain the V-model: which test level checks which specification or design level
 * [[lo-3]] Distinguish validation from verification
 * [[lo-4]] Judge when a sequential model fits a project and name its main risk
+* [[lo-5]] Explain hybrid project management: the V-model steers the project, Scrum steers the work
 
 == Kinds of process models
 
@@ -89,14 +90,14 @@ The V-model folds the waterfall at the implementation. Every level on the left,
 where the system is specified and designed, has a partner on the right, where it
 is tested.
 
-.V-model — each design level on the left is checked by a test level on the right (own)
-image::v-model.svg["V-shaped diagram: requirements definition, architectural design, detailed design and module implementation on the left going down; module test, integration test, system test and acceptance test on the right going up; dashed arrows connect each pair",760]
+.V-model — the top level says what, the levels below say how; each is checked by a test level on the right (own)
+image::v-model-teacher.png["Green V. Left, top: system specification (Pflichtenheft), preceded by project application and charter, marked WAS (what). Below a dashed line, marked WIE (how): architectural design (interfaces, package and deployment diagrams), detailed design (class diagram), implementation. Right, bottom up: module test (unit test: JUnit, AssertJ, Mockito), integration test, system test (GUI, REST interfaces), acceptance test with the client. Validation between the top pair, verification between the lower pairs",900]
 
 [cols="1,1,2",options="header"]
 |===
 |Left: specified in |Right: tested in |The test asks
 
-|Requirements definition
+|System specification (Pflichtenheft)
 |Acceptance test
 |Does the client accept the system?
 
@@ -117,6 +118,12 @@ The gain over the plain waterfall: the tests are planned at the time the level
 on the left is written. The acceptance test is written together with the
 requirements, not after the code.
 
+The dashed line in the picture separates *what* from *how*. Above it, the
+system specification (Pflichtenheft) says what the system will do, in the
+client's language; it builds on the project application and the charter. Below
+it, the design levels decide how it is built — interfaces, packages and
+deployment in the architectural design, classes in the detailed design.
+
 == Validation and verification
 
 [cols="1,2,2",options="header"]
@@ -136,6 +143,46 @@ A system can pass every verification and still fail validation: it does exactly
 what the Pflichtenheft says, and the Pflichtenheft describes the wrong system.
 Only the acceptance test with the client validates; all other test levels
 verify.
+
+== Hybrid project management
+
+Many projects do not choose between the V-model and Scrum. They use both, on
+two levels:
+
+[cols="1,2,2",options="header"]
+|===
+| |Macro steering (Makrosteuerung) |Micro steering (Mikrosteuerung)
+
+|Model
+|V-model
+|Scrum
+
+|Who steers
+|the steering board: client and supervisor
+|the team
+
+|Unit
+|milestones, months
+|sprints, weeks
+
+|Decides
+|charter, system specification, acceptance
+|what is built next, and how
+|===
+
+.Hybrid project management — governance steers by the V-model, the team works in sprints (own)
+image::hybrid-project-management.svg["Upper band Governance, macro steering by the V-model: steering board; on the left project charter, system specification (what), architectural design (how); on the right acceptance, system test, integration test, connected by validation and verification. Lower band Execution, micro steering by Scrum: the backlog leads into sprint 1, sprint 2, sprint n; the increments lead back up to the tests. Team: product owner, scrum master, developers; practices: spec-driven, test-driven, AI-assisted",900]
+
+The steering board sees the V: a charter, a specification, milestones and an
+acceptance at the end — documents and dates it can decide on. Below the
+architectural design the team takes over and works in sprints; each sprint
+delivers an increment that feeds the tests on the right. The client is not
+asked to understand sprints, and the team is not forced to plan the whole
+implementation in advance.
+
+This is the picture of governance from module `process-models-overview`, with
+the governance drawn as a V. It is also how this course works: charter and
+milestones are fixed, the team works in short loops beneath them.
 
 == When a sequential model fits
 
@@ -191,6 +238,15 @@ the acceptance test, months after the requirements were written.
 
 |Validierung, Verifizierung
 |validation, verification
+
+|hybrides Projektmanagement
+|hybrid project management
+
+|Makrosteuerung, Mikrosteuerung
+|macro steering, micro steering
+
+|Lenkungsausschuss
+|steering board
 |===
 
 == Further reading

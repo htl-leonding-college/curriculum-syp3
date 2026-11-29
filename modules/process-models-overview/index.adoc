@@ -86,6 +86,9 @@ its effort in exactly the wrong place.
 |yes, freely
 |===
 
+.Governance steers, the team delivers (own)
+image::governance-steering.svg["Steering board above hands the charter (problem statement, task, goals, constraints, milestones) and decisions down; the team in an iteration cycle below reports status, product, risks and change requests up; the team writes its own specs",800]
+
 The diploma thesis application asks for initial situation, objectives,
 deliverable, milestones and dates. It contains no field for "sprint", "phase" or
 "iteration". So swapping Scrum for spec-driven development changes nothing that

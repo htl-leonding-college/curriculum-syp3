@@ -50,7 +50,7 @@ system is specified or designed has a test level that checks it:
 |===
 |Specified in |Tested in
 
-|requirements definition |acceptance test
+|system specification (Pflichtenheft) |acceptance test
 |architectural design |system test
 |detailed design |integration test
 |module implementation |module test
@@ -110,4 +110,29 @@ Points the answer must contain:
 
 * Stable, completely describable requirements, or documents required externally
 * Risk: feedback from the client comes very late
+====
+
+== What is hybrid project management?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+The V-model and Scrum are used together, on two levels. The V-model does the
+macro steering: the steering board — client and supervisor — decides on the
+charter, the system specification, the milestones and the acceptance. Scrum
+does the micro steering: below the architectural design the team works in
+sprints, and each sprint delivers an increment that is tested against the right
+side of the V.
+
+The gain is that each side gets what it needs. The client gets documents and
+dates to decide on and does not have to follow sprints; the team does not have
+to plan the whole implementation in advance.
+
+Points the answer must contain:
+
+* V-model for the macro steering: milestones, specification, acceptance
+* Scrum for the micro steering: sprints, increments
+* The steering board decides at the milestones, the team inside the sprints
 ====

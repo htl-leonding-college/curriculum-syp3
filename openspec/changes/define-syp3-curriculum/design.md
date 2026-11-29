@@ -298,6 +298,11 @@ L19 process-waterfall        L20 process-scrum
 - Keynote-Tabellen und -Text (Folien 9, 10, 15-19, 23, 30, 32) werden zu englischen
   AsciiDoc-Tabellen und -Text, nicht zu Bildern.
 - Fremde Bilder ohne deutschen Text werden 1:1 übernommen.
+- *Nachtrag 2026-11-29:* Für das V-Modell nimmt L19 das eigene Bild des
+  Lehrenden (`v-model-teacher.png`, deutsch, mit WAS/WIE-Trennung) statt der
+  Nachzeichnung. Neu in L19: hybrides Projektmanagement — V-Modell als
+  Makrosteuerung durch die Governance, Scrum als Mikrosteuerung durch das Team,
+  als eigenes Diagramm abgeleitet aus dem Governance-Bild.
 
 **Fremde Bilder als Zitat.** Der Lehrende stützt die Übernahme auf das Zitatrecht
 (§ 42f UrhG) mit Quellenangabe. Auf der öffentlichen Site trägt das Zitat nur, wo das

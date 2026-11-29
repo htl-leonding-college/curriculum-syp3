@@ -44,7 +44,7 @@ Module test: the price calculation returns the reduced price for a pupil
 through the scheduling module (detailed design, interfaces). System test: a booking from
 slot selection to printed ticket works end to end (architectural design and
 requirements). Acceptance test: the front desk sells tickets for one day
-with the system (requirements definition, validated against the real need).
+with the system (system specification, validated against the real need).
 ====
 
 == Validation or verification?
