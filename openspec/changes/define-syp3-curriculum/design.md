@@ -412,6 +412,117 @@ Abschnitt 2.1.3; *dis-benefit* aus PRINCE2.
 - Ergebnisziel heißt im Text *result goal* statt *outcome goal*, damit
   *outcome* für die Wirkung frei ist.
 
+### D16 — KI-Agenten: Übersicht plus Tutorials
+
+Entscheidung des Lehrenden 2026-11-29; ersetzt den Zuschnitt der AI-Praxisthemen aus
+den Open Questions (sieben Themen, Grundlagen und Kontext vor openspec). Grund: Die
+bisherigen Module L8, L9, L11 und L12 sind zu grundsätzlich und zu detailliert auf
+mehrere Lessons verteilt; Prompting kann als bekannt gelten.
+
+**Zuerst eine Übersicht über alles, dann Übungen als Tutorials.**
+
+```
+  Fig. 1  Vibe coding vs. software engineering (bleibt)
+                     |
+                     v
+  +--------------------------------------------------------------+
+  | 5  Graph engineering    Teilaufgaben als Graph: parallel,     |
+  |                         nacheinander, bedingt; Loop = Knoten  |
+  | 4  Loop engineering     Act -> Observe -> Verify -> Iterate;  |
+  |                         Ralph-Loop, agentenunabhängig         |
+  | 3  Harness engineering  Tools, Skills, Commands, MCP, Rechte  |
+  | 2  Context engineering  Continuation-Zyklus; Memory, Dreaming |
+  | 1  Prompt engineering   Fragen formulieren (als bekannt)      |
+  +--------------------------------------------------------------+
+```
+
+| Slot | bisher | neu |
+|---|---|---|
+| L8 | `ai-basics-prompting` | Übersicht: Fig. 1, die fünf Stufen, Scope und Konfiguration |
+| L9 | `ai-context-continuation` | Tutorial 1 lokal: tmux, `/rename`, Continuation-Zyklus, `/remote-control` |
+| L11 | `ai-harness-engineering` | Tutorial 2 LeoCloud: Agent-Pod im Yolo-Modus |
+| L12 | `ai-agentic-loops` | Tutorial 3: Ralph-Loop mit Claude und Gemini |
+| L23 | `ai-result-verification` | bleibt |
+| L25 | `ai-project-integration` | Tutorial 4: Graph engineering mit git-Worktrees |
+
+Neue Themen-IDs werden mit der Umsetzung festgelegt (Aufgabe 7.1).
+
+**L8 — Übersicht.** Nach Fig. 1 die fünf Stufen, je ein Absatz mit Beispiel. Davor
+kurz:
+
+- Geltungsbereich: global (`~/.claude/CLAUDE.md`) oder projektspezifisch
+  (`./CLAUDE.md`, `AGENTS.md` für andere Agenten), versioniert im Repo.
+- Skills, Commands, MCP-Server: je ein Satz und ein Beispiel. MCP wird nur benannt:
+  vieles geht auch mit einem CLI-Werkzeug und einem Skill, und MCP-Tooldefinitionen
+  belegen dauerhaft Kontext.
+- Beispiel für Harness engineering aus der eigenen Schule: Die LeoCloud stellt eine
+  `llms.txt` und einen Agent-Skill bereit; damit kennt der Agent die Regeln der
+  Plattform. Nebenbei: Ein Agent liest auch Anweisungen in Webseiten.
+- Dreaming bei Context engineering: die automatische Konsolidierung des Gedächtnisses
+  zwischen den Sessions, das Gegenstück zum Continuation Prompt von Hand. Risiko:
+  falsche Notizen werden dauerhaft; Memory-Dateien liest man nach wie Code. Keine
+  eigene Übung.
+
+**Continuation-Zyklus — nur die vier Schritte, nicht der Inhalt:**
+
+```
+  "create a continuation prompt in folder 'continuations'"
+        |
+        v
+  arbeiten --> "update the continuation prompt" --> /clear (spätestens bei 25 %)
+     ^                                                   |
+     +----------------- "read continuations" <-----------+
+```
+
+**L9 — Tutorial lokal.** tmux-Session anlegen und detachen, Claude darin starten,
+`/rename <name>` für einen sprechenden Sessionnamen, Continuation-Zyklus,
+`/remote-control`.
+
+**L11 — Tutorial LeoCloud.** Der lokale Agent erstellt das Deployment, im Pod läuft
+Claude im Yolo-Modus (`--dangerously-skip-permissions`) — vertretbar, weil der Pod die
+Grenze ist.
+
+```
+  Laptop                              LeoCloud, Namespace des Schülers
+  claude --- kubectl apply ---------> Deployment + PVC (Home)
+         --- kubectl exec ----------> tmux: claude --dangerously-skip-permissions
+  Handy  <-- /remote-control -------- /rename <projekt>
+```
+
+- Vorab: LeoCloud-CLI installieren und `leocloud auth login` (User-Manual).
+- Öffentliches Basis-Image mit `sleep infinity`, PVC als Home; Claude Code und tmux
+  einmalig darin installiert. Kein eigenes Image, weil Docker erst ab L14 kommt.
+- Jeder Schüler meldet sich mit `/login` mit seinem eigenen Konto an.
+- Für git ein Fine-grained Token nur für das eine Repo.
+- Ausblick, nicht umgesetzt: Der Pod-Agent startet je Projekt eigene Subagenten und
+  Pods.
+- Ob die LeoCloud langlaufende interaktive Pods mit Internetzugang erlaubt, wird
+  getestet (Aufgabe 7.2).
+
+**L12 — Tutorial Ralph-Loop.** Eine Shell-Schleife ruft den Agenten mit demselben
+Prompt immer wieder auf; der Zustand liegt in Dateien im Repo, nicht im Kontext. Der
+Koordinator ist agentenunabhängig: dieselbe Schleife mit Claude und mit der Gemini
+CLI. Abbruchkriterium als Pflicht.
+
+**L25 — Tutorial Graph engineering.** Eine Aufgabe wird in Knoten zerlegt; parallele
+Knoten laufen je in einem eigenen git-Worktree auf eigenem Branch, danach Merge und
+Review. Worktrees werden hier eingeführt, nicht beim Ralph-Loop: Ein einzelner Loop
+braucht keinen.
+
+**Begriffe mit Quellen.** Loop und Graph engineering sind seit Mitte 2026 gebräuchlich
+(geprüft 2026-11-29):
+
+- Lulla, Nersesyan, Mohsenimofidi, Treude, Baltes: *Loop Engineering: Building Blocks,
+  Adoption, and Impact*, arXiv:2608.21884 (2026). Befund: Von 217 Projekten mit
+  Agenten-Loops committen die meisten die Konfiguration, aber kaum die State-Dateien —
+  Argument für den Continuation Prompt im Repo.
+- Feng et al.: *Graph Engineering in the Era of LLM Agents: From Individual
+  Intelligence to System Intelligence*, arXiv:2608.21156 (2026).
+- Anthropic: *Components of agent memory* (Dreaming).
+
+Weitere vom Lehrenden genannte Quellen (Huang et al., Tieu et al., IBM, LangChain,
+DataCamp) werden vor der Aufnahme in „Further reading" einzeln geprüft.
+
 ## Jahresrahmen
 
 ```

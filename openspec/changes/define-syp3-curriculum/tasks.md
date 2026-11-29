@@ -54,3 +54,14 @@
 - [x] 6.5 Bilder mit deutschem Text nachzeichnen (Folien 4, 7, 11, 14); die Mindmaps nach den Freeplane-Dateien in `assets/freeplane/` als `@startmindmap`; Prüfung: Diagramme rendern, Inhalt stimmt mit dem Original überein
 - [x] 6.6 Herkunftsklasse `quoted` in P11 (`setup-curriculum-repository`) und `tools/rights-report.py` ergänzen, dekorative Bilder nur in Moodle; Prüfung: der Report zählt `quoted` getrennt, kein dekoratives fremdes Bild im Site-Build
 - [ ] 6.7 Module `uml-overview` (L21, WBS nach UML 2.5), `uml-class-object` (L22, DOM), `uml-use-case` (L23), `uml-activity-state` (L24), `uml-architecture` (L25) nach D13 schreiben; Prüfung: nur die Notationselemente aus der Tabelle in D13, alle Diagramme als PlantUML, kein Projektthema als Beispiel
+
+## 7. Nachtrag 2026-11-29: KI-Agenten als Übersicht plus Tutorials (D16)
+
+- [ ] 7.1 `curriculum.yaml` umstellen: neue IDs und Titel für L8, L9, L11, L12 und L25 nach D16, `requires` nachziehen, alte Module ersetzen; `coverage.md` auf die Requirements von `praxis-ai` bringen; Prüfung: `tools/check-curriculum.py` ohne Befund, jedes Requirement nennt ein Topic
+- [ ] 7.2 Spike LeoCloud: Deployment mit öffentlichem Basis-Image, `sleep infinity` und PVC als Home anlegen; prüfen, ob der Pod dauerhaft läuft, `api.anthropic.com` und `github.com` erreicht, tmux und Claude Code sich installieren lassen und das Home einen Neustart übersteht; danach löschen; Prüfung: Ergebnis in D16 vermerkt
+- [ ] 7.3 Modul L8 (Übersicht) nach D16 schreiben; Prüfung: Fig. 1, die fünf Stufen je mit Beispiel, Geltungsbereich und Konfigurationsdateien, Skills/Commands/MCP je ein Satz, Dreaming und LeoCloud-Skill, Continuation-Zyklus nur als die vier Schritte
+- [ ] 7.4 Modul L9 (Tutorial lokal) schreiben; Prüfung: tmux anlegen, detachen, wieder aufnehmen; `/rename`; Continuation-Zyklus mit `/clear` bei 25 %; `/remote-control`
+- [ ] 7.5 Modul L11 (Tutorial LeoCloud) schreiben, nach dem Ergebnis von 7.2; Prüfung: Vorab-Schritte laut User-Manual, der lokale Agent erstellt Deployment und PVC, Claude im Yolo-Modus im Pod mit eigenem Konto, Begründung der Grenze, Ausblick auf Subagenten und weitere Pods
+- [ ] 7.6 Modul L12 (Tutorial Ralph-Loop) schreiben; Prüfung: dieselbe Schleife mit Claude und mit der Gemini CLI, Zustand in Dateien im Repo, Abbruchkriterium
+- [ ] 7.7 Modul L25 (Tutorial Graph engineering) schreiben; Prüfung: Zerlegung in Knoten, parallele Knoten in eigenen git-Worktrees, Merge und Review, Bezug zum Loop als Knoten
+- [ ] 7.8 Übrige Quellen aus D16 (Huang et al., Tieu et al., IBM, LangChain, DataCamp) prüfen, bevor sie in „Further reading" stehen; Prüfung: jede genannte Quelle ist abrufbar und sagt, wofür sie zitiert wird
