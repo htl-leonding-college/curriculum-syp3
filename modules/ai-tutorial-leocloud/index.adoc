@@ -1,4 +1,4 @@
-= Shaping the agent's working environment
+= Tutorial: an agent in a LeoCloud pod
 :topic-id: ai-tutorial-leocloud
 :icons: font
 :source-highlighter: rouge
@@ -15,22 +15,20 @@ endif::[]
 
 == Learning outcomes
 
-* [[lo-1]] Name the parts of a harness and say what each one decides
-* [[lo-2]] Write a project instruction file that visibly changes how an agent
-  works
-* [[lo-3]] Choose which tools and permissions an agent gets, and justify the
-  choice
-* [[lo-4]] Tell a harness problem from a model problem when a result is bad
-* [[lo-5]] Keep the harness under version control and review it like code
+* [[lo-1]] Install the LeoCloud skill into your project repository the way `llms.txt` describes, and say what it changes for the agent
+* [[lo-2]] Let your local agent create a deployment with a persistent home in your namespace, and check the result yourself
+* [[lo-3]] Run Claude Code in yolo mode in the pod with your own account, and say which boundary the pod draws and which it does not
+* [[lo-4]] Keep the agent working while your laptop is closed, and say what survives a restart of the pod
 
-== The model is the small part
+== What you set up
 
-The previous two lessons treated the agent as a thing you talk to. It is not.
-What you talk to is a *harness*: a program that assembles an input, calls a
-model, and then does something with the answer — writes a file, runs a command,
-calls the model again.
+In the last tutorial the agent ran on your computer and stopped when the
+computer did. Now your local agent creates a small Linux machine for you in the
+LeoCloud — a pod with a persistent home — and a second agent works in it, in
+tmux, without asking before every command. You reach it from your phone.
 
-[plantuml,harness-parts,svg]
+.An agent in a LeoCloud pod (own)
+[plantuml,ai-leocloud-pod,svg]
 ----
 @startuml
 <style>
@@ -39,181 +37,355 @@ arrow { LineColor #5A6B7D; FontColor #21303F }
 </style>
 skinparam shadowing false
 skinparam defaultFontName Helvetica
-
-rectangle "harness" {
-  rectangle "instructions\nproject rules, conventions" as I #FAF0D9
-  rectangle "context\nfiles, output, history" as C #E3ECF8
-  rectangle "tools\nread, edit, run, search" as T #E4F0E4
-  rectangle "permissions\nwhat may run unasked" as P #ECE6F7
+node "your laptop" as L {
+  rectangle "claude\n(asks before commands)" as LC
+  folder "repository\n.claude/skills/leocloud" as LR #FAF0D9
 }
-rectangle "model" as M #F0F2F5
-I --> M
-C --> M
-M --> T : "wants to act"
-P --> T : "allows or blocks"
-T --> C : "result becomes context"
+cloud "LeoCloud, your namespace" as NS {
+  node "pod  agent-box\nubuntu, sleep infinity" as P #E4F0E4 {
+    rectangle "tmux  syp-export\nIS_SANDBOX=1 claude\n--dangerously-skip-permissions" as PC
+  }
+  database "volume claim  agent-home\nhome /root: Claude Code, login,\nclone of the repository" as PVC #FAF0D9
+}
+rectangle "GitHub\nyour project repository" as GH
+rectangle "phone or browser\nclaude.ai/code, Claude app" as M #E3ECF8
+LC -right-> P : kubectl apply\nkubectl exec
+P -down-> PVC
+PC -right-> GH : git push\n(token for one repository)
+M -up-> PC : /remote-control
 @enduml
 ----
 
-Three of those four boxes are yours. You cannot change the model; you decide
-everything around it. That is why two people with the same model and the same
-project get results of very different quality — one of them shaped the harness,
-the other one typed harder.
+As in the last tutorial, each task says what must work afterwards. Try it
+first; open the hints when you are stuck. Work in the repository of your
+project.
 
-*Harness engineering* is the work of shaping those boxes so that the ordinary
-case comes out right without anybody repeating themselves.
+== Before you start
 
-== The instruction file
+* You have done the tutorial on your own machine: tmux, `/rename`,
+  `/remote-control`.
+* `leocloud` and `kubectl` are installed as the user manual describes. On
+  Windows, everything happens in WSL; there is no `leocloud` for Windows.
+* You have logged in yourself with `leocloud auth login`, and
+  `kubectl config current-context` prints `leocloud`. Your agent never runs the
+  login — the LeoCloud skill forbids it, and the command waits for your browser.
+* Your project repository is on GitHub, and you may create a token for it.
+* You have a claude.ai subscription. The agent in the pod logs in with your own
+  account, and Remote Control needs the subscription.
 
-Every agent tool reads a file of standing instructions from the repository —
-`AGENTS.md`, `CLAUDE.md` or whatever the tool calls it. It is prepended to the
-conversation, every session, whether you remember it or not.
+== Task 1: teach your agent the rules of the LeoCloud
 
-That makes it the single highest-leverage file in the repository, and the one
-students consistently misuse. It is not documentation and it is not a wish list.
-It is the set of rules that would otherwise have to be repeated in every prompt.
+Your agent does not know the LeoCloud. Install the LeoCloud skill and the ghcr
+skill into your project repository, exactly the way
+https://cloud.htl-leonding.ac.at/llms.txt describes, and commit them. Then ask
+the agent, in a new session, what the rules of the LeoCloud are.
+
+.Hints
+[%collapsible]
+====
+Give the agent the address and let it do the work:
+
+----
+Read https://cloud.htl-leonding.ac.at/llms.txt and install the two skills it
+names into this repository. Do not deploy anything yet.
+----
+
+The skills land in `.claude/skills/leocloud/SKILL.md` and
+`.claude/skills/ghcr/SKILL.md`. Claude Code reads `.claude/skills/` at the start
+of a session; a session that was already running does not know them yet.
+
+This is harness engineering: you do not explain the platform in every prompt,
+the repository carries the knowledge, and every teammate's agent gets the same.
+====
+
+*Check:* `git log` shows both skill files. A new session answers that a
+namespace has one hostname and that a volume claim may request at most 20Gi,
+and names the skill as its source.
+
+== Task 2: your agent builds the box
+
+Let your local agent create, in your namespace:
+
+* a volume claim `agent-home` of 5Gi,
+* a deployment `agent-box` with one pod: the public image `ubuntu:24.04`,
+  which only waits (`sleep infinity`), the volume claim as home `/root`, and
+  tmux, git and curl installed at every start.
+
+The pod must have no access to the cluster. The manifest goes into your
+repository, under `leocloud/agent-box.yaml`. Read it before the agent applies
+it.
+
+.Hints
+[%collapsible]
+====
+The LeoCloud skill says: an application runs from an image you build yourself.
+Your agent will object to `ubuntu:24.04`. Tell it why it is right here:
+
+----
+The agent box is a tool for me, not an application: no service, no ingress,
+no own image. Write leocloud/agent-box.yaml, show it to me, and apply it only
+after I agree.
+----
+
+There is no own image because Docker comes later in the year. The price: what
+is installed outside the home is gone after a restart. That is why the start
+command installs tmux every time; Claude Code lives in the home and stays.
+
+Compare your agent's manifest with this one. It does not have to look the same;
+it has to do the same.
+
+[source,yaml]
+----
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agent-home
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-box
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                       # one pod at a time on the one volume
+  selector:
+    matchLabels:
+      app: agent-box
+  template:
+    metadata:
+      labels:
+        app: agent-box
+    spec:
+      automountServiceAccountToken: false  # the agent gets no access to the cluster
+      containers:
+        - name: box
+          image: ubuntu:24.04
+          command: ["bash", "-c"]
+          args:
+            - |
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y tmux git curl ca-certificates
+              [ -f /root/.profile ] || cp /etc/skel/.bashrc /etc/skel/.profile /root/
+              exec sleep infinity
+          volumeMounts:
+            - name: home
+              mountPath: /root
+          resources:
+            requests:
+              memory: 1Gi
+            limits:
+              memory: 4Gi
+      volumes:
+        - name: home
+          persistentVolumeClaim:
+            claimName: agent-home
+----
+
+* A new volume claim is empty, so `/root` is empty too. The line with
+  `/etc/skel` gives it the default shell files; the Ubuntu `.profile` puts
+  `~/.local/bin` into the `PATH`, where Claude Code will be installed.
+* `Recreate` stops the old pod before the new one starts. With the default
+  rolling update, a new pod may wait for a volume the old one still holds.
+====
+
+*Check:* `kubectl get pods` shows `agent-box-…` as `Running`, and
+`kubectl get pvc` shows `agent-home` as `Bound`. `kubectl exec deploy/agent-box
+\-- tmux -V` prints a version.
+
+== Task 3: Claude Code and your repository in the pod
+
+Open a tmux session in the pod. Install Claude Code there, log in with your own
+account, and clone your project repository. git may reach only this one
+repository.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+kubectl exec -it deploy/agent-box -- tmux new -A -s syp-export
+----
+
+`-A` attaches to the session if it exists and creates it otherwise; the same
+command brings you back later. In the pod:
+
+[source,bash]
+----
+curl -fsSL https://claude.ai/install.sh | bash   # lands in ~/.local/bin
+exec bash -l                                     # read .profile again: PATH
+claude --version
+----
+
+* `claude`, then `/login`: Claude Code shows an address. Open it on your laptop,
+  log in, and paste the code back into the pod. The login is stored in the
+  home and survives a restart.
+* Token: on GitHub, _Settings → Developer settings → Fine-grained tokens_.
+  Repository access: _Only select repositories_, your project. Permission:
+  _Contents: Read and write_. Short expiry.
+* Clone with the token as password, stored in the home:
+
+[source,bash]
+----
+git config --global credential.helper store
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git clone https://github.com/<user>/<repo>.git    # user name, then the token
+----
+====
+
+*Check:* In the pod, `claude --version` answers, `/status` shows your account,
+and `git push` of a small change works. Cloning another of your private
+repositories is refused.
+
+== Task 4: yolo mode, and why it is allowed here
+
+Start Claude Code in the clone without permission prompts. Try
+`claude --dangerously-skip-permissions` first and read what it says. Then start
+it so that it works, and give the session the name of the tmux session.
+
+.Hints
+[%collapsible]
+====
+In the pod you are `root`. Claude Code refuses to skip all permission checks
+as root. With `IS_SANDBOX=1` you state explicitly that the environment is the
+sandbox:
+
+[source,bash]
+----
+cd ~/<repo>
+IS_SANDBOX=1 claude --dangerously-skip-permissions -n syp-export
+----
+
+Write down, in two sentences, why this is acceptable in the pod and not on your
+laptop. The table below helps.
+====
+
+*Check:* The agent runs commands without asking, and you can name what it can
+reach and what it cannot.
 
 [cols="1,1",options="header"]
 |===
-|Belongs in it |Does not
+|The agent in the pod can |The agent in the pod cannot
 
-|"Build with `./gradlew build`, not with the IDE."
-|"This project is a booking system for a sports club." — that is the README
+|change and delete everything in the pod and its home
+|see your laptop, its files, its keys or its `~/.kube/config`
 
-|"Tests live next to the class, named `*Test.java`."
-|"Write good code." — no behaviour follows from it
+|use the internet
+|create, change or delete anything in the cluster (no service-account token)
 
-|"German text uses ä ö ü ß, identifiers stay ASCII."
-|A copy of the coding standard — link it instead
+|push to your one project repository
+|push to your other repositories
 
-|"Never commit to `main`; branch first."
-|Anything that changes weekly — it goes stale and nobody notices
+|use your Claude account
+|outlive a `kubectl delete pvc`
 |===
 
-Two properties make an instruction useful: it is *checkable* — you can tell
-afterwards whether it was followed — and it *changes an action*. "Be careful
-with the database" fails both. "Every schema change goes into a migration file
-under `db/migration/`" passes both.
+The right column is the boundary. The left column is what you accept: the
+agent may break the box and the repository. Both can be repaired — the box by
+applying the manifest again, the repository with git history and branch
+protection.
 
-Keep it short. An instruction file of two hundred lines is read in full, every
-turn, and it competes for space with your actual question — the context problem
-of the previous lesson, self-inflicted.
+== Task 5: close the laptop
 
-== Tools and permissions
+Give the agent in the pod a task that takes a while. Connect it with
+`/remote-control`, detach, end the `kubectl exec` and close your laptop. Follow
+and steer the agent from your phone. Then, back at the laptop, restart the pod
+and find out what is still there.
 
-An agent that can only produce text is safe and slow. An agent that may run any
-command is fast and can delete your work. The permission settings are where you
-choose a point between those, and the choice is yours to defend.
+.Hints
+[%collapsible]
+====
+* `/remote-control` in the pod session, then detach with kbd:[Ctrl+b] kbd:[d]
+  or `! tmux detach`. The `kubectl exec` ends; tmux and the agent in the pod go
+  on.
+* Use the continuation cycle in the pod as on your laptop, and let the agent
+  commit and push `continuations/`. Then your laptop agent can go on where the
+  pod agent stopped, and back.
+* Restart: `kubectl rollout restart deployment/agent-box`, then
+  `kubectl get pods -w` until the new pod is `Running`.
+* After the restart, `kubectl exec -it deploy/agent-box -- tmux new -A -s
+  syp-export` opens a new tmux session. In it, `claude -r syp-export` brings
+  back the conversation.
+====
 
-The useful default is a *three-tier* split:
+*Check:* The agent's answer shows up on your phone while the laptop is closed.
+After the restart, Claude Code, the login, the clone and the conversation are
+still there; the tmux session and the running agent are not.
 
-[cols="1,2",options="header"]
+== What survives what
+
+[cols="2,1,1,1,1",options="header"]
 |===
-|Tier |Examples
+|Event |tmux session and running agent |conversation |home: Claude Code, login, clone |pushed commits
 
-|*allowed without asking* — read-only or trivially reversible
-|read a file, search the repository, `git status`, `git diff`, run the tests
+|laptop closed, `kubectl exec` ended
+|yes |yes |yes |yes
 
-|*asks first* — changes something that matters
-|edit a file, `git commit`, install a dependency, write outside the project
+|pod restarted (`rollout restart`, maintenance of the cluster)
+|no |yes, with `claude -r` |yes |yes
 
-|*never* — irreversible or reaches other people
-|`git push --force`, `rm -rf`, deleting branches, anything that sends data
- somewhere
-|===
+|`kubectl delete deployment`, applied again
+|no |yes, with `claude -r` |yes |yes
 
-Two rules behind that table. *Reversibility decides the tier*: a mistake you can
-undo with `git restore` is cheap, one that has left the machine is not. And
-*approval is not permanent* — allowing a command once in a session is not the
-same as putting it in the settings file for every future session.
-
-NOTE: Approving everything because the prompts are annoying is a decision too,
-and the one that most often ends with "it deleted my branch". If the prompts
-annoy you, allow the read-only commands explicitly instead — that removes most
-of them and none of the safety.
-
-== Reusable instructions
-
-Some instructions are not standing rules but *procedures*: how this project
-does a release, how a new module is reviewed, what a bug report must contain.
-Repeating them per prompt wastes the same effort every time; putting them in the
-instruction file makes every session carry them whether or not they are needed.
-
-They belong in their own files — a prompts folder, the tool's command or skill
-mechanism, whatever it offers — and are invoked when the situation arises. The
-principle is the one from every other part of this course: *write it down once,
-in the repository, next to the work it governs.*
-
-== Whose fault is a bad result?
-
-When the answer is wrong, the useful question is which box failed. The symptoms
-separate cleanly:
-
-[cols="1,2",options="header"]
-|===
-|Symptom |Usually
-
-|It invented a method that does not exist
-|*model* — verify, do not argue
-
-|It used the wrong build command, the wrong folder, the wrong style
-|*instructions* — the rule was missing or unfollowable
-
-|It answered about a file it never opened, or contradicted the code
-|*context* — it did not have what it needed
-
-|It stopped and asked instead of doing the obvious thing
-|*permissions* — it was not allowed
-
-|It did the right thing but destroyed something else
-|*permissions* — the tier was too generous
+|`kubectl delete pvc`
+|no |no |no |yes
 |===
 
-Only the first line is the model's fault, and it is the only one you cannot fix.
-The other four are yours, which is good news: they are repairable, and the repair
-holds for everybody on the team.
+Deleting the volume claim destroys the home at once and for good; nobody can
+bring it back. Commit and push before you delete anything. To stop the box
+without losing the home: `kubectl scale deployment/agent-box --replicas=0`.
 
-== The harness is code
+== Where this leads
 
-The instruction file, the permission settings and the procedure files are
-*committed*. They are reviewed in a pull request like anything else, and a change
-to them is a change to how the whole team works.
-
-Three consequences worth stating:
-
-* An instruction that only lives on one laptop helps one person. In the
-  repository it helps four, including the one who joins in February.
-* Secrets never go in. The instruction file is read by a model and is public in
-  the repository; an API key in it is a published API key.
-* When an instruction turns out to be wrong, fix the file, do not work around it
-  in prompts. A workaround repeated four times is a rule waiting to be written.
+The agent in the pod could do more: start subagents for parts of a task, or
+create further pods, one per project or per branch. It would need rights in the
+cluster for that — exactly what this tutorial withholds. Giving them is a
+deliberate step with a new boundary, not a side effect. The graph tutorial
+shows the local version of the idea: several agents, each in its own worktree.
 
 == Decisions
 
-* Every project repository carries an instruction file, committed, under fifty
-  lines, holding only rules that change an action.
-* Read-only commands are allowed without asking. Committing, pushing and
-  installing dependencies always ask.
-* `push --force`, branch deletion and any command that sends data outside the
-  repository are never granted standing permission.
-* Procedures that repeat get their own file in the repository, not a paragraph in
-  the instruction file.
-* No credentials, no personal data and no student data in any harness file.
-* A change to the harness goes through a pull request like a change to the code.
+* The local agent creates the pod, and you read the manifest first. You use the
+  agent with prompts where it touches shared infrastructure, and without them
+  only inside the box.
+* A public `ubuntu` image instead of an own image, because Docker comes later
+  in the year. The agent box is a tool, not an application; the rule of the
+  LeoCloud skill about own images is meant for applications.
+* The home lives in a volume claim; everything outside it is rebuilt at every
+  start.
+* `IS_SANDBOX=1` is set by you, by hand, in the pod — never on your laptop. The
+  variable does not make anything safe; it says that you have made it safe.
+* No service-account token, no service, no ingress: the pod reaches out, nobody
+  reaches in except through `kubectl exec` and Remote Control.
+* A fine-grained token for one repository, not your password and not a token
+  for everything.
+* Each student logs in with their own Claude account. A shared login shares the
+  limits, the history and the responsibility.
 
 == Pitfalls
 
-* An instruction file that describes the project instead of governing it. It
-  costs context in every session and changes nothing.
-* Instructions nobody can check — "write clean code", "be careful". They read
-  well and do nothing.
-* Letting the file grow until it crowds out the question you actually asked.
-* Approving everything once and never revisiting it. The session where that
-  matters is the one where you were not watching.
-* Blaming the model for a missing rule. Four people repeating the same
-  correction is a missing line in a file.
-* Keeping the harness out of version control, so the person who joins later
-  works with a different agent than everybody else.
+* Asking the agent to run `leocloud auth login`. It cannot finish without your
+  browser; run it yourself.
+* `kubectl` pointing at another cluster. Check `kubectl config current-context`
+  before every `apply` and `delete`.
+* `claude: command not found` in the pod. The home was empty and has no
+  `.profile`, or the shell was started before the installation; run
+  `exec bash -l`.
+* `kubectl exec -it deploy/agent-box -- bash` without tmux. The agent stops
+  when the connection does.
+* A classic token or a token for all repositories. If the box is misused, the
+  damage reaches every repository the token reaches.
+* Yolo mode on your laptop "because it worked in the pod". The boundary was the
+  pod, not the agent.
+* `kubectl delete pvc` to "start clean". The home, the login and every unpushed
+  commit are gone.
+* Leaving the box running all year. Scale it to zero when you do not need it.
 
 == Terminology
 
@@ -221,32 +393,33 @@ Three consequences worth stating:
 |===
 |Deutsch |English
 
-|Rahmenwerk um das Modell
-|harness
+|Namensraum
+|namespace
 
-|Projektanweisungen
-|project instructions
+|Speicheranforderung, persistentes Volume
+|persistent volume claim (PVC)
 
-|stehende Regel
-|standing instruction
+|Basis-Image
+|base image
 
-|Werkzeug
-|tool
+|Berechtigungsabfragen überspringen
+|skip permissions (yolo mode)
 
-|Berechtigung, Freigabe
-|permission
+|Grenze, abgeschottete Umgebung
+|boundary, sandbox
 
-|umkehrbar
-|reversible
-
-|Arbeitsablauf
-|procedure, workflow
+|Zugangstoken mit feinen Rechten
+|fine-grained personal access token
 |===
 
 == Further reading
 
-* The documentation of the agent tool used in class — instruction file,
-  permissions, procedures
-* Module `ai-context-continuation` — why a long instruction file costs you
-  something
-* Module `ai-agentic-loops` — what the harness does with the answer it gets back
+* LeoCloud for agents, https://cloud.htl-leonding.ac.at/llms.txt
+* LeoCloud: _User manual_ (German; the contract),
+  https://cloud.htl-leonding.ac.at/html/user-manual.html
+* Anthropic: _Configure permissions_ (permission modes, skipping permissions),
+  https://code.claude.com/docs/en/permissions
+* GitHub: _Managing your personal access tokens_ (fine-grained tokens),
+  https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+* Kubernetes: _Persistent Volumes_,
+  https://kubernetes.io/docs/concepts/storage/persistent-volumes/

@@ -499,6 +499,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-local]
+    status: ready
 
   - id: ai-tutorial-ralph-loop
     title: "Tutorial: a Ralph loop with any agent"
