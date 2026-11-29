@@ -1,5 +1,5 @@
 = Shaping the agent's working environment — exercises
-:topic-id: ai-harness-engineering
+:topic-id: ai-tutorial-leocloud
 :icons: font
 :source-highlighter: rouge
 

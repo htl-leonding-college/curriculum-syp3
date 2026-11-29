@@ -1,5 +1,5 @@
 = Language models and prompting — questions
-:topic-id: ai-basics-prompting
+:topic-id: ai-overview
 :icons: font
 
 ifdef::env-github[]

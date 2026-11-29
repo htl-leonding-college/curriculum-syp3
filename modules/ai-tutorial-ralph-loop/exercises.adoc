@@ -1,5 +1,5 @@
 = Repeating workflows and stop conditions — exercises
-:topic-id: ai-agentic-loops
+:topic-id: ai-tutorial-ralph-loop
 :icons: font
 :source-highlighter: rouge
 

@@ -1,5 +1,5 @@
 = Working with AI agents, first steps
-:topic-id: ai-basics-prompting
+:topic-id: ai-overview
 :icons: font
 :source-highlighter: rouge
 :experimental:

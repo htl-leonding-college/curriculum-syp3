@@ -1,5 +1,5 @@
 = Repeating workflows and stop conditions — questions
-:topic-id: ai-agentic-loops
+:topic-id: ai-tutorial-ralph-loop
 :icons: font
 
 ifdef::env-github[]

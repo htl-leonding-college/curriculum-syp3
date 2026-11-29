@@ -51,12 +51,13 @@ Unterrichte —, geprüft durch die Prüfungen 2, 3 und 5.
 
 | Requirement | Themen | Quelle |
 |---|---|---|
-| Grundlagen und Aufgabenformulierung | `ai-basics-prompting` | — |
-| Kontext bewusst bereitstellen | `ai-context-continuation` | — |
-| Arbeit über eine Sitzungsgrenze hinweg fortsetzen | `ai-context-continuation` | eigene Continuation-Prompts |
-| Das Arbeitsumfeld des Agenten gestalten | `ai-harness-engineering` | — |
-| Wiederholende Abläufe erkennen und begrenzen | `ai-agentic-loops` | — |
-| Verantwortung für das Ergebnis bleibt beim Schüler | `ai-result-verification`, `ai-project-integration` | — |
+| Stufen der Arbeit mit KI-Agenten einordnen | `ai-overview` | arXiv:2608.21884, arXiv:2608.21156, Anthropic *Components of agent memory* |
+| Geltungsbereich der Konfiguration unterscheiden | `ai-overview`, `ai-tutorial-leocloud` | LeoCloud `llms.txt` und Skill |
+| Arbeit über eine Sitzungsgrenze hinweg fortsetzen | `ai-tutorial-local` | eigene Continuation-Prompts |
+| Agenten-Sitzung lokal und entfernt betreiben | `ai-tutorial-local`, `ai-tutorial-leocloud` | LeoCloud-User-Manual, Test D16 |
+| Wiederholende Abläufe agentenunabhängig ausführen und begrenzen | `ai-tutorial-ralph-loop` | — |
+| Teilaufgaben als Graph ausführen | `ai-tutorial-graph` | arXiv:2608.21156 |
+| Verantwortung für das Ergebnis bleibt beim Schüler | `ai-result-verification`, `ai-overview` | — |
 
 ## curriculum/praxis-container
 

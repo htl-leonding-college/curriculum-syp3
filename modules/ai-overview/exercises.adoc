@@ -1,5 +1,5 @@
 = Working with AI agents, first steps — exercises
-:topic-id: ai-basics-prompting
+:topic-id: ai-overview
 :icons: font
 
 ifdef::env-github[]

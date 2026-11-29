@@ -453,8 +453,8 @@ topics:
     requires: [asciidoctor-basics, git-conflicts-remotes]
     status: ready
 
-  - id: ai-basics-prompting
-    title: Working with AI agents, first steps
+  - id: ai-overview
+    title: "Working with AI agents: five stages"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
@@ -463,10 +463,9 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [git-basics]
-    status: ready
 
-  - id: ai-context-continuation
-    title: Providing context and continuing across sessions
+  - id: ai-tutorial-local
+    title: "Tutorial: an agent session on your own machine"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
@@ -474,8 +473,7 @@ topics:
     lesson: 9
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-basics-prompting]
-    status: ready
+    requires: [ai-overview]
 
   - id: openspec-hands-on
     title: Running a change end to end
@@ -486,11 +484,11 @@ topics:
     lesson: 10
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-context-continuation, sdd-why-specs, git-conflicts-remotes]
+    requires: [ai-tutorial-local, sdd-why-specs, git-conflicts-remotes]
     status: ready
 
-  - id: ai-harness-engineering
-    title: Shaping the agent's working environment
+  - id: ai-tutorial-leocloud
+    title: "Tutorial: an agent in a LeoCloud pod"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
@@ -498,11 +496,10 @@ topics:
     lesson: 11
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [openspec-hands-on]
-    status: ready
+    requires: [ai-tutorial-local]
 
-  - id: ai-agentic-loops
-    title: Repeating workflows and stop conditions
+  - id: ai-tutorial-ralph-loop
+    title: "Tutorial: a Ralph loop with any agent"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
@@ -510,8 +507,7 @@ topics:
     lesson: 12
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-harness-engineering]
-    status: ready
+    requires: [ai-tutorial-local]
 
   - id: review-milestone-1
     title: First milestone review
@@ -638,7 +634,7 @@ topics:
     lesson: 23
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-agentic-loops]
+    requires: [ai-tutorial-ralph-loop]
 
   - id: review-milestone-3
     title: Third milestone review
@@ -651,8 +647,8 @@ topics:
     prerequisite_for: none
     requires: [review-milestone-2, governance-acceptance]
 
-  - id: ai-project-integration
-    title: Agents in the running project
+  - id: ai-tutorial-graph
+    title: "Tutorial: graph engineering with git worktrees"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
@@ -660,7 +656,7 @@ topics:
     lesson: 25
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-result-verification]
+    requires: [ai-tutorial-ralph-loop, git-branching]
 
 # ============================================================================
 # Reserve U26-U30 — fällt bei Terminausfällen zuerst weg (D9)

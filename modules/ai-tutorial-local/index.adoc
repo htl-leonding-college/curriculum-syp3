@@ -1,5 +1,5 @@
 = Providing context and continuing across sessions
-:topic-id: ai-context-continuation
+:topic-id: ai-tutorial-local
 :icons: font
 :source-highlighter: rouge
 :experimental:
