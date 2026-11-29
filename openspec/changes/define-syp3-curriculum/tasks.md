@@ -59,7 +59,7 @@
 
 - [x] 7.1 `curriculum.yaml` umstellen: neue IDs und Titel für L8, L9, L11, L12 und L25 nach D16, `requires` nachziehen, alte Module ersetzen; `coverage.md` auf die Requirements von `praxis-ai` bringen; Prüfung: `tools/check-curriculum.py` ohne Befund, jedes Requirement nennt ein Topic
 - [x] 7.2 Spike LeoCloud: Deployment mit öffentlichem Basis-Image, `sleep infinity` und PVC als Home anlegen; prüfen, ob der Pod dauerhaft läuft, `api.anthropic.com` und `github.com` erreicht, tmux und Claude Code sich installieren lassen und das Home einen Neustart übersteht; danach löschen; Prüfung: Ergebnis in D16 vermerkt
-- [ ] 7.3 Modul L8 (Übersicht) nach D16 schreiben; Prüfung: Fig. 1, die fünf Stufen je mit Beispiel, Geltungsbereich und Konfigurationsdateien, Skills/Commands/MCP je ein Satz, Dreaming und LeoCloud-Skill, Continuation-Zyklus nur als die vier Schritte
+- [x] 7.3 Modul L8 (Übersicht) nach D16 schreiben; Prüfung: Fig. 1, die fünf Stufen je mit Beispiel, Geltungsbereich und Konfigurationsdateien, Skills/Commands/MCP je ein Satz, Dreaming und LeoCloud-Skill, Continuation-Zyklus nur als die vier Schritte
 - [ ] 7.4 Modul L9 (Tutorial lokal) schreiben; Prüfung: tmux anlegen, detachen, wieder aufnehmen; `/rename`; Continuation-Zyklus mit `/clear` bei 25 %; `/remote-control`
 - [ ] 7.5 Modul L11 (Tutorial LeoCloud) schreiben, nach dem Ergebnis von 7.2; Prüfung: Vorab-Schritte laut User-Manual, der lokale Agent erstellt Deployment und PVC, Claude im Yolo-Modus im Pod mit eigenem Konto, Begründung der Grenze, Ausblick auf Subagenten und weitere Pods
 - [ ] 7.6 Modul L12 (Tutorial Ralph-Loop) schreiben; Prüfung: dieselbe Schleife mit Claude und mit der Gemini CLI, Zustand in Dateien im Repo, Abbruchkriterium

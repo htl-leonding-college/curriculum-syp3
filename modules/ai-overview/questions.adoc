@@ -1,6 +1,7 @@
-= Language models and prompting — questions
+= Working with AI agents: five stages — questions
 :topic-id: ai-overview
 :icons: font
+:experimental:
 
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -10,198 +11,129 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== What does a language model do, and what follows for its reliability?
+== Name the five stages of working with AI agents and the problem each one solves
 
 covers: lo-1
 
 .Answer
 [%collapsible]
 ====
-It predicts likely continuations of text. Everything that looks like more than
-that — the apparent understanding, the plan, the apology after a correction — is
-a consequence of the same mechanism.
+. *Prompt engineering* — one request to the model; without it the answers are
+  vague or inconsistent.
+. *Context engineering* — what the agent sees and how much; without it the
+  context overflows, gets expensive and the agent loses focus.
+. *Harness engineering* — tools, permissions and instructions around the agent;
+  without it the agent can only talk, or it can do too much.
+. *Loop engineering* — repeated execution with a check after every round;
+  without it the agent stops too early or claims success without proof.
+. *Graph engineering* — several agents or steps, connected in parallel, in
+  sequence or under conditions; without it one agent tries to do every role.
 
-Two consequences decide how you have to work with it:
-
-*It has no source of truth.* It produces what is plausible. Plausible is usually
-also correct, and when it is not, the wrong answer arrives in exactly the same
-fluent, well-structured, confident form as a right one. There is no signal in the
-text that separates the two — which is why "it sounded sure" is worth nothing.
-
-*It has no memory between sessions* beyond the text in front of it. Every session
-starts from its input; yesterday's conversation does not exist unless you bring
-it along.
-
-An *agent* is a model plus tools: it reads your files, runs commands, edits code.
-That is what makes it genuinely useful, and it is also what raises the stakes,
-because a wrong prediction no longer stays in a chat window — it changes your
-repository. The countermeasure is not distrust but verification: run it, test it,
-read the diff.
+Each stage builds on the ones below: a loop of badly prompted agents with an
+overflowing context does not get better by running more often.
 
 Points the answer must contain:
 
-* Predicts likely continuations of text
-* No source of truth: wrong answers are as fluent as right ones
-* No memory beyond the session context
-* An agent adds tools, so a wrong prediction can change the repository
+* All five stages in order
+* One problem per stage
 ====
 
-== Which three ingredients make a task formulation checkable?
+== Which stage does each of these belong to: a continuation prompt, a skill, a shell loop that calls the agent until the tests pass, three agents working in three worktrees?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Continuation prompt: context engineering. Skill: harness engineering. The shell
+loop: loop engineering (a Ralph loop). Three agents in three worktrees: graph
+engineering.
+
+Points the answer must contain:
+
+* The four assignments
+====
+
+== A rule says "commit messages in English, one line, imperative". Where do you put it, and why there?
 
 covers: lo-2
 
 .Answer
 [%collapsible]
 ====
-. *What must be true afterwards* — the behaviour, not the activity.
-. *Where it belongs in the existing code* — the class, the file, the convention
-  to follow.
-. *How it will be checked* — the test, the command, the case that must pass.
-
-[cols="1,1",options="header"]
-|===
-|Weak |Better
-
-|"Write a booking system."
-|"Add a method `book(memberId, sessionId)` to `BookingService` that refuses a
- booking when the session is full or already started, and returns the reason.
- Follow the existing exception style in `MemberService`."
-
-|"Fix the bug."
-|"`GET /sessions` returns 500 when the group has no members. Stack trace below.
- Fix the cause, not the symptom, and add a test for the empty case."
-
-|"Is this good code?"
-|"Review this file for cases where a null list would crash it. List each with the
- line number."
-|===
-
-The third ingredient is the one people leave out, and it is the one that does the
-work. Without it you get an answer that is *plausible*; with it you get an answer
-that is *verified*, because the request itself carries the criterion by which it
-will be judged. It also protects you from the version of the task that was
-answered instead of the one you asked.
-
-Notice that these are the same three things a specification states — which is why
-prompting well and specifying well turn out to be the same skill.
+If it is a rule of the team, into the `CLAUDE.md` (or `AGENTS.md`) in the root of
+the repository: it is versioned, reviewed and applies to everyone who works in
+the project, whatever agent they use. If it is only your own habit, into the
+global `~/.claude/CLAUDE.md`, which applies to all your projects on your
+computer and to nobody else.
 
 Points the answer must contain:
 
-* What must be true afterwards, where it belongs in the existing code, how it
-  will be checked
-* The third is the one usually missing
+* Project file in the repository for team rules, global file for personal ones
+* The project file is versioned and shared
 ====
 
-== Name four failure modes and how you would notice each
+== Explain skill, command and MCP server in one sentence each
 
 covers: lo-3
 
 .Answer
 [%collapsible]
 ====
-[cols="1,2,2",options="header"]
-|===
-|Failure |What it looks like |How you notice
-
-|Confident wrongness
-|a clean, well-argued answer that is simply false
-|only by checking the claim — the text gives no signal
-
-|Invented interfaces
-|a method with an entirely plausible name that does not exist
-|it does not compile, or the documentation has no such method
-
-|Outdated practice
-|patterns from an older framework version, presented as current
-|deprecation warnings; the current documentation says otherwise
-
-|Silent scope creep
-|it also "improves" four files you did not ask about
-|read the diff — the file list is longer than the task
-
-|Agreeing with you
-|you push back on a correct answer and it folds
-|the answer changed although no new argument appeared
-|===
-
-The last one is worth a moment: agreement is not evidence. If pushing back
-changes the answer without a new fact being introduced, neither version has been
-established.
-
-The general countermeasure is not suspicion but *verification*, and it is exactly
-what you would do with a classmate's pull request: run it, test it, read the diff
-before merging. The difference is only that the agent produces plausible work far
-faster than a classmate, so the reading is the bottleneck and skipping it is
-tempting.
+A *skill* is a folder with a `SKILL.md` that teaches the agent one kind of task;
+the agent loads it when the task comes up, like the LeoCloud skill for deploying.
+A *command* is a prompt started by name with a slash, either built in such as
+`/clear` or your own Markdown file in `.claude/commands/`. An *MCP server* is a
+program that connects the agent to an outside system through the Model Context
+Protocol; its tool descriptions take up context in every session, so a
+command-line tool is often the cheaper choice.
 
 Points the answer must contain:
 
-* Confident wrongness, invented interfaces, outdated practice, silent scope creep,
-  folding under pushback
-* Countermeasure is verification: run, test, read the diff
+* Skill: instructions for a kind of task, loaded when needed
+* Command: a prompt started with a slash
+* MCP server: connection to an outside system; costs context
 ====
 
-== What may you hand to an agent, and what must stay out?
+== Describe the continuation cycle. How does dreaming relate to it?
 
 covers: lo-4
 
 .Answer
 [%collapsible]
 ====
-*May:* code in your own repository, public documentation, your own text, test
-data you generated.
+"Create a continuation prompt in folder 'continuations'" once; then, while
+working, "update the continuation prompt", clear the context with `/clear` at
+25 % at the latest, and "read continuations" to go on. The context stays small,
+and the state lies in the repository instead of in a chat.
 
-*Must not:* personal data of other people — names, marks, addresses, attendance
-records of real members. That is not a matter of taste; it falls under the
-school's data protection rules, and a prompt is a transfer to a third party.
-Where you need realistic data, generate synthetic records.
-
-*Careful:* credentials, tokens, private keys, connection strings. They belong in
-neither prompts nor repositories, and a token pasted "just to debug this" has to
-be treated as leaked and rotated.
-
-Underneath all three lines is one rule that does not move: *you are responsible
-for what you commit*, regardless of who or what wrote it. "The agent did it" is
-not a defence for a licence violation, a leaked key, or a wrong result — and in
-this course the use of agents is open anyway. Hiding it is not the concern; being
-unable to explain the result is.
+Dreaming does the same automatically: between sessions the agent reads its old
+transcripts and reorganises its memory notes. The risk is the same too — a
+wrong note is carried into every later session, so memory files are read like
+code.
 
 Points the answer must contain:
 
-* Own code, public documentation, own text, synthetic data
-* Not personal data of others; not credentials or tokens
-* Responsibility for what is committed stays with you
+* The four steps, with `/clear` at 25 % at the latest
+* Dreaming: automatic consolidation of memory between sessions
+* Risk: wrong notes become permanent
 ====
 
-== Why is a large single prompt worse than several small ones?
+== The agent wrote a function you do not fully understand, and the tests pass. May you commit it?
 
-covers: lo-2, lo-3
+covers: lo-5
 
 .Answer
 [%collapsible]
 ====
-Because errors hide in volume. "Write the booking system" returns eight files you
-have not read, in which one wrong assumption — a session that has already started
-may still be booked — sits in the middle of four hundred correct lines. Nothing
-marks it. To find it you have to review everything with equal attention, which
-nobody does.
-
-Small steps invert that. Each answer is small enough to read properly, and each
-is *verified before the next one builds on it*, so a wrong assumption is caught
-while it has affected one method instead of a whole subsystem.
-
-There is a second effect that matters just as much: with a small step you know
-what you asked for, so you can tell whether you got it. With a large one you end
-up accepting a plausible answer to a slightly different question, because
-reconstructing the original question from the result is harder than reading the
-result.
-
-The practical rule: if you cannot state how you will check the answer, the step
-is too large. And if the first answer is poor, a second attempt with a sharper
-question beats arguing with the first one.
+Not yet. You answer for every line you commit, regardless of who wrote it; in
+the oral exam you have to explain it. Passing tests show that the cases you
+tested work, not that the function is right or that you could change it. Read
+it until you can explain it, or ask the agent to explain and check the
+explanation, or rewrite it more simply.
 
 Points the answer must contain:
 
-* Large answers hide their errors; small steps expose them
-* Each step can be verified before the next builds on it
+* Responsibility stays with the student
+* Tests passing is not the same as understanding
 ====

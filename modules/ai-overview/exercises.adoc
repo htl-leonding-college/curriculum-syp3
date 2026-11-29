@@ -1,6 +1,8 @@
-= Working with AI agents, first steps — exercises
+= Working with AI agents: five stages — exercises
 :topic-id: ai-overview
 :icons: font
+:source-highlighter: rouge
+:experimental:
 
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -10,58 +12,48 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== Sharpen three weak prompts
+== Sort ten practices into the five stages
 
 kind: drill
 
-Rewrite so each names the target state, the place in the code and the check:
-"write tests", "make it faster", "clean up this class".
+Assign each practice to a stage: (a) adding "and add a test for the empty case"
+to a request, (b) `/clear` after updating the continuation prompt, (c) a
+`CLAUDE.md` with the build command, (d) running the agent in a container with
+yolo mode, (e) a script that calls the agent until `./check.sh` succeeds,
+(f) a planner that hands three subtasks to three agents, (g) the LeoCloud skill
+in `.claude/skills/`, (h) reading only the two files the task needs instead of
+the whole repository, (i) swapping `claude -p` for `gemini -p` in a loop,
+(j) merging the branches of three worktrees and reviewing them.
 
 .Solution
 [%collapsible]
 ====
-For example: "Add tests for `BookingService.book` covering full session, past
-session and happy path; use JUnit 5 as in `MemberServiceTest`; all tests must
-pass with `mvn test`." The improvement is not politeness or length — it is that
-the result can now be judged without asking what you meant.
+Prompt: (a). Context: (b), (h). Harness: (c), (d), (g). Loop: (e), (i).
+Graph: (f), (j).
 ====
 
-== Catch a confident mistake
+== Global or project?
 
 kind: drill
 
-Ask an agent for a method that uses a library you know well, then check every
-call against the real API documentation.
+Decide for each rule where it goes: (a) "Answer me in German.", (b) "Run
+`./mvnw test` before every commit.", (c) "Never push without asking me.",
+(d) "Diagrams are PlantUML in `docs/`.", (e) "Use my GitHub account
+`anna-b`."
 
 .Solution
 [%collapsible]
 ====
-Invented or renamed methods appear regularly, and they look right. The lesson is
-the check, not the score: compile it, run it, and look up anything you have not
-used yourself. A method that does not exist fails immediately; one that exists
-with different semantics fails much later.
+Global (`~/.claude/CLAUDE.md`): (a), (c), (e) — they are about you. Project
+(`CLAUDE.md` in the repository): (b), (d) — everyone in the team needs them, and
+the next person to clone the repository gets them for free.
 ====
 
-== Verify before committing
-
-kind: drill
-
-Have an agent produce a change of about thirty lines, then read the diff line by
-line and mark every line you could not explain to an examiner.
-
-.Solution
-[%collapsible]
-====
-The marked lines are your homework, not the agent's. Either you understand them
-after reading the documentation, or they should not be in your repository — the
-oral exam does not accept "the agent wrote it".
-====
-
-== Agree on rules in your team
+== The instruction files of your project
 
 kind: project
 
-Write down in your project README how your team uses agents: what is allowed,
-what is verified before merging, and what never goes into a prompt.
-
-// Aufgabe am eigenen Projekt — keine Musterlösung.
+Create the `CLAUDE.md` of your project with at most ten lines: how to build, how
+to test, where the specs lie, and the two rules your team cares about most.
+Point `AGENTS.md` at it in one line. Commit both through a pull request so that
+the team reviews them.

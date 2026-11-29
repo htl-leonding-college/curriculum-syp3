@@ -463,6 +463,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [git-basics]
+    status: ready
 
   - id: ai-tutorial-local
     title: "Tutorial: an agent session on your own machine"

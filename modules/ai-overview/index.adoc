@@ -1,4 +1,4 @@
-= Working with AI agents, first steps
+= Working with AI agents: five stages
 :topic-id: ai-overview
 :icons: font
 :source-highlighter: rouge
@@ -15,124 +15,275 @@ endif::[]
 
 == Learning outcomes
 
-* [[lo-1]] Explain in one paragraph what a language model does and does not do
-* [[lo-2]] Formulate a task so that the result is checkable
-* [[lo-3]] Recognise the failure modes — confident wrongness, invented APIs,
-  outdated practice
-* [[lo-4]] Decide what you may hand to an agent and what you may not
+* [[lo-1]] Name the five stages of working with AI agents and say which problem each one solves
+* [[lo-2]] Tell global from project-specific agent configuration and name the files that hold it
+* [[lo-3]] Explain skills, commands and MCP servers in one sentence each
+* [[lo-4]] Describe the continuation cycle and how dreaming automates the same idea
+* [[lo-5]] Say what stays your responsibility, however much the agent does
 
-== What this chapter is about
-
-Two rockets, both on the pad, both apparently ready. What separates them is
-underground, where nobody looks until something has to be changed.
+== Vibe coding or software engineering
 
 .Vibe coding against software engineering (unclear: Wasserzeichen "@fromcodetocloud", Urheber nicht kontaktiert, Rechte ungeklärt)
 image::vibe-coding-vs-software-engineering.jpeg[Vibe coding against software engineering: the same rocket over a tangle of taped pipes and over an ordered machine room,700]
 
-An agent will build you the left-hand side quickly and cheerfully. It works —
-until the second feature, the first bug report, the first classmate who has to
-read it. The right-hand side takes the same agent and the same afternoon; the
-difference is that somebody stated what was to be built, checked what came back
-and kept the result in a shape the next change can land in.
+Both rockets stand on the pad. The difference is underground: on the left
+whatever the agent produced, taped together; on the right a system that someone
+specified, checked and kept in a shape the next change can land in. The agent
+is the same. What differs is how it is used.
 
-That is the whole point of the chapter. You are not learning to type prompts.
-You are learning to stay the engineer while a very fast, very confident
-apprentice does the typing.
+This lesson gives the overview. The tutorials of the next lessons practise it:
+an agent session on your machine, an agent in the LeoCloud, a Ralph loop and a
+graph of agents.
 
-== What the thing actually does
+== Where an agent gets its instructions
 
-A language model predicts likely continuations of text. Everything else — the
-apparent understanding, the plan, the apology — is a consequence of that. Two
-practical implications:
+An agent reads instruction files at the start of every session. Where a file
+lies decides for whom it applies.
 
-* It has *no source of truth*. It produces what is plausible, which is usually
-  also correct, and when it is not, it is equally fluent.
-* It has *no memory* between sessions beyond what you give it. Every session
-  starts from the text in front of it.
-
-An *agent* is a model plus tools: it can read your files, run commands and edit
-code. That makes it useful and raises the stakes, because now a wrong prediction
-changes your repository.
-
-== Formulating a task
-
-The difference between a useful and a useless answer is almost always in the
-question.
-
-[cols="1,1",options="header"]
+[cols="1,2,2",options="header"]
 |===
-|Weak |Better
+|Scope |File |Holds
 
-|"Write a booking system."
-|"Add a method `book(memberId, sessionId)` to `BookingService` that refuses a
- booking when the session is full or already started, and returns the reason.
- Follow the existing exception style in `MemberService`."
+|global — you, on this computer
+|`~/.claude/CLAUDE.md`
+|your own habits: language, how to commit, what never to do
 
-|"Fix the bug."
-|"`GET /sessions` returns 500 when the group has no members. Stack trace below.
- Fix the cause, not the symptom, and add a test for the empty case."
+|project — everyone in the repository
+|`CLAUDE.md` in the root of the repository
+|build commands, conventions, where things are; versioned like code
 
-|"Is this good code?"
-|"Review this file for cases where a null list would crash it. List each with the
- line number."
+|project, other agents
+|`AGENTS.md` in the root of the repository
+|the same for Codex, Copilot, Cursor and Gemini; many teams keep one file and
+point the other at it
 |===
 
-Three ingredients: *what* must be true afterwards, *where* it belongs in the
-existing code, and *how you will check*. The third one is the one people leave
-out, and it is the one that turns a plausible answer into a verified one.
+A rule that only you need goes into the global file. A rule the team needs goes
+into the repository, so that it is reviewed and shared.
 
-== Failure modes worth expecting
+Three more things extend an agent:
 
-[cols="1,2",options="header"]
+* *Skill (Skill)* — a folder with a `SKILL.md`: instructions, and sometimes
+  scripts, for one kind of task. The agent loads it when the task comes up.
+  Example: the LeoCloud of our school offers a skill that knows the rules of the
+  cluster.
+* *Command (Befehl)* — a prompt started by name with a slash. Built in:
+  `/clear`, `/rename`, `/remote-control`. Your own are Markdown files in
+  `.claude/commands/`.
+* *MCP server* — a program that connects the agent to an outside system, such
+  as a browser, a database or Google Drive, through the open Model Context
+  Protocol. Much of what you need also works with a command-line tool the agent
+  calls directly (`gh`, `kubectl`), and that costs less context: the tool
+  descriptions of an MCP server sit in the context of every session.
+
+.Scope of agent configuration (own)
+[plantuml,ai-config-scope,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+folder "<U+007E>/.claude  (global: only you)" as G #FAF0D9 {
+  file "CLAUDE.md" as g1
+  folder "skills/" as g2
+  folder "commands/" as g3
+}
+folder "my-project  (project: the whole team, in git)" as P #E4F0E4 {
+  file "CLAUDE.md" as p1
+  file "AGENTS.md" as p2
+  folder ".claude/skills/" as p3
+  folder ".claude/commands/" as p4
+  file ".mcp.json" as p5
+}
+G -[hidden]right- P
+@enduml
+----
+
+== The five stages
+
+.Five stages of working with AI agents — each builds on the ones below (own)
+[plantuml,ai-five-stages,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+rectangle stages #FFFFFF [
+|<#ECE6F7> **5 Graph engineering** |<#ECE6F7> split the work into nodes: parallel, one after the other, conditional |
+|<#E3ECF8> **4 Loop engineering** |<#E3ECF8> act, observe, verify, iterate until a check passes |
+|<#E4F0E4> **3 Harness engineering** |<#E4F0E4> tools, permissions, skills, commands, MCP |
+|<#FAF0D9> **2 Context engineering** |<#FAF0D9> what the agent sees: continuation prompt, /clear, memory |
+|<#F3E6E6> **1 Prompt engineering** |<#F3E6E6> how you phrase a single request |
+]
+@enduml
+----
+
+[cols="1,2,2",options="header"]
 |===
-|Failure |What it looks like
+|Stage |Focus |Problem when neglected
 
-|Confident wrongness
-|a clean, well-argued answer that is simply false; no hedging, no signal
+|Prompt engineering
+|one request to the model
+|vague or inconsistent single answers
 
-|Invented interfaces
-|a method that does not exist, with an entirely plausible name
+|Context engineering
+|what the agent sees, and how much
+|context overflow, high cost, the agent loses focus
 
-|Outdated practice
-|patterns from older versions of a framework, presented as current
+|Harness engineering
+|tools, permissions and instructions around the agent
+|the agent can only talk, or it can do too much
 
-|Silent scope creep
-|it also "improves" four other files you did not ask about
+|Loop engineering
+|repeated execution with a check after every round
+|the agent stops too early or claims success without proof
 
-|Agreeing with you
-|you push back on a correct answer and it folds
+|Graph engineering
+|several agents or steps, connected
+|one agent tries to do every role at once
 |===
 
-The countermeasure is not distrust, it is *verification*: run it, test it, read
-the diff. You would not merge a classmate's pull request unread either.
+=== 1 Prompt engineering
 
-== What you may and may not hand over
+You know this already: say what must be true afterwards, where it belongs and how
+you will check it. "Fix the bug" is a weak prompt; "`GET /sessions` returns 500
+for an empty group — fix the cause and add a test" is a good one.
 
-* *May*: code in your own repository, public documentation, your own text,
-  generated test data.
-* *Must not*: personal data of other people — names, marks, addresses,
-  attendance records of real members. Anything under the school's data protection
-  rules stays out of a prompt.
-* *Careful*: credentials and tokens. They belong in neither prompts nor
+=== 2 Context engineering
+
+Everything the agent knows in a session is in its context: your messages, the
+files it read, the output of commands. The context is finite, every token costs,
+and a full context makes the agent slower and less precise. Context engineering
+keeps it small and relevant.
+
+The tool for that in this course is the continuation cycle. What the
+continuation prompt contains is up to the agent; what matters are four sentences:
+
+.The continuation cycle (own)
+[plantuml,ai-continuation-cycle,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+rectangle "“create a continuation prompt\nin folder 'continuations'”" as C #FAF0D9
+rectangle "work" as W
+rectangle "“update the continuation prompt”" as U #E4F0E4
+rectangle "/clear\n(at 25 % context at the latest)" as X #F3E6E6
+rectangle "“read continuations”" as R #E3ECF8
+C -right-> W
+W -right-> U
+U -down-> X
+X -left-> R
+R -up-> W
+@enduml
+----
+
+`/context` shows how full the context is. At 25 % at the latest: update, clear,
+read. The continuation prompt lies in the repository, so it also survives a new
+computer or a classmate taking over.
+
+*Memory and dreaming* automate the same idea. Claude Code keeps notes in a
+memory file and loads them into every session. _Dreaming_ goes further: between
+sessions the agent reads its old session transcripts, corrects wrong notes,
+merges duplicates and keeps the important ones on top — like the brain sorting
+the day during sleep. The risk is the same as with a bad continuation prompt,
+only quieter: a wrong note becomes permanent. Read memory files like code.
+
+=== 3 Harness engineering
+
+The harness is everything around the model: the tools it may call, the
+permissions it has, the instruction files, skills and commands. With tools the
+agent stops being only a source of answers: it runs tests, reads logs, deploys.
+
+Permissions are the other side. Asking before every command is safe and slow;
+_yolo mode_ (`--dangerously-skip-permissions`) is fast and dangerous. It is
+acceptable only where the environment draws the line — a container that may do
+anything inside and nothing outside. The LeoCloud tutorial does exactly that.
+
+An agent also reads what it finds: a web page, a README, a log file. The start
+page of the LeoCloud contains a block "Use this prompt for your agent". That is
+convenient — and a reminder that text from outside can steer your agent.
+
+=== 4 Loop engineering
+
+A loop runs the agent again and again until a check passes:
+
+----
+act --> observe --> verify --+--> done
+ ^                           |
+ +---------- not yet --------+
+----
+
+The simplest form is the _Ralph loop_, a shell loop that starts a fresh agent
+with the same prompt each round:
+
+[source,bash]
+----
+while ! ./check.sh; do
+  claude -p "$(cat PROMPT.md)"
+done
+----
+
+The state lies in files in the repository, not in the context; every round
+starts with an empty context. And because the loop only calls a command, the
+agent can be exchanged — `gemini -p` works the same way. A loop without a stop
+condition a machine can evaluate is not engineering; it is hope.
+
+=== 5 Graph engineering
+
+A graph connects several steps: nodes do the work — an agent loop, a single
+model call or plain code — and edges decide what runs next, in parallel or only
+under a condition. A loop is the simplest graph: one node with an edge back to
+itself.
+
+----
+              +--> [loop: login ]  --+
+  [plan] -----+--> [loop: export]  --+--> [merge] --> [review]
+              +--> [tests, code ]  --+
+----
+
+Parallel agents must not work in the same folder. Each gets its own git
+worktree on its own branch, and the results come together through merge and
+review — the same way as with human team members.
+
+== What stays with you
+
+* You commit it, you answer for it. In the oral exam it does not matter who
+  wrote a line; you explain it.
+* Verify before you commit: run it, test it, read the diff.
+* No personal data of other people in a prompt, no credentials in prompts or
   repositories.
 
 == Decisions
 
-* Agents are used openly in this course. Hiding their use is not the concern;
-  being unable to explain the result is.
-* You are responsible for what you commit, regardless of who or what wrote it.
-* No personal data in prompts.
-* Every agent result is verified before it is committed — run, test, read.
+* Prompting is taken as known. The course starts at context engineering and
+  practises the stages in tutorials rather than in separate lessons.
+* The continuation cycle is taught as four sentences. What the continuation
+  prompt contains is left to the agent.
+* MCP is named, not practised. Command-line tools and skills cover the needs of
+  the project.
+* Loop and graph engineering are young terms (2026); the course uses them
+  because the industry and first research papers do.
 
 == Pitfalls
 
-* Committing a diff you have not read. The oral exam finds out, and so does the
-  build.
-* Asking for the whole feature in one prompt. Large answers hide their mistakes;
-  small steps expose them.
-* Taking the first answer. A second attempt with a sharper question is usually
-  much better than an argument with the first one.
-* Believing that a confident tone means a checked answer. There is no correlation.
+* Working in one session until the context is full. The agent gets worse long
+  before it stops.
+* Putting team rules into the global file. Nobody else sees them.
+* Yolo mode on your own laptop. Everything the agent may do, it may do to your
+  files.
+* A loop without a check. It runs until the money or the patience runs out.
+* Two agents in the same working folder. They overwrite each other's changes.
 
 == Terminology
 
@@ -140,23 +291,42 @@ the diff. You would not merge a classmate's pull request unread either.
 |===
 |Deutsch |English
 
-|Sprachmodell
-|language model
-
 |Eingabeaufforderung
 |prompt
 
-|Halluzination
-|hallucination, confident wrongness
+|Kontext, Kontextfenster
+|context, context window
 
-|Nachvollziehbarkeit
-|traceability
+|Fortsetzungsprompt
+|continuation prompt
 
-|personenbezogene Daten
-|personal data
+|Gedächtnis, Träumen
+|memory, dreaming
+
+|Rahmen, Arbeitsumgebung des Agenten
+|harness
+
+|Berechtigung
+|permission
+
+|Schleife, Abbruchbedingung
+|loop, stop condition
+
+|Graph, Knoten, Kante
+|graph, node, edge
+
+|Arbeitsverzeichnis (git)
+|worktree
 |===
 
 == Further reading
 
-* Module `ai-context-continuation` — giving the agent the context it lacks
-* Module `ai-result-verification` — checking what came back, systematically
+* J. L. Lulla, V. Nersesyan, S. Mohsenimofidi, C. Treude, S. Baltes: _Loop
+  Engineering: Building Blocks, Adoption, and Impact_, arXiv:2608.21884 (2026),
+  https://arxiv.org/abs/2608.21884
+* Y. Feng et al.: _Graph Engineering in the Era of LLM Agents: From Individual
+  Intelligence to System Intelligence_, arXiv:2608.21156 (2026),
+  https://arxiv.org/abs/2608.21156
+* Anthropic: _Components of agent memory_ (dreaming),
+  https://anthropic.com/engineering/components-of-agent-memory
+* LeoCloud for agents, https://cloud.htl-leonding.ac.at/llms.txt
