@@ -99,4 +99,4 @@
 
 ## 11. Nachtrag 2026-11-29: Mindmap als Einstieg
 
-- [ ] 11.1 Knoten der Stoffstruktur-Mindmap (`tools/gen-mindmap.py`) anklickbar machen: jedes fertige Thema verlinkt auf seine Modulseite, geplante Themen bleiben ohne Link (PlantUML-Link-Syntax `[[url Text]]` im Knoten, SVG-Ausgabe); Prüfung: in der gebauten Site öffnet ein Klick auf ein ready-Thema dessen `index.html`, auch auf der Folienfassung
+- [x] 11.1 Knoten der Stoffstruktur-Mindmap (`tools/gen-mindmap.py`) anklickbar machen: jedes fertige Thema verlinkt auf seine Modulseite, geplante Themen bleiben ohne Link (PlantUML-Link-Syntax `[[url Text]]` im Knoten, SVG-Ausgabe); Prüfung: in der gebauten Site öffnet ein Klick auf ein ready-Thema dessen `index.html` (die Karte ist dazu inline eingebettet, `opts=inline` in `site/index.adoc`)

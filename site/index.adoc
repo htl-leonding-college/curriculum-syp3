@@ -21,7 +21,7 @@ still call them.
 
 == Structure of the subject
 
-plantuml::stoffstruktur.puml[format=svg]
+plantuml::stoffstruktur.puml[format=svg,opts=inline]
 
 == Lessons
 

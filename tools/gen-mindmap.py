@@ -2,8 +2,9 @@
 """Stoffstruktur als PlantUML-Mindmap (P3).
 
 Vier Ebenen: Gegenstand -> Block -> Strang (``theme``) -> Thema. Ein Thema ohne
-``theme`` hängt direkt unter seinem Block. Fertige Themen stehen schwarz,
-geplante grau — der Stand ist damit auf einen Blick sichtbar.
+``theme`` hängt direkt unter seinem Block. Fertige Themen stehen schwarz und
+verlinken auf ihr Modul, geplante grau — der Stand ist damit auf einen Blick
+sichtbar.
 
 Je Jahrgang eine Wurzel: ``SYP3`` trägt den Jahresplan, ``SYP4`` die Themen,
 die in den nächsten Jahrgang verschoben sind — ohne Unterrichtsnummer.
@@ -50,6 +51,10 @@ def _topic_line(topic: Topic, depth: int) -> str:
         label = f"{lesson_label(topic.lesson)} {label}"
     if not topic.is_ready:
         label = f"<color:{PLANNED_COLOR}>{label} (planned)</color>"
+    else:
+        # Fertige Themen springen direkt ins Modul; der Pfad ist relativ zur
+        # Startseite, in die die Karte inline eingebettet wird.
+        label = f"[[modules/{topic.id}/index.html {label}]]"
     return f"{'*' * depth}_ {label}"
 
 

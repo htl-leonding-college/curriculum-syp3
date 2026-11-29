@@ -77,6 +77,20 @@ def test_mindmap_marks_planned_topics(repo: Repo) -> None:
     assert ready and "(planned)" not in ready[0] and "<color:" not in ready[0]
 
 
+def test_mindmap_links_ready_topics_only(repo: Repo) -> None:
+    repo.write_model(
+        [
+            topic("course-overview", kind="theorie", lesson=1, status="ready"),
+            topic("git-basics", kind="praxis", lesson=1),
+        ]
+    )
+    text = mindmap.render(repo.model())
+    ready = [line for line in text.splitlines() if "Course overview" in line]
+    planned = [line for line in text.splitlines() if "Git basics" in line]
+    assert "[[modules/course-overview/index.html " in ready[0]
+    assert "[[" not in planned[0]
+
+
 def test_nav_links_exercises_and_questions(repo: Repo) -> None:
     repo.write_model(
         [
@@ -114,7 +128,7 @@ def test_mindmap_has_one_root_per_year(repo: Repo) -> None:
     after_syp4 = lines[[i for i, l in enumerate(lines) if l.endswith("] SYP4")][0]:]
     moved = [line for line in after_syp4 if "Weighted scoring" in line]
     # Ohne Unterrichtsnummer: im nächsten Jahrgang gibt es kein L-Raster dieses Plans.
-    assert moved and moved[0].endswith("_ Weighted scoring")
+    assert moved and moved[0].endswith("index.html Weighted scoring]]")
 
 
 def test_nav_lists_later_topics_after_the_lessons(repo: Repo) -> None:
