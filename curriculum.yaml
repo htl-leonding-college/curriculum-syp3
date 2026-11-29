@@ -342,6 +342,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview]
+    status: ready
 
   - id: uml-use-case
     title: Use case diagrams and user stories

@@ -1,0 +1,290 @@
+= Class and object diagrams as a domain object model — exercises
+:topic-id: uml-class-object
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Timetable
+
+kind: drill
+
+Model the domain of a school timetable in PlantUML:
+
+[quote]
+____
+A school has classes such as 3AHIF. Each class has a timetable of lessons. A
+lesson takes place on a weekday (Monday to Friday) in a period (1 to 10), in one
+room, and teaches one subject. It is held by one or two teachers. Rooms have a
+number and a number of seats; labs are rooms that also have a number of
+workstations. Teachers have a name and an abbreviation.
+____
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-dom-timetable,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+enum Weekday <<enumeration>> {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+}
+class SchoolClass {
+  name : String
+}
+class Lesson {
+  weekday : Weekday
+  period : Integer
+}
+class Subject {
+  name : String
+}
+class Teacher {
+  name : String
+  abbreviation : String
+}
+class Room {
+  number : String
+  seats : Integer
+}
+class Lab {
+  workstations : Integer
+}
+SchoolClass "1" *-right- "*" Lesson : has >
+Lesson "*" -right- "1" Subject : teaches >
+Lesson "*" -- "1..2" Teacher : held by >
+Lesson "*" -- "1" Room : takes place in >
+Room <|-- Lab
+Lesson -[hidden]- Weekday
+@enduml
+----
+
+* `Lesson` is a class of its own, not an association class: it connects four
+  classes, and an association class connects only two.
+* `SchoolClass` is composed of its lessons — a lesson of 3AHIF does not exist
+  without 3AHIF.
+* `Weekday` is an enumeration; `period` stays an `Integer`, the range 1 to 10 is
+  a rule for the spec.
+* `Lab` is a generalisation because it has an attribute of its own.
+====
+
+== Bike rental
+
+kind: drill
+
+Model the domain of a bike rental:
+
+[quote]
+____
+Customers rent bikes at stations. A station has a name and a number of docks; a
+dock has a number and belongs to its station. A bike stands in at most one dock.
+Bikes have a frame number and a state: available, rented or in repair. E-bikes
+also have a battery capacity in watt hours. For each rental the start time, the
+end time and the price are recorded. Customers have a name and an e-mail address.
+____
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-dom-bike-rental,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+enum BikeState <<enumeration>> {
+  AVAILABLE
+  RENTED
+  IN_REPAIR
+}
+class Customer {
+  name : String
+  email : String
+}
+class Bike {
+  frameNo : String
+  state : BikeState
+}
+class EBike {
+  batteryWh : Integer
+}
+class Rental {
+  start : DateTime
+  end : DateTime [0..1]
+  price : Decimal [0..1]
+}
+class Station {
+  name : String
+}
+class Dock {
+  number : Integer
+}
+Customer "*" -right- "*" Bike : rents >
+(Customer, Bike) .. Rental
+Station "1" *-- "*" Dock : has >
+Bike "0..1" -right- "0..1" Dock : stands in >
+Bike <|-- EBike
+Bike -[hidden]- BikeState
+@enduml
+----
+
+* `Rental` is the association class of _customer rents bike_. `end` and `price`
+  are empty while the bike is out.
+* The number of docks is not an attribute of `Station` — it follows from the
+  composition with `Dock`.
+* _Bike stands in dock_ is `0..1` on both sides: a rented bike stands in no
+  dock, and a dock may be empty.
+====
+
+== Find the errors
+
+kind: drill
+
+A team hands in this "domain object model" for a library. Find six errors.
+
+[plantuml,ex-dom-errors,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+show methods
+class Reader {
+  id : Long
+  name : String
+  returnDate : Date
+}
+class Book {
+  isbn : String
+  title : String
+  readerId : Long
+  + lend()
+}
+class Novel {
+}
+class BookRepository {
+  + findByIsbn(isbn : String) : Book
+}
+class Shelf {
+  number : String
+}
+Shelf "1" *-- "*" Book
+BookRepository --> Book
+Book <|-- Novel
+@enduml
+----
+
+.Solution
+[%collapsible]
+====
+. `BookRepository` is a technical class.
+. `lend()` and `findByIsbn()` are operations.
+. `id` and `readerId` are database details; an association _borrows_ between
+  `Reader` and `Book` is missing instead.
+. `returnDate` in `Reader` belongs to the loan — a reader has many loans. A
+  `Loan` association class with `from` and `until` is needed.
+. `Novel` has no attribute and no association of its own; a genre is an
+  attribute or an enumeration.
+. A book can move to another shelf: the composition is a plain association, and
+  it has no name.
+====
+
+== From a snapshot back to the model
+
+kind: drill
+
+Draw an object diagram for the bike rental: station _Hauptplatz_ has three docks;
+e-bike EB-12 stands in dock 1, dock 2 is empty, bike B-40 is rented by Mia since
+08:15 today. Then check: can every object and every link be drawn with your
+class diagram?
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-dom-bike-object,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+object "hp : Station" as hp {
+  name = "Hauptplatz"
+}
+object "d1 : Dock" as d1 {
+  number = 1
+}
+object "d2 : Dock" as d2 {
+  number = 2
+}
+object "d3 : Dock" as d3 {
+  number = 3
+}
+object "eb12 : EBike" as eb12 {
+  frameNo = "EB-12"
+  state = AVAILABLE
+  batteryWh = 500
+}
+object "b40 : Bike" as b40 {
+  frameNo = "B-40"
+  state = RENTED
+}
+object "mia : Customer" as mia {
+  name = "Mia Huber"
+}
+object ": Rental" as r {
+  start = 2026-11-29 08:15
+}
+hp -- d1
+hp -- d2
+hp -- d3
+d1 -- eb12
+mia -- r
+r -- b40
+@enduml
+----
+
+Dock 2 and dock 3 have no link to a bike — allowed by `0..1`. `b40` has no link
+to a dock — also allowed. The rental has no `end` and no `price` yet. If your
+class diagram had `1` instead of `0..1` at the dock, this snapshot would show the
+error.
+====
+
+== The domain object model of your project
+
+kind: project
+
+Write the domain object model of your project as PlantUML in the repository.
+Start from the nouns in your Pflichtenheft. Then draw one object diagram for a
+typical situation the client described, and check that it fits the class
+diagram.

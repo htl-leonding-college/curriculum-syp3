@@ -1,0 +1,210 @@
+= Class and object diagrams as a domain object model — questions
+:topic-id: uml-class-object
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== What is a domain object model, and what does it leave out?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+A domain object model is a class diagram of the things the client talks about —
+the vocabulary of the project. It leaves out operations, technical classes such
+as controller, service or repository, and technical attributes such as database
+IDs and foreign keys.
+
+It is close to an ERD: classes correspond to entity types, attributes to
+columns, associations with multiplicities to relationships with cardinalities,
+an association class to a junction table. Unlike an ERD it has generalisation
+and does not say how the data is stored.
+
+Points the answer must contain:
+
+* Only domain classes, the client's vocabulary
+* No operations, no technical classes, no IDs or foreign keys
+* At least two correspondences to the ERD
+====
+
+== A design draft contains the classes `BookingController`, `BookingService`, `Customer` and `Booking`. Which of them belong in the DOM?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+`Customer` and `Booking`. `BookingController` and `BookingService` describe how
+the software is built — they would change if a different framework were used,
+while the client would still talk about customers and bookings. They belong to
+the detailed design.
+
+Points the answer must contain:
+
+* `Customer` and `Booking` stay
+* Controller and service are technical, they belong to the design
+====
+
+== Read this diagram: what do the associations and multiplicities say?
+
+covers: lo-2
+
+[plantuml,q-dom-read,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Teacher {
+  name : String
+}
+class Subject {
+  name : String
+}
+class SchoolClass {
+  name : String
+}
+Teacher "1..*" -right- "*" Subject : qualified for >
+SchoolClass "*" -- "1" Teacher : has as class teacher >
+@enduml
+----
+
+.Answer
+[%collapsible]
+====
+_Teacher qualified for subject_: a teacher is qualified for any number of
+subjects (`*`, also none); for every subject there is at least one qualified
+teacher (`1..*`).
+
+_School class has as class teacher teacher_: every school class has exactly one
+class teacher (`1`); a teacher is class teacher of any number of classes,
+possibly none (`*`).
+
+Multiplicities are read at the far end: the `1..*` next to `Teacher` tells how
+many teachers one subject has.
+
+Points the answer must contain:
+
+* Both associations with name and reading direction
+* All four multiplicities correctly read
+* Multiplicities are read from the opposite class
+====
+
+== When is a relationship a composition, and when a plain association?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+A composition is a part-of relationship where the part belongs to exactly one
+whole and does not exist without it — the order lines of an order, the
+accessories of a device. When the whole is deleted, the parts go with it.
+
+If the "part" can exist on its own or move to another whole, it is a plain
+association: a device can move to another lab, a pupil can change class.
+
+Points the answer must contain:
+
+* Part belongs to exactly one whole and lives and dies with it
+* An example of each
+====
+
+== When is a generalisation the right choice, and when an enumeration?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+A generalisation fits when the special kinds have attributes or associations of
+their own: an oscilloscope has channels, a multimeter a maximum voltage, both
+are devices.
+
+An enumeration fits when the kinds differ only in their name and the list is
+fixed by the domain: the condition of a device is ok, defective or scrapped. If
+the client wants to add values at run time, or a value needs data of its own, it
+becomes a class.
+
+Points the answer must contain:
+
+* Generalisation: "is a", special kinds with their own attributes or associations
+* Enumeration: fixed list of values without data of their own
+====
+
+== A pupil borrows devices; each loan has a start and a return date. Model it and explain the choice.
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+Over time a pupil borrows many devices and a device is borrowed by many pupils:
+a many-to-many relationship. The dates belong to neither class — a pupil has
+many start dates, so does a device. They belong to the relationship, so the
+relationship becomes an association class `Loan` with `from : Date` and
+`until : Date [0..1]`, attached to the association `Pupil * — * Device` with a
+dashed line. In the database it becomes the junction table with these two
+columns.
+
+Points the answer must contain:
+
+* Many-to-many, both multiplicities `*`
+* The dates belong to the relationship, not to either class
+* Association class attached with a dashed line; corresponds to a junction table
+====
+
+== Draw an object diagram for the lab equipment loan: Ben from 3BHIF has borrowed multimeter MM-05 since 1 December.
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+[plantuml,q-dom-object,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+object "ben : Pupil" as ben {
+  firstName = "Ben"
+  schoolClass = "3BHIF"
+}
+object ": Loan" as l {
+  from = 2026-12-01
+}
+object "mm5 : Multimeter" as mm5 {
+  inventoryNo = "MM-05"
+}
+ben -right- l
+l -right- mm5
+@enduml
+----
+
+Objects are written `name : Class` with values instead of types; the name may be
+omitted. The links carry no multiplicities. `until` is left out because the
+device has not come back.
+
+Points the answer must contain:
+
+* `name : Class` for every object
+* Attribute values, not types
+* Links without multiplicities; the loan carries its date
+====

@@ -1,0 +1,569 @@
+= Class and object diagrams as a domain object model
+:topic-id: uml-class-object
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain what a domain object model is, what it leaves out, and how it compares to an ERD
+* [[lo-2]] Model classes with typed attributes and associations with a name and multiplicities
+* [[lo-3]] Use composition, generalisation and enumerations where the domain calls for them
+* [[lo-4]] Model a many-to-many relationship that carries its own data as an association class
+* [[lo-5]] Draw an object diagram as a snapshot of a class diagram
+
+== The domain object model
+
+A domain object model (DOM, Domänenmodell) is a class diagram of the things the
+client talks about — pupils, devices, loans — and nothing else. It is the
+vocabulary of the project, drawn as a picture.
+
+It leaves out on purpose:
+
+* *Operations.* What the system does is in the use cases and the spec, not here.
+* *Technical classes.* Controller, service, repository, DTO and the like are
+  design decisions. They belong to the detailed design, not to the domain.
+* *Technical attributes.* No database IDs, no foreign keys. An association
+  already says that a loan belongs to a pupil.
+
+If you know entity-relationship diagrams (ERD) from database lessons, the DOM
+will look familiar:
+
+[cols="1,1",options="header"]
+|===
+|Class diagram (DOM) |ERD / relational database
+
+|class
+|entity type, table
+
+|attribute with type
+|attribute, column
+
+|association with multiplicities
+|relationship with cardinalities, foreign key
+
+|association class
+|junction table with its own columns
+
+|composition
+|weak entity, foreign key with `ON DELETE CASCADE`
+
+|generalisation
+|— (mapped to one or several tables)
+
+|enumeration
+|check constraint or lookup table
+|===
+
+== The running example: lab equipment loan
+
+[quote]
+____
+Pupils borrow devices from the school labs. Each device has an inventory number
+and a condition: ok, defective or scrapped. Every device is stored in one lab.
+Oscilloscopes have a number of channels, multimeters a maximum voltage. Some
+devices come with accessories such as probes and cables; an accessory belongs to
+its device. For each loan we record when it started and when the device was
+returned.
+____
+
+A first pass over the text: nouns become classes or attributes, verbs become
+associations, fixed lists of values become enumerations.
+
+[cols="1,2",options="header"]
+|===
+|In the text |In the model
+
+|pupil, device, lab, accessory
+|classes
+
+|inventory number, number of channels, maximum voltage
+|attributes
+
+|ok, defective, scrapped
+|enumeration `Condition`
+
+|stored in, comes with, borrow
+|associations
+
+|oscilloscope, multimeter _are_ devices
+|generalisation
+
+|an accessory _belongs to_ its device
+|composition
+
+|when a loan started and ended
+|association class `Loan`
+|===
+
+The elements one by one, then the whole model.
+
+== Class and attribute
+
+.A class with typed attributes; no operations, no ID (own)
+[plantuml,dom-class,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Pupil {
+  firstName : String
+  lastName : String
+  schoolClass : String
+}
+@enduml
+----
+
+The name of a class is a noun in the singular. Each attribute has a name and a
+type: `String`, `Integer`, `Decimal`, `Boolean`, `Date`, `DateTime` — or an
+enumeration or a class of the model.
+
+== Association, name and multiplicity
+
+.Association: each device is stored in exactly one lab, a lab holds any number of devices (own)
+[plantuml,dom-association,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Device {
+  inventoryNo : String
+}
+class Lab {
+  roomNo : String
+}
+Device "*" -right- "1" Lab : stored in >
+@enduml
+----
+
+An association (Assoziation) is a line between two classes. Its name is a verb;
+the arrowhead `>` gives the reading direction: _device stored in lab_.
+
+Multiplicities (Multiplizitäten) are read from the opposite class: one lab holds
+`*` devices, one device is stored in `1` lab.
+
+[cols="1,2",options="header"]
+|===
+|Multiplicity |Means
+
+|`1`
+|exactly one
+
+|`0..1`
+|none or one
+
+|`*` (same as `0..*`)
+|any number, also none
+
+|`1..*`
+|at least one
+
+|`2..4`
+|between two and four
+|===
+
+Every association has two multiplicities. Asking both questions — "how many
+labs per device?", "how many devices per lab?" — finds most modelling errors.
+
+== Composition
+
+.Composition: an accessory belongs to exactly one device and goes with it (own)
+[plantuml,dom-composition,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Device {
+  inventoryNo : String
+}
+class Accessory {
+  name : String
+}
+Device "1" *-right- "*" Accessory : comes with >
+@enduml
+----
+
+A composition (Komposition) is a part-of relationship with a filled diamond at
+the whole. The part belongs to exactly one whole and does not exist without it:
+when a device is scrapped, its probes go with it. A lab is not composed of its
+devices — a device can move to another lab, so `stored in` is a plain
+association.
+
+== Generalisation
+
+.Generalisation: oscilloscopes and multimeters are devices (own)
+[plantuml,dom-generalisation,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Device {
+  inventoryNo : String
+}
+class Oscilloscope {
+  channels : Integer
+}
+class Multimeter {
+  maxVoltage : Integer
+}
+Device <|-- Oscilloscope
+Device <|-- Multimeter
+@enduml
+----
+
+A generalisation (Generalisierung) is an "is a" relationship, drawn with a
+hollow triangle at the general class. An oscilloscope _is a_ device: it has an
+inventory number and is stored in a lab like every device, and has a number of
+channels on top.
+
+Use it only when the special classes have their own attributes or associations.
+A device type that differs only in its name is an attribute or an enumeration,
+not a subclass.
+
+== Enumeration
+
+.Enumeration: a fixed list of values, used as the type of an attribute (own)
+[plantuml,dom-enum,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+enum Condition <<enumeration>> {
+  OK
+  DEFECTIVE
+  SCRAPPED
+}
+class Device {
+  inventoryNo : String
+  condition : Condition
+}
+@enduml
+----
+
+An enumeration (Aufzählung) is a type whose values are listed in the model. It
+fits when the values are fixed by the domain and do not carry data of their own.
+If the client wants to add values at run time, or a value needs more than a
+name, it is a class.
+
+== Association class
+
+The text says a pupil borrows devices, and for every loan the start and the
+return are recorded. Over a school year a pupil borrows many devices and a
+device is borrowed by many pupils: a many-to-many relationship. Where do `from`
+and `until` go?
+
+* Not into `Pupil` — a pupil has many loans.
+* Not into `Device` — a device has many loans.
+* They belong to the relationship itself.
+
+.Association class: a loan is the link between one pupil and one device, with its own data (own)
+[plantuml,dom-association-class,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Pupil {
+  lastName : String
+}
+class Device {
+  inventoryNo : String
+}
+class Loan {
+  from : Date
+  until : Date [0..1]
+}
+Pupil "*" -right- "*" Device : borrows >
+(Pupil, Device) .. Loan
+@enduml
+----
+
+An association class (Assoziationsklasse) is an association that is also a
+class: it has attributes. It is attached to the association line with a dashed
+line. In the database it becomes the junction table with the columns `from` and
+`until`.
+
+`until : Date [0..1]` says that the attribute may be empty — the device has not
+come back yet.
+
+NOTE: Strictly, an association class allows only one link per pair. If the same
+pupil borrows the same device twice, model `Loan` as an ordinary class between
+`Pupil` and `Device` with `1` and `*` on both sides. For a first model the
+association class is the clearer picture.
+
+== The whole model
+
+.Domain object model of the lab equipment loan (own)
+[plantuml,dom-lab-loan,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+enum Condition <<enumeration>> {
+  OK
+  DEFECTIVE
+  SCRAPPED
+}
+class Pupil {
+  firstName : String
+  lastName : String
+  schoolClass : String
+}
+class Device {
+  inventoryNo : String
+  condition : Condition
+}
+class Oscilloscope {
+  channels : Integer
+}
+class Multimeter {
+  maxVoltage : Integer
+}
+class Accessory {
+  name : String
+}
+class Lab {
+  roomNo : String
+}
+class Loan {
+  from : Date
+  until : Date [0..1]
+}
+Pupil "*" -right- "*" Device : borrows >
+(Pupil, Device) .. Loan
+Device "*" -right- "1" Lab : stored in >
+Device "1" *-- "*" Accessory : comes with >
+Device <|-- Oscilloscope
+Device <|-- Multimeter
+Device -[hidden]- Condition
+@enduml
+----
+
+TIP: `Device -[hidden]- Condition` in the source draws nothing; it only makes
+PlantUML place the enumeration next to the class that uses it.
+
+== What does not belong in a DOM
+
+.Not a domain object model: technical classes, operations and IDs (own)
+[plantuml,dom-not-a-dom,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+show methods
+class LoanController {
+  + borrow(pupilId : Long, deviceId : Long)
+}
+class LoanService {
+  + borrow(pupil : Pupil, device : Device)
+  + overdueLoans() : List<Loan>
+}
+class LoanRepository {
+  + save(loan : Loan)
+}
+class Loan {
+  id : Long
+  pupilId : Long
+  deviceId : Long
+  from : Date
+}
+LoanController --> LoanService
+LoanService --> LoanRepository
+LoanRepository --> Loan
+@enduml
+----
+
+Everything wrong at a glance: `LoanController`, `LoanService` and
+`LoanRepository` are how one framework builds the system, not what the client
+talks about. `borrow()` and `overdueLoans()` are operations. `id`, `pupilId` and
+`deviceId` are database details — the association to `Pupil` and `Device` is
+missing instead. Of this diagram only `Loan` with `from` belongs in the DOM.
+
+== Object diagram
+
+An object diagram (Objektdiagramm) shows a snapshot: concrete objects with
+concrete values at one moment.
+
+* An object is written `name : Class`, underlined in UML (PlantUML does not
+  underline). The name may be
+  omitted: `: Device`.
+* It shows attribute values, not types: `inventoryNo = "OSC-07"`.
+* A link (Link) is an instance of an association — a plain line, without
+  multiplicities.
+
+.Object diagram: Anna has borrowed an oscilloscope and returned a multimeter (own)
+[plantuml,dom-object,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+object "anna : Pupil" as anna {
+  firstName = "Anna"
+  lastName = "Berger"
+  schoolClass = "3AHIF"
+}
+object "osc7 : Oscilloscope" as osc7 {
+  inventoryNo = "OSC-07"
+  condition = OK
+  channels = 4
+}
+object "mm3 : Multimeter" as mm3 {
+  inventoryNo = "MM-03"
+  condition = DEFECTIVE
+  maxVoltage = 600
+}
+object "probe1 : Accessory" as probe1 {
+  name = "Probe 10:1"
+}
+object "e203 : Lab" as e203 {
+  roomNo = "E203"
+}
+object "l1 : Loan" as l1 {
+  from = 2026-11-02
+  until = 2026-11-09
+}
+object "l2 : Loan" as l2 {
+  from = 2026-11-23
+}
+anna -- l1
+l1 -- mm3
+anna -- l2
+l2 -- osc7
+osc7 -- probe1
+osc7 -- e203
+mm3 -- e203
+@enduml
+----
+
+The links between `anna` and the devices pass through the two `Loan` objects;
+each `Loan` carries its own dates. `l2` has no `until` — the oscilloscope is
+still out. An object diagram is the quickest way to check a class diagram: if a
+real situation cannot be drawn with it, the class diagram is wrong.
+
+== Decisions
+
+* Class diagrams in this course are domain object models: no operations, no
+  visibility, no technical classes. Operations and design classes belong to
+  the detailed design.
+* Notation taught: class, attribute with type, association with name and
+  multiplicities, composition, generalisation, association class, enumeration.
+  Aggregation (hollow diamond), interfaces, dependencies, qualifiers, stereotypes
+  and n-ary associations are left out.
+* No database IDs and no foreign keys in the model; associations replace them.
+
+== Pitfalls
+
+* Foreign keys as attributes (`pupilId : Long`) instead of an association.
+* Only one multiplicity per association, or `1` where the domain allows none
+  (`0..1`).
+* Composition for every "has a". A lab _has_ devices, but they can move — that
+  is an association.
+* A subclass for every type of thing, without any attribute of its own.
+* Data of a many-to-many relationship put into one of the two classes, e.g.
+  `returnDate` in `Device`.
+* An object diagram with types instead of values, or with multiplicities on the
+  links.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Domänenmodell
+|domain object model (DOM)
+
+|Klasse, Attribut, Datentyp
+|class, attribute, data type
+
+|Assoziation, Multiplizität, Leserichtung
+|association, multiplicity, reading direction
+
+|Komposition
+|composition
+
+|Generalisierung, Ober-, Unterklasse
+|generalisation, superclass, subclass
+
+|Aufzählung
+|enumeration
+
+|Assoziationsklasse
+|association class
+
+|Objekt, Objektdiagramm, Link
+|object, object diagram, link
+
+|Zwischentabelle
+|junction table
+|===
+
+== Further reading
+
+* Module `uml-overview` — where class and object diagrams sit among the others
+* PlantUML: class diagrams, https://plantuml.com/class-diagram, and object
+  diagrams, https://plantuml.com/object-diagram
+* Object Management Group: _Unified Modeling Language, Version 2.5.1_,
+  https://www.omg.org/spec/UML/2.5.1
