@@ -104,6 +104,10 @@ von SVGs zur Sichtkontrolle: `cairosvg` in einem Wegwerf-venv im Scratchpad.
 
 ## Weiterhin offen (aus früheren Prompts)
 
+* **Mindmap anklickbar** (Wunsch des Lehrenden, 29.11.): Themen in der
+  Stoffstruktur-Mindmap verlinken direkt auf ihre Module — Aufgabe 11.1 in
+  `setup-curriculum-repository`
+
 * Docker: Übungen/Fragen nicht an die neuen Bilder angepasst; Netzwerk-Abschnitt
   in `docker-basics` ohne Lernziel und Frage; Terminology-Reihenfolge der
   Docker-Module (*English | Deutsch*) — nur nach Rücksprache angleichen

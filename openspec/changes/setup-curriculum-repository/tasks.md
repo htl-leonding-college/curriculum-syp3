@@ -96,3 +96,7 @@
 
 - [x] 10.1 Gesamtlauf: `check-curriculum.py` grün, Generatoren aktuell, Build veröffentlicht, `rights-check` mit bekanntem Stand; Prüfung: ein Durchlauf der Pipeline auf `main` ohne manuellen Eingriff
 - [x] 10.2 Verbleibende offene Fragen aus `design.md` nachziehen oder ausdrücklich vertagen (Pflichtfragen für Theoriethemen, Zeitpunkt der Hugo-Ablösung); Prüfung: jede offene Frage trägt Entscheidung oder Vertagungsgrund
+
+## 11. Nachtrag 2026-11-29: Mindmap als Einstieg
+
+- [ ] 11.1 Knoten der Stoffstruktur-Mindmap (`tools/gen-mindmap.py`) anklickbar machen: jedes fertige Thema verlinkt auf seine Modulseite, geplante Themen bleiben ohne Link (PlantUML-Link-Syntax `[[url Text]]` im Knoten, SVG-Ausgabe); Prüfung: in der gebauten Site öffnet ein Klick auf ein ready-Thema dessen `index.html`, auch auf der Folienfassung
