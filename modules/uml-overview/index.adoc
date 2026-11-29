@@ -1,0 +1,451 @@
+= UML diagram types and when to use them
+:topic-id: uml-overview
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain what UML is and what a project gains by modelling before and alongside the code
+* [[lo-2]] Sort the UML diagram types into structure, behaviour and interaction diagrams and place the ones used in this course
+* [[lo-3]] Choose a suitable diagram type for a given question about a system
+* [[lo-4]] Explain why diagrams are kept as source text, and read a short PlantUML source
+
+== What UML is
+
+The Unified Modeling Language (UML) is a graphical language for describing
+software systems. It is a standard of the Object Management Group (OMG): version
+1.1 was adopted in 1997, the current version is 2.5.1 (2017). UML grew out of the
+methods of Grady Booch, James Rumbaugh and Ivar Jacobson, who agreed on one
+notation instead of three.
+
+UML is a language, not a process. It says how a class or a use case is drawn,
+not when to draw it or in which order. The process models of lessons 19 and 20
+decide that.
+
+A model (Modell) is a simplified picture of a system that leaves out what does
+not matter for one question. A diagram (Diagramm) is one view of that model. The
+same system has many diagrams, because it is asked many questions.
+
+== Why model at all
+
+[cols="1,2",options="header"]
+|===
+|Purpose |Example
+
+|Understand the problem
+|Which things does the client talk about, and how are they related?
+
+|Communicate
+|The client, the team and the supervisor look at the same picture and find
+misunderstandings before they are coded.
+
+|Decide before building
+|Where does the database run? Which part talks to which?
+
+|Document
+|A new team member reads three diagrams instead of three thousand lines of code.
+|===
+
+A diagram is worth drawing when it answers a question that someone actually
+asks. A diagram nobody reads is waste.
+
+== The diagram types of UML 2.5
+
+UML 2.5 defines fourteen diagram types in two families. *Structure diagrams*
+show what a system consists of — at any point in time. *Behaviour diagrams* show
+what happens over time. Interaction diagrams are a group of behaviour diagrams
+that show how parts exchange messages.
+
+.UML 2.5 diagram types — green and marked `*`: taught in this course (own)
+[plantuml,uml-diagram-types,svg]
+----
+@startwbs
+<style>
+wbsDiagram {
+  node { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+  arrow { LineColor #7C93AD }
+  :depth(0) { BackgroundColor #FAF0D9; LineColor #C9AE6E }
+  :depth(1) { BackgroundColor #ECE6F7; LineColor #9B8CBF }
+  .course { BackgroundColor #E4F0E4; LineColor #6E9E6E }
+}
+</style>
+* UML 2.5 diagrams
+** Structure diagrams
+*** Class * <<course>>
+*** Object * <<course>>
+*** Component * <<course>>
+*** Deployment * <<course>>
+*** Package
+*** Composite structure
+*** Profile
+** Behaviour diagrams
+*** Use case * <<course>>
+*** Activity * <<course>>
+*** State machine * <<course>>
+*** Interaction diagrams
+**** Sequence
+**** Communication
+**** Timing
+**** Interaction overview
+@endwbs
+----
+
+[cols="1,2,2",options="header"]
+|===
+|Family |Shows |Taught in this course
+
+|Structure diagrams (Strukturdiagramme)
+|the parts of a system and how they are related
+|class, object (lesson 22); component, deployment (lesson 25)
+
+|Behaviour diagrams (Verhaltensdiagramme)
+|what the system does, step by step or state by state
+|use case (lesson 23); activity, state machine (lesson 24)
+
+|Interaction diagrams (Interaktionsdiagramme)
+|which part sends which message to which other part
+|— (named, not drawn)
+|===
+
+The C4 model is not part of UML. It is a simpler set of architecture diagrams
+in four levels of zoom; lesson 25 uses its first two levels next to the
+component and deployment diagrams.
+
+When a diagram type turns up that this course does not cover, the tree tells
+where it belongs: a timing diagram is an interaction diagram, so it shows
+messages over time; a package diagram is a structure diagram, so it shows parts
+and not a sequence of steps.
+
+== One system, seven views
+
+All examples below describe the same small system: the lab equipment loan of a
+school. Pupils borrow devices such as oscilloscopes and multimeters; a lab
+assistant records each loan and each return. Each diagram answers a different
+question about it.
+
+=== Class diagram — which things exist, and how are they related?
+
+.Class diagram — a pupil borrows devices (own)
+[plantuml,uml-overview-class,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Pupil {
+  name : String
+}
+class Device {
+  inventoryNo : String
+}
+Pupil "0..1" -right- "*" Device : borrows >
+@enduml
+----
+
+A device is borrowed by at most one pupil at a time; a pupil may borrow any
+number of devices. Lesson 22 builds this into a full domain object model.
+
+=== Object diagram — what does it look like right now?
+
+.Object diagram — a snapshot: Anna has borrowed two devices (own)
+[plantuml,uml-overview-object,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+object "anna : Pupil" as a {
+  name = "Anna Berger"
+}
+object "osc7 : Device" as o {
+  inventoryNo = "OSC-07"
+}
+object "mm3 : Device" as m {
+  inventoryNo = "MM-03"
+}
+a -right- o
+a -- m
+@enduml
+----
+
+The object diagram fills the class diagram with concrete values. It shows one
+moment, not all possible moments.
+
+=== Use case diagram — who uses the system for what?
+
+.Use case diagram — actors outside, use cases inside the system boundary (own)
+[plantuml,uml-overview-use-case,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+actor Pupil
+actor "Lab assistant" as LA
+rectangle "Lab equipment loan" {
+  usecase "Borrow device" as UC1
+  usecase "Return device" as UC2
+}
+Pupil -- UC1
+Pupil -- UC2
+UC1 -- LA
+UC2 -- LA
+@enduml
+----
+
+=== Activity diagram — in which order does it happen?
+
+.Activity diagram — borrowing a device, with one decision (own)
+[plantuml,uml-overview-activity,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:Pupil asks for a device;
+if (device available?) then (yes)
+  :Record loan;
+  :Hand over device;
+else (no)
+  :Put pupil on waiting list;
+endif
+stop
+@enduml
+----
+
+=== State machine diagram — which states does one thing go through?
+
+.State machine diagram — the life of one device (own)
+[plantuml,uml-overview-state,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+[*] --> Available
+Available --> Lent : borrow
+Lent --> Available : return
+Lent --> Defective : return [damaged]
+Defective --> Available : repaired
+Defective --> [*] : scrapped
+@enduml
+----
+
+The activity diagram follows a process across many things; the state machine
+follows one thing across many processes.
+
+=== Component diagram — which parts is the software built from?
+
+.Component diagram — the loan application and what it needs (own)
+[plantuml,uml-overview-component,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+component "Web frontend" as F
+component "Loan service" as S
+component "Database" as D
+interface "REST API" as API
+interface "SQL" as SQL
+S - API
+F ..> API : uses
+D - SQL
+S ..> SQL : uses
+@enduml
+----
+
+=== Deployment diagram — where does it run?
+
+.Deployment diagram — two containers on one server, reached from a browser (own)
+[plantuml,uml-overview-deployment,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+node "Pupil's laptop" as L {
+  component "Browser"
+}
+node "Server" {
+  node "app container" as A {
+    artifact "loan-app.jar"
+  }
+  node "db container" as D {
+    database "PostgreSQL"
+  }
+}
+L -- A : HTTPS
+A -- D : JDBC
+@enduml
+----
+
+== Which diagram for which question
+
+[cols="2,1",options="header"]
+|===
+|Question |Diagram
+
+|Which things does the client talk about, and how are they related?
+|class diagram (domain object model)
+
+|What does the data look like in one concrete case?
+|object diagram
+
+|Who uses the system, and for what?
+|use case diagram
+
+|In which order do the steps of a process happen, and where does it branch?
+|activity diagram
+
+|Which states can one thing be in, and what moves it on?
+|state machine diagram
+
+|Which parts is the software built from, and which interfaces connect them?
+|component diagram
+
+|On which machines and in which containers does it run?
+|deployment diagram
+
+|Who uses the system, and which other systems does it talk to — for someone
+from outside?
+|C4 context diagram
+|===
+
+== Diagrams as source text
+
+In this course every diagram is written as text in PlantUML and kept in the
+repository next to the code. The class diagram above is this source:
+
+[source]
+----
+@startuml
+class Pupil {
+  name : String
+}
+class Device {
+  inventoryNo : String
+}
+Pupil "0..1" -right- "*" Device : borrows >
+@enduml
+----
+
+Three things follow from that:
+
+* *Versioned.* The diagram changes in the same commit as the code and the spec.
+  A reviewer sees the change as a diff — no need to compare two pictures.
+* *Readable.* `"0..1"` and `"*"` are the multiplicities, `borrows >` is the name
+  of the association and its reading direction.
+* *Generated.* The layout is done by PlantUML. The diagram is never quite as
+  pretty as a drawing, but nobody spends an hour moving boxes.
+
+When a pupil may suddenly borrow devices only up to a limit, the change in the
+pull request reads like this:
+
+[source,diff]
+----
+ class Pupil {
+   name : String
++  maxLoans : Integer
+ }
+----
+
+== Decisions
+
+* The overview follows UML 2.5, not the older UML 1.x found in many textbooks
+  and slides (collaboration diagram instead of communication diagram, no timing
+  and no interaction overview diagram).
+* Seven of the fourteen types are taught, each with only the notation the
+  project needs. The others are named so that they can be placed, not drawn.
+* All diagrams are PlantUML source in the repository. Drawing tools are not
+  used for project diagrams.
+* Interaction diagrams, the sequence diagram included, are named but not
+  taught in this course.
+
+== Pitfalls
+
+* Drawing a diagram because "a project needs UML". Every diagram answers a
+  question; without the question it is decoration.
+* Mixing questions in one diagram — steps of a process inside a class diagram,
+  or the database server inside a use case diagram.
+* Calling a C4 diagram a UML diagram. C4 is a separate, simpler notation.
+* Taking notation from old slides. UML 1.x drew components and collaboration
+  diagrams differently.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Modell, Diagramm
+|model, diagram
+
+|Strukturdiagramm, Verhaltensdiagramm
+|structure diagram, behaviour diagram
+
+|Interaktionsdiagramm
+|interaction diagram
+
+|Klassendiagramm, Objektdiagramm
+|class diagram, object diagram
+
+|Komponentendiagramm, Verteilungsdiagramm
+|component diagram, deployment diagram
+
+|Anwendungsfalldiagramm
+|use case diagram
+
+|Aktivitätsdiagramm, Zustandsdiagramm
+|activity diagram, state machine diagram
+
+|Sequenzdiagramm, Kommunikationsdiagramm
+|sequence diagram, communication diagram
+
+|Paketdiagramm, Kompositionsstrukturdiagramm
+|package diagram, composite structure diagram
+|===
+
+== Further reading
+
+* Object Management Group: _Unified Modeling Language, Version 2.5.1_ — the
+  standard, https://www.omg.org/spec/UML/2.5.1
+* PlantUML language reference, https://plantuml.com
+* Module `uml-class-object` — the domain object model
+* Module `uml-architecture` — component, deployment and C4

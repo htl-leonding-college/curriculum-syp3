@@ -1,0 +1,162 @@
+= UML diagram types and when to use them — questions
+:topic-id: uml-overview
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== What is UML, and what does a project gain by modelling?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+UML (Unified Modeling Language) is a standardised graphical language for
+describing software systems, maintained by the Object Management Group; the
+current version is 2.5.1. It is a language, not a process: it fixes how a
+diagram is drawn, not when or in which order diagrams are made.
+
+A model leaves out what does not matter for one question; each diagram is one
+view of it. Modelling helps to understand the problem, to find
+misunderstandings with the client before they are coded, to decide on structure
+and deployment before building, and to document the system for people who join
+later. A diagram is only worth drawing if someone asks the question it answers.
+
+Points the answer must contain:
+
+* A standardised graphical language for software, not a process
+* A model simplifies; a diagram is one view of the model
+* At least two purposes: understand, communicate, decide, document
+====
+
+== Sort the UML diagram types into their families. Which ones are used in this course?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+UML 2.5 has fourteen diagram types in two families.
+
+*Structure diagrams* show what a system consists of: class, object, component,
+deployment, package, composite structure, profile.
+
+*Behaviour diagrams* show what happens over time: use case, activity, state
+machine, and the group of *interaction diagrams* — sequence, communication,
+timing, interaction overview — which show messages between parts.
+
+Used in this course: class and object (structure), component and deployment
+(structure), use case, activity and state machine (behaviour). C4 is used as
+well but is not UML.
+
+Points the answer must contain:
+
+* Structure vs. behaviour; interaction diagrams as a group of behaviour diagrams
+* The seven types used in the course, each in the right family
+* C4 is not part of UML
+====
+
+== A colleague shows you a timing diagram. You have never seen one. What can you say about it?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+A timing diagram is an interaction diagram, so it belongs to the behaviour
+diagrams. It therefore shows how parts of a system exchange messages or change
+over time — not what the system consists of. That is enough to know what
+question it answers and where to look up its notation.
+
+Points the answer must contain:
+
+* Interaction diagram, therefore a behaviour diagram
+* It shows behaviour over time, not structure
+====
+
+== Which diagram would you draw for each of these questions?
+
+covers: lo-3
+
+(a) Which states can an order be in? (b) Who uses the system for what? (c) On
+which machines does the application run? (d) Which entities does the client talk
+about and how are they related? (e) In which order are the steps of a return
+carried out, and where does it branch?
+
+.Answer
+[%collapsible]
+====
+(a) state machine diagram, (b) use case diagram, (c) deployment diagram,
+(d) class diagram as a domain object model, (e) activity diagram.
+
+The state machine follows one thing across many processes; the activity diagram
+follows one process across many things. That is the usual confusion between (a)
+and (e).
+
+Points the answer must contain:
+
+* The five pairs
+* State machine vs. activity: one thing vs. one process
+====
+
+== Why are diagrams kept as PlantUML source in the repository? Read the source of this diagram.
+
+covers: lo-4
+
+[plantuml,q-uml-overview-source,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide circle
+hide empty methods
+class Course {
+  title : String
+}
+class Teacher {
+  name : String
+}
+Teacher "1" -right- "*" Course : teaches >
+@enduml
+----
+
+[source]
+----
+class Course {
+  title : String
+}
+class Teacher {
+  name : String
+}
+Teacher "1" -right- "*" Course : teaches >
+----
+
+.Answer
+[%collapsible]
+====
+As text, the diagram is versioned with the code and the spec: it changes in the
+same commit, and a reviewer sees the change as a diff instead of comparing two
+pictures. PlantUML does the layout, so nobody spends time moving boxes.
+
+The source defines two classes, `Course` with the attribute `title` and
+`Teacher` with `name`, both of type `String`. The line at the end is an
+association named _teaches_, read from teacher to course: a teacher teaches any
+number of courses (`*`), each course is taught by exactly one teacher (`1`).
+
+Points the answer must contain:
+
+* Versioned with the code, changes visible in the diff
+* Two classes with one typed attribute each
+* The association, its name and reading direction, and both multiplicities
+====

@@ -1,0 +1,104 @@
+= UML diagram types and when to use them — exercises
+:topic-id: uml-overview
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Draw the overview from memory
+
+kind: drill
+
+Without looking, write the overview of the UML 2.5 diagram types as a PlantUML
+WBS (`@startwbs`). Mark the seven types used in this course. Compare with the
+lesson.
+
+.Solution
+[%collapsible]
+====
+[source]
+----
+@startwbs
+* UML 2.5 diagrams
+** Structure diagrams
+*** Class *
+*** Object *
+*** Component *
+*** Deployment *
+*** Package
+*** Composite structure
+*** Profile
+** Behaviour diagrams
+*** Use case *
+*** Activity *
+*** State machine *
+*** Interaction diagrams
+**** Sequence
+**** Communication
+**** Timing
+**** Interaction overview
+@endwbs
+----
+
+The usual slips: the interaction diagrams put next to structure and behaviour
+instead of below behaviour, and the object diagram forgotten.
+====
+
+== One question, one diagram
+
+kind: drill
+
+A bike-sharing app lets people rent bikes at stations. For each question name
+the diagram that answers it: (a) Which bikes are at station Hauptplatz right now?
+(b) What happens between scanning the bike and riding away? (c) Who uses the app
+— riders, service staff, the city? (d) Can a bike be rented while it is
+"in repair"? (e) Does the app talk to a payment provider?
+
+.Solution
+[%collapsible]
+====
+(a) object diagram — a snapshot with concrete values. (b) activity diagram.
+(c) use case diagram. (d) state machine diagram of a bike. (e) C4 context
+diagram, or the component diagram if the question is which part of the app
+does it.
+====
+
+== Change a diagram in the diff
+
+kind: drill
+
+Copy the class diagram of the lab equipment loan from the lesson into a file
+`loan.puml`, commit it, then add a class `Room` with an attribute `number :
+String` and an association _stored in_: each device is stored in exactly one
+room, a room holds any number of devices. Look at `git diff` before committing.
+
+.Solution
+[%collapsible]
+====
+[source,diff]
+----
+ Pupil "0..1" -right- "*" Device : borrows >
++class Room {
++  number : String
++}
++Device "*" -- "1" Room : stored in >
+----
+
+The diff shows exactly the new class and the new association; the rest of the
+diagram is untouched. That is the point of keeping diagrams as text.
+====
+
+== Which questions does your project need answered?
+
+kind: project
+
+List three questions about your project that a newcomer to the team would ask.
+For each, name the diagram that answers it and where in the repository it will
+live.
