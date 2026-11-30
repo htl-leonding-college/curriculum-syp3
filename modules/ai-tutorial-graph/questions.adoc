@@ -1,0 +1,117 @@
+= Tutorial: graph engineering with git worktrees — questions
+:topic-id: ai-tutorial-graph
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== A change has four tasks: a data type `ExportRow`, an endpoint that returns it, a view that shows it, and a chapter in the user manual. Draw the graph and explain each edge.
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+`ExportRow` comes first, because endpoint and view both need it — an edge in
+sequence. Then endpoint, view and manual run in parallel: none needs the
+result of another, and they change different files. After them the merge, the
+check, and only if the check is red, the fix loop — a conditional edge. The
+review comes last.
+
+----
+[ExportRow] --> +--> [endpoint] --+
+                +--> [view]     --+--> [merge] --> check red? --> [fix loop]
+                +--> [manual]   --+                    |               |
+                                                       +--> [review] <-+
+----
+
+Points the answer must contain:
+
+* What others depend on comes first
+* Parallel only without dependency and without shared files
+* The fix loop runs only under a condition
+====
+
+== Why does every parallel agent get its own worktree? Would a separate clone do the same?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Agents in one folder change the same files at the same time; one overwrites
+what the other wrote, and the build runs on a mixture. A worktree gives each
+agent its own folder and its own branch. A separate clone would do that too,
+but it is a separate repository: the results would have to be pushed and
+fetched. Worktrees share one repository, so every branch is visible at once
+and can be merged directly.
+
+Points the answer must contain:
+
+* Own folder and own branch per agent
+* Worktrees share one repository; clones do not
+====
+
+== The script stops with "conflict merging frontend". What happened, and what do you do?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The frontend node and a node merged before it changed the same lines. The
+merge is half done; `git status` shows the files in conflict. Resolve them by
+hand — deciding which version, or which combination, is right — then
+`git add` and `git commit`, merge the remaining node branches and run the
+check. Then ask why it happened: usually the cut was wrong, and two nodes
+should not have touched that file.
+
+Points the answer must contain:
+
+* Two nodes changed the same lines
+* Resolve by hand, then go on with the remaining merges and the check
+* Cut the change better next time
+====
+
+== The Ralph loop is a node of the graph in this tutorial. Where, and why only there?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+After the merge, under the condition that the check is red. The parallel nodes
+each did their part without seeing the others; only the merged result shows
+whether the parts fit together. The loop repairs that result round by round
+until the check is green or its abort criterion stops it. When the check is
+green right away, the node does not run.
+
+Points the answer must contain:
+
+* After the merge, only when the check is red
+* Repairs what only the combination shows
+====
+
+== The agent reviewer writes "no problems found". Why do you still read the diff before you merge?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The reviewer sees only the diff and the instructions it got; it can miss what
+the specs require, and it can be wrong. Its review is a second opinion, not a
+decision. The pull request to `main` is merged by you, and you answer for
+every line of it.
+
+Points the answer must contain:
+
+* The agent review is a suggestion, not the decision
+* The person who merges answers for the change
+====

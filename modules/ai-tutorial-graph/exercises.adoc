@@ -1,0 +1,77 @@
+= Tutorial: graph engineering with git worktrees — exercises
+:topic-id: ai-tutorial-graph
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Provoke a conflict
+
+kind: drill
+
+Cut a change badly on purpose: two node files whose tasks both change the same
+lines of one file, for example both add a line at the end of the user manual.
+Run the graph, let it stop at the merge, and resolve the conflict by hand.
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+git status                     # the file in conflict
+# edit the file: keep both parts, in a sensible order
+git add docs/manual.adoc
+git commit --no-edit
+git merge graph/add-export-<next node>   # the remaining nodes
+ralph/check.sh
+----
+
+Afterwards, write down how the cut should have been: one node for the manual,
+or the chapter split into two files.
+====
+
+== Test the graph without agents
+
+kind: drill
+
+Replace the agent by a script that, in its worktree, writes a file named after
+the node and commits it. Run the graph and check that it creates the worktrees,
+merges all branches and stops correctly when one node commits nothing.
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+cat > /tmp/fake <<'EOF'
+#!/usr/bin/env bash
+case "$PWD" in */wt-*) ;; *) echo "review: fine"; exit 0 ;; esac   # the reviewer
+n=$(basename "$PWD"); echo "$n" > "$n.txt"
+[ "$n" = "wt-frontend" ] && [ -n "${FAIL:-}" ] && exit 0
+git add -A && git commit -qm "$n"
+EOF
+chmod +x /tmp/fake
+AGENT=/tmp/fake graph/graph.sh add-export          # done
+----
+
+For the second run, reset first: switch back to `main`, remove the worktrees
+and delete the branches `graph/add-export*`. Then
+`FAIL=1 AGENT=/tmp/fake graph/graph.sh add-export` must stop with "no result
+from frontend".
+====
+
+== A change as a graph, end to end
+
+kind: project
+
+Implement the next openspec change of your project as a graph. Hand in the
+drawing of the graph, the node files, `graph/review.md`, and the pull request.
+In the next review, say which node you would have cut differently and which
+finding of the agent reviewer was right — and which was not.

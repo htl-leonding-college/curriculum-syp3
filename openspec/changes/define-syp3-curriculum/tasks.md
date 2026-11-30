@@ -63,5 +63,5 @@
 - [x] 7.4 Modul L9 (Tutorial lokal) schreiben; Prüfung: tmux anlegen, detachen, wieder aufnehmen; `/rename`; Continuation-Zyklus mit `/clear` bei 25 %; `/remote-control`
 - [x] 7.5 Modul L11 (Tutorial LeoCloud) schreiben, nach dem Ergebnis von 7.2; Prüfung: Vorab-Schritte laut User-Manual, der lokale Agent erstellt Deployment und PVC, Claude im Yolo-Modus im Pod mit eigenem Konto, Begründung der Grenze, Ausblick auf Subagenten und weitere Pods
 - [x] 7.6 Modul L12 (Tutorial Ralph-Loop) schreiben; Prüfung: dieselbe Schleife mit Claude und mit der Antigravity CLI, Zustand in Dateien im Repo, Abbruchkriterium
-- [ ] 7.7 Modul L25 (Tutorial Graph engineering) schreiben; Prüfung: Zerlegung in Knoten, parallele Knoten in eigenen git-Worktrees, Merge und Review, Bezug zum Loop als Knoten
+- [x] 7.7 Modul L25 (Tutorial Graph engineering) schreiben; Prüfung: Zerlegung in Knoten, parallele Knoten in eigenen git-Worktrees, Merge und Review, Bezug zum Loop als Knoten
 - [ ] 7.8 Übrige Quellen aus D16 (Huang et al., Tieu et al., IBM, LangChain, DataCamp) prüfen, bevor sie in „Further reading" stehen; Prüfung: jede genannte Quelle ist abrufbar und sagt, wofür sie zitiert wird

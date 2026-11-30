@@ -558,6 +558,15 @@ Knoten laufen je in einem eigenen git-Worktree auf eigenem Branch, danach Merge 
 Review. Worktrees werden hier eingeführt, nicht beim Ralph-Loop: Ein einzelner Loop
 braucht keinen.
 
+Nachtrag 2026-11-30 (Entscheidungen 8a, 9a, 10a): Den Graphen koordiniert ein
+Shell-Skript `graph/graph.sh` (Kanten: `&`/`wait`, Reihenfolge, `if`), agentenunabhängig
+wie in L12; `claude -w`, `--tmux`, `--bg` werden als Abkürzungen nur für Claude genannt.
+Er läuft in der Agent-Box. Die Schüler zerlegen einen openspec-Change ihres Projekts:
+Gemeinsames zuerst, dann parallele Knoten je in eigenem Worktree auf einem Zweig des
+Integrationszweigs `graph/<change>`, Merge bis zum ersten Konflikt, bei rotem Check die
+Ralph-Schleife als Knoten, Review durch einen Agenten ohne Rechte (Diff im Prompt),
+dann Pull Request nach `main` durch den Schüler. Den Merge-Konflikt übt eine Übung.
+
 **Begriffe mit Quellen.** Loop und Graph engineering sind seit Mitte 2026 gebräuchlich
 (geprüft 2026-11-29):
 

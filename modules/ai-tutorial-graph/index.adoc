@@ -1,0 +1,394 @@
+= Tutorial: graph engineering with git worktrees
+:topic-id: ai-tutorial-graph
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Split an openspec change into nodes and decide which run in parallel, which in sequence and which only under a condition
+* [[lo-2]] Let parallel agents work in their own git worktrees on their own branches
+* [[lo-3]] Bring the results together through merge, check and review, and resolve a conflict
+* [[lo-4]] Use the Ralph loop as one node of a graph, and say what the graph adds to the loop
+
+== What you set up
+
+The Ralph loop did one task after the other. Many tasks of a change do not
+depend on each other: the backend endpoint, the view and the user manual can be
+written at the same time. Now a script starts one agent per part, each in its
+own folder on its own branch, waits for all of them, merges the results,
+repairs the build with the loop if it has to, and has the whole change
+reviewed. You decide what goes into main.
+
+.A graph of agents (own)
+[plantuml,ai-graph-worktrees,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+.ok { BackgroundColor #E4F0E4 }
+.bad { BackgroundColor #F8E5E5 }
+.work { BackgroundColor #FAF0D9 }
+.key { BackgroundColor #E3ECF8 }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:graph/graph.sh add-export
+branch graph/add-export;
+fork
+  :node backend
+  worktree ../wt-backend; <<work>>
+fork again
+  :node frontend
+  worktree ../wt-frontend; <<work>>
+fork again
+  :node docs
+  worktree ../wt-docs; <<work>>
+end fork
+:merge the three branches,
+one after the other;
+if (check green?) then (yes)
+else (no)
+  :Ralph loop as one node
+  MAX_ROUNDS=3; <<work>>
+endif
+:review: an agent reads the diff,
+without permission to change it;
+:pull request to main
+you read, you decide; <<key>>
+stop
+@enduml
+----
+
+Each task says what must work afterwards. Try it first; open the hints when you
+are stuck.
+
+== Before you start
+
+* Your agent box runs, with Claude Code, your clone and the files of the Ralph
+  tutorial: `ralph/ralph.sh`, `ralph/PROMPT.md`, `ralph/check.sh`.
+* Your project has an openspec change with open tasks in at least three parts
+  that touch different files — for example backend, frontend and documentation.
+* You know branches, merges and pull requests from the git lessons.
+
+== Task 1: cut the change into nodes
+
+Decide which tasks of the change run in parallel and which must come first.
+Write one file per parallel node into `graph/nodes/`, named after the node
+(`backend.md`, `frontend.md`, `docs.md`), each naming its tasks. Write the rules
+that hold for every node into `graph/NODE.md`, and the instructions for the
+reviewer into `graph/REVIEW.md`. Draw the graph.
+
+.Hints
+[%collapsible]
+====
+Two tasks may run in parallel when neither needs the result of the other and
+they do not change the same lines. If the frontend needs the data type the
+backend defines, that type comes first: do it before the graph, as a commit on
+your branch — by hand or with one agent call. That is an edge "in sequence".
+
+`graph/NODE.md`, the rules for every node:
+
+[source,markdown]
+----
+You are one node of a graph that implements the openspec change <change>.
+Other agents work on other parts of the same change at the same time, each in
+its own folder. You work only in this folder.
+
+1. Read openspec/changes/<change>/ (proposal, design, specs, tasks.md).
+2. Do exactly the tasks named below. Do not change files that belong to the
+   tasks of another node.
+3. Run ralph/check.sh. Green: tick your tasks in tasks.md and commit, with the
+   task numbers in the message.
+4. Red because a part of another node is missing: commit what you have and
+   say so in the commit message.
+
+Never push. Never merge.
+----
+
+`graph/nodes/backend.md`:
+
+[source,markdown]
+----
+Your tasks: 1.1 and 1.2 — the endpoint GET /api/export and its test.
+----
+
+`graph/REVIEW.md`:
+
+[source,markdown]
+----
+Review the change <change>. Its diff follows. For each problem, name the file
+and the line, say what is wrong and how serious it is. Look first at code
+that does not match the specs, at tests that were weakened, and at places where
+two parts do not fit together.
+----
+
+Each node ticks its own lines in `tasks.md`. Git merges changes to different
+lines of the same file without a conflict, as long as at least one unchanged
+line lies between them — the headings of the task groups usually do that.
+====
+
+*Check:* Your drawing shows which nodes run in parallel, what comes before
+them and what comes after. No two node files name the same task, and no two
+nodes will change the same file.
+
+== Task 2: worktrees by hand
+
+Before a script does it three times, do it once yourself. Create a second
+worktree of your repository on a new branch, change a file there, commit, and
+look at both folders. Then remove the worktree.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+git worktree add -b try-wt ../wt-try     # new folder, new branch, same repository
+cd ../wt-try && echo test >> README.adoc && git commit -qam "try" && cd -
+git worktree list                        # both folders, each on its branch
+git log --oneline try-wt -1              # the commit is visible here too
+git worktree remove ../wt-try
+git branch -D try-wt
+----
+
+A worktree is a second working folder of the same repository: one `.git`, one
+history, but each folder has its own branch and its own files. Two agents in
+two worktrees cannot overwrite each other's files; two agents in one folder
+can. A branch can be checked out in only one worktree at a time.
+====
+
+*Check:* `git worktree list` showed two folders, and the commit made in the
+second folder was visible from the first without a push or a pull.
+
+== Task 3: run the graph
+
+Write `graph/graph.sh`. It creates an integration branch `graph/<change>`, starts
+one agent per file in `graph/nodes/` in its own worktree, waits for all of them,
+merges their branches, runs the Ralph loop if the check is red, and finally
+has an agent review the whole diff. It stops when a node delivers no commit or
+a merge has a conflict. Run it in tmux in the agent box.
+
+.Hints
+[%collapsible]
+====
+Compare with this script. It does not have to look the same; it has to stop in
+the same cases.
+
+[source,bash]
+----
+#!/usr/bin/env bash
+# A graph of agent runs: the nodes in graph/nodes/ in parallel, each in its own
+# worktree, then merge, check, a fix loop if the check is red, and a review.
+# Usage: AGENT=claude graph/graph.sh add-export
+set -u
+CHANGE="$1"
+AGENT="${AGENT:-claude}"
+BASE=$(git branch --show-current)
+TARGET="graph/$CHANGE"              # integration branch; main stays untouched
+export IS_SANDBOX=1                 # the pod is the boundary
+
+git switch -q -c "$TARGET" || exit 1
+
+node() {                            # one agent run in its own worktree on its own branch
+  local name="$1" dir="../wt-$1"
+  git worktree add -q -b "$TARGET-$name" "$dir" "$TARGET" || return 1
+  local prompt
+  prompt=$(cat graph/NODE.md "graph/nodes/$name.md" | sed "s/<change>/$CHANGE/g")
+  (cd "$dir" && timeout 45m "$AGENT" --dangerously-skip-permissions -p "$prompt") \
+    > "graph/$name.log" 2>&1
+  [ -n "$(git log --oneline "$TARGET..$TARGET-$name")" ]   # done = at least one commit
+}
+
+# 1  parallel: all nodes at once
+nodes=$(basename -s .md graph/nodes/*.md)
+declare -A pid
+for n in $nodes; do node "$n" & pid[$n]=$!; done
+failed=""
+for n in $nodes; do wait "${pid[$n]}" || failed="$failed $n"; done
+[ -z "$failed" ] || { echo "abort: no result from$failed"; exit 1; }
+
+# 2  sequence: merge one branch after the other, stop at the first conflict
+for n in $nodes; do
+  git merge -q --no-edit "$TARGET-$n" || { echo "abort: conflict merging $n"; exit 1; }
+done
+
+# 3  condition: red check -> the Ralph loop from the last tutorial as one node
+if ! ralph/check.sh > /dev/null 2>&1; then
+  echo "check red after merge: fix loop"
+  MAX_ROUNDS=3 ralph/ralph.sh "$CHANGE" || exit 1
+fi
+
+# 4  review: an agent reads the whole change, without permission to change it
+prompt="$(sed "s/<change>/$CHANGE/g" graph/REVIEW.md)
+
+$(git diff "$BASE...$TARGET")"
+"$AGENT" -p "$prompt" > graph/review.md 2>&1
+echo "done: branch $TARGET, review in graph/review.md"
+----
+
+[source,bash]
+----
+printf '*.log\nreview.md\n' > graph/.gitignore
+chmod +x graph/graph.sh
+git add graph && git commit -m "graph for add-export"
+tmux new -A -s syp-graph
+AGENT=claude graph/graph.sh add-export
+----
+
+* The four comments are the four kinds of edges: parallel (`&` and `wait`), in
+  sequence (one line after the other), conditional (`if`), and a node that is a
+  whole loop.
+* The reviewer gets the diff in its prompt and no permission to run anything.
+  It can only write its findings.
+* Three agents and three builds at the same time need memory. If a node dies
+  without a message, raise the memory limit in `leocloud/agent-box.yaml`, for
+  example to `8Gi`, and apply it. The pod restarts — the home stays, tmux does
+  not.
+* Every node uses your quota. Three nodes use it three times as fast.
+====
+
+*Check:* `git log --graph --oneline` shows the integration branch with one
+merge per node, `graph/review.md` exists, and `main` has not changed.
+
+== Task 4: review, merge, clean up
+
+Read `graph/review.md` and the whole diff. Fix what the reviewer and you found,
+on the integration branch. Push the branch, open a pull request to `main`, and
+merge it after your own review. Then remove the worktrees and the node
+branches.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+git diff main...graph/add-export --stat   # what the change touches
+git push -u origin graph/add-export       # then open the pull request on GitHub
+----
+
+The agent reviewer's findings are suggestions, like those of a classmate. Some
+are wrong; some point to something you would have missed. You decide, and you
+answer for the merge.
+
+After the merge:
+
+[source,bash]
+----
+for n in backend frontend docs; do
+  git worktree remove "../wt-$n"
+  git branch -D "graph/add-export-$n"
+done
+git worktree prune
+----
+====
+
+*Check:* The pull request is merged, `git worktree list` shows only your clone,
+and you can say for every node what it contributed.
+
+== What the graph adds to the loop
+
+[cols="1,2,2",options="header"]
+|===
+| |Ralph loop |Graph
+
+|order
+|one task after the other
+|parallel, in sequence, or under a condition
+
+|working folder
+|one
+|one worktree per parallel node
+
+|context
+|fresh in every round
+|fresh in every node
+
+|coming together
+|not needed: one branch
+|merge, check, review
+
+|stops when
+|goal reached or abort criterion
+|a node delivers nothing, a merge conflicts, or the fix loop aborts
+|===
+
+A loop is the simplest graph: one node with an edge back to itself. In this
+tutorial the loop is one node of a larger graph — the one that runs only when
+the merged result is red.
+
+== Shortcuts in Claude Code
+
+Claude Code can do parts of this itself: `claude -w <name>` starts a session in
+a new worktree, `--tmux` opens it in its own tmux session, and `--bg` starts it
+in the background (`claude agents` lists them). These are convenient — and
+they work only with Claude. The script works with any agent that has a print
+mode; try `AGENT=agy`.
+
+== Decisions
+
+* The graph is a shell script. Its edges are `&`, `wait`, the order of lines
+  and `if` — visible, versioned and the same for every agent.
+* Every parallel node gets its own worktree and its own branch. Parallel agents
+  in one folder overwrite each other.
+* The nodes branch off an integration branch, not off `main`. `main` changes
+  only through a pull request you merged.
+* Tasks that others depend on come before the graph, not into it.
+* The merge stops at the first conflict. Resolving a conflict is a decision
+  about the code, and it is yours.
+* The reviewer is an agent without permissions, and its review is not the last
+  one. The last one is yours.
+
+== Pitfalls
+
+* Two nodes that change the same file. The merge conflicts; cut the change
+  differently.
+* A node that needs the result of another. It guesses, and the merge brings two
+  guesses together. Do the shared part first.
+* Running parallel agents in one folder "because it is only for a moment".
+* Forgetting the worktrees. They hold disk space and block their branches;
+  `git worktree list` shows them.
+* Merging into `main` directly from the script. Nobody reviewed it.
+* Taking the agent reviewer's "looks fine" as a review.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Arbeitsverzeichnis eines Worktrees
+|worktree
+
+|Knoten, Kante
+|node, edge
+
+|parallel, nacheinander, bedingt
+|in parallel, in sequence, conditional
+
+|Integrationszweig
+|integration branch
+
+|Zusammenführen, Konflikt
+|merge, conflict
+|===
+
+== Further reading
+
+* git: _git-worktree — Manage multiple working trees_,
+  https://git-scm.com/docs/git-worktree
+* Anthropic: _Run parallel sessions with worktrees_,
+  https://code.claude.com/docs/en/worktrees
+* Feng et al.: _Graph Engineering in the Era of LLM Agents: From Individual
+  Intelligence to System Intelligence_, arXiv:2608.21156 (2026),
+  https://arxiv.org/abs/2608.21156

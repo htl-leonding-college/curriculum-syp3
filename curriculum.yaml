@@ -661,6 +661,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-ralph-loop, git-branching]
+    status: ready
 
 # ============================================================================
 # Reserve U26-U30 — fällt bei Terminausfällen zuerst weg (D9)
