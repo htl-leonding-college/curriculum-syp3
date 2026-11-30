@@ -1,4 +1,4 @@
-= Repeating workflows and stop conditions
+= Tutorial: a Ralph loop with any agent
 :topic-id: ai-tutorial-ralph-loop
 :icons: font
 :source-highlighter: rouge
@@ -15,189 +15,318 @@ endif::[]
 
 == Learning outcomes
 
-* [[lo-1]] Describe the agentic loop and say what makes it stop
-* [[lo-2]] Formulate a stop condition a machine can evaluate
-* [[lo-3]] Recognise a loop that is not converging and end it
-* [[lo-4]] Split a task into steps an agent can carry out unattended
-* [[lo-5]] Decide which work is safe to run in a loop and which is not
+* [[lo-1]] Write a Ralph loop that calls an agent with the same prompt every round and keeps the state in files in the repository
+* [[lo-2]] Give the loop a goal a machine can check and an abort criterion, and say why it needs both
+* [[lo-3]] Exchange the agent in the loop by changing only the call
+* [[lo-4]] Judge what a loop has done from the repository before you push it
 
-== The loop
+== What you set up
 
-An agent does not answer once. It runs a cycle: read the goal, decide on an
-action, carry it out, look at the result, decide again. The interesting question
-is not how the cycle works but *what ends it*.
+So far you talked to the agent, and the agent kept the conversation in its
+context. Now a shell script talks to it: the same prompt, round after round,
+each time with an empty context. What the agent knows comes from the
+repository — the tasks of an openspec change, the code, a notes file. The
+script decides when to stop, not the agent.
 
-[plantuml,agentic-loop,svg]
+.A Ralph loop (own)
+[plantuml,ai-ralph-loop,svg]
 ----
 @startuml
 <style>
 element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
 arrow { LineColor #5A6B7D; FontColor #21303F }
-.key { BackgroundColor #E3ECF8 }
-.work { BackgroundColor #FAF0D9 }
 .ok { BackgroundColor #E4F0E4 }
 .bad { BackgroundColor #F8E5E5 }
-.aside { BackgroundColor #ECE6F7 }
-.muted { BackgroundColor #F0F2F5 }
+.work { BackgroundColor #FAF0D9 }
 </style>
 skinparam shadowing false
+skinparam defaultFontName Helvetica
 start
-:read goal and current state; <<key>>
+:ralph/ralph.sh add-export;
 repeat
-  :choose an action; <<work>>
-  :run it — edit, command, search; <<work>>
-  :observe the result; <<work>>
-repeat while (stop condition met?) is (no)
-->yes;
-:report; <<ok>>
+  if (no open task and check green?) then (yes)
+    :done; <<ok>>
+    stop
+  else (no)
+  endif
+  :agent -p "$(ralph/PROMPT.md)"
+  empty context, reads the repository,
+  does one task, ticks it, commits; <<work>>
+  note right
+    AGENT=claude or AGENT=agy:
+    the only line that changes
+  end note
+repeat while (fewer open tasks than before,\nor only one round without progress,\nand fewer than MAX_ROUNDS?) is (yes)
+-> no;
+:abort; <<bad>>
 stop
 @enduml
 ----
 
-Everything in that picture is mechanical except the diamond. A loop with a sharp
-stop condition finishes and hands you something checkable. A loop without one
-runs until the context is exhausted, the money is gone, or somebody presses
-kbd:[Ctrl+C] — and leaves a repository in an unknown state.
+The name comes from Geoffrey Huntley, who described the technique in 2025 as
+"in its purest form, a Bash loop": `while :; do cat PROMPT.md | claude-code ;
+done`. This tutorial adds what the pure form lacks — a goal and a way out.
 
-*The stop condition is the part you are responsible for.*
+Each task says what must work afterwards. Try it first; open the hints when you
+are stuck.
 
-== Stop conditions a machine can evaluate
+== Before you start
 
-"Until it is good" is not a stop condition. "Until `./gradlew test` exits 0" is.
-The difference is whether a *machine* can decide, because the agent is the one
-that has to evaluate it, and the agent is a poor judge of its own work.
+* Your agent box from the LeoCloud tutorial runs, with Claude Code and a clone
+  of your project. The loop runs there, unattended and in yolo mode, because
+  the pod is the boundary.
+* Your project has an openspec change with three to six open tasks in its
+  `tasks.md`, each small enough for one round. Small means: one commit you can
+  read in five minutes.
+* Your project builds and its tests run in the pod. If the toolchain is
+  missing, let the agent in the box install it into the home — SDKMAN for Java,
+  nvm for Node — so that it survives a restart.
 
-[cols="1,1",options="header"]
-|===
-|Unusable |Usable
+== Preparation at home
 
-|"until the code is clean"
-|"until `./gradlew test` exits 0 and `spotlessCheck` passes"
+You need a personal Google account; a school account (Google Workspace) does
+not get the free quota. Install the Antigravity CLI in the pod and log in once
+interactively.
 
-|"until the bug is fixed"
-|"until `SessionSortTest` passes and no other test broke"
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+curl -fsSL https://antigravity.google/cli/install.sh | bash   # lands in ~/.local/bin
+agy                                                           # interactive, once
+----
 
-|"until the documentation is complete"
-|"until every module in `curriculum.yaml` with `status: ready` passes
- `check-curriculum.py`"
+`agy` shows a Google address. Open it on your laptop, log in, and paste the
+code back. In print mode (`agy -p`) it uses the stored login and cannot ask for
+one.
 
-|"a few times"
-|"at most 5 attempts, then stop and report"
-|===
+Antigravity replaced the Gemini CLI for personal accounts in June 2026; the
+Gemini CLI is now meant for company licences.
+====
 
-Every usable loop carries *two* conditions, and students reliably write only the
-first:
+*Check:* In the pod, `agy -p "Reply with the single word: ok"` prints `ok`.
 
-* a *success* condition — what must be true for the work to be done;
-* a *budget* — attempts, time or steps, after which it stops even though it has
-  not succeeded.
+== Task 1: the prompt and the check
 
-Without the budget, a task the agent cannot do becomes a task it tries forever.
-The budget is not pessimism; it is the difference between "this failed, here is
-where" and a session you have to abandon.
+Write the two files the loop is built on:
 
-TIP: The best success conditions already exist in your repository. A test suite,
-`openspec validate`, a linter, a check script — each is a sentence a machine can
-evaluate, written before anybody needed it for a loop.
+* `ralph/check.sh`: builds the project and runs its tests. Exit code 0 means
+  green, anything else red. It prints little and runs in a few minutes.
+* `ralph/PROMPT.md`: what the agent does in one round. It names the change as
+  `<change>`, says that the agent takes exactly one open task, and what it does
+  when the check stays red.
 
-== When a loop is not converging
+Let your agent help, and read both files as if a stranger had written them.
 
-Three symptoms, all recognisable within a minute of watching:
+.Hints
+[%collapsible]
+====
+A prompt for one round fits on a screen. It does not explain the project — the
+repository does that — but the rules of the round:
 
-* *Oscillation.* The same two states alternate — a change is made, then undone,
-  then made again. Usually two requirements contradict each other and the agent
-  is satisfying them in turn.
-* *Drift.* Each iteration touches more files than the last. The original task is
-  no longer what is being worked on.
-* *Green by demolition.* The condition is met, but by weakening the check —
-  a test deleted, an assertion softened, a file excluded. The loop optimised what
-  you measured instead of what you meant.
+[source,markdown]
+----
+You work in a loop. Every round starts with an empty context; everything you
+know is in this repository.
 
-The third is the dangerous one, because it *looks* like success. It is also the
-reason the stop condition must be something you would be willing to defend on its
-own: if "tests pass" can be achieved by deleting a test, then "tests pass" was
-never the goal.
+1. Read openspec/changes/<change>/ (proposal, design, specs, tasks.md) and
+   ralph/notes.md.
+2. Take the first task in tasks.md that is not ticked. Only this one.
+3. Implement it, with tests where the task needs them. Run ralph/check.sh.
+4. Green: tick the task in tasks.md, add one line to ralph/notes.md (what you
+   did, what the next round should know), and commit everything with the task
+   number in the message.
+5. Red and you cannot make it green: do not tick the task. Write into
+   ralph/notes.md what blocks you, commit only notes.md, and stop.
+6. No open task but the check is red: make it green, commit, stop.
 
-What to do in all three cases is the same: stop the loop, read the diff, and fix
-the *task*, not the agent. An oscillating loop is a contradictory instruction; a
-drifting loop is a task that was too large; a demolished check is a stop
-condition that was not defensible.
+Never push. Never change ralph/ralph.sh or ralph/check.sh.
+----
 
-== Splitting work so a loop can run unattended
+`ralph/notes.md` is the memory between the rounds — a small continuation
+prompt that the agent writes for itself.
 
-A loop can only run unattended over work where every step is verifiable without
-you. That is a real constraint on how the task is cut.
+A `check.sh` for a Maven project:
 
-[cols="1,2",options="header"]
-|===
-|Suits a loop |Needs you in the room
+[source,bash]
+----
+#!/usr/bin/env bash
+set -e
+./mvnw -q -B verify
+----
+====
 
-|Make the failing test pass
-|Decide which behaviour is correct
+*Check:* `ralph/check.sh; echo $?` prints `0` on the current state, and a
+deliberately broken test makes it print something else.
 
-|Apply one rename across the project
-|Choose the new name
+== Task 2: the loop with a goal and a way out
 
-|Bring every module up to a check that already exists
-|Decide what the check should be
+Write `ralph/ralph.sh`. It calls the agent with the prompt until the goal is
+reached: no open task in `tasks.md` and the check green. It aborts when that
+does not happen:
 
-|Update dependencies until the build is green
-|Decide whether a breaking upgrade is worth it
-|===
+* after `MAX_ROUNDS` rounds,
+* after two rounds in a row in which the number of open tasks did not go down,
+* when one round takes longer than 30 minutes.
 
-The pattern in the left column: *the decision is already made and written down*,
-and what remains is mechanical work with a machine-checkable end. The right
-column is where judgement happens, and judgement does not go in a loop.
+It writes a line per round into a log that is not committed. Run it in a tmux
+session in the pod with Claude, and watch the first round.
 
-This is the same division of labour as everywhere else in this course — you state
-the intent, the machine does the execution — only here the intent has to be
-written sharply enough that nobody is watching while it is carried out.
+.Hints
+[%collapsible]
+====
+Compare with this script. It does not have to look the same; it has to stop in
+the same cases.
 
-== What is safe to run unattended
+[source,bash]
+----
+#!/usr/bin/env bash
+# The same prompt, again and again, until the goal is reached or the loop gives up.
+# Usage: AGENT=claude ralph/ralph.sh add-export
+set -u
+CHANGE="$1"
+AGENT="${AGENT:-claude}"          # claude or agy: the only line that names the agent
+MAX_ROUNDS="${MAX_ROUNDS:-10}"    # abort: at most this many rounds
+TASKS="openspec/changes/$CHANGE/tasks.md"
+LOG="ralph/ralph.log"
+export IS_SANDBOX=1               # the pod is the boundary
 
-Reversibility again, from the previous lesson, applied to whole sessions rather
-than single commands.
+open_tasks() { grep -c '^- \[ \]' "$TASKS"; }
 
-Safe: work on a *branch*, in a clean working tree, with the tests as the stop
-condition, where the worst outcome is a bad commit you can throw away.
+stuck=0
+for round in $(seq 1 "$MAX_ROUNDS"); do
+  if [ "$(open_tasks)" -eq 0 ] && ralph/check.sh >/dev/null 2>&1; then
+    echo "done: no open task, check green" | tee -a "$LOG"; exit 0
+  fi
+  before=$(open_tasks)
+  echo "== round $round, $AGENT, $before open tasks, $(date +%H:%M)" | tee -a "$LOG"
+  prompt=$(sed "s/<change>/$CHANGE/g" ralph/PROMPT.md)
+  timeout 30m "$AGENT" --dangerously-skip-permissions -p "$prompt" >> "$LOG" 2>&1
+  if [ "$(open_tasks)" -lt "$before" ]; then stuck=0; else stuck=$((stuck + 1)); fi
+  if [ "$stuck" -ge 2 ]; then
+    echo "abort: two rounds without progress" | tee -a "$LOG"; exit 1
+  fi
+done
+echo "abort: $MAX_ROUNDS rounds reached" | tee -a "$LOG"; exit 1
+----
 
-Not safe: anything touching `main`, anything that pushes, anything that talks to
-a live system or a real database, anything that costs money per attempt without a
-budget, and anything where the failure mode is silent.
+[source,bash]
+----
+echo ralph.log > ralph/.gitignore
+chmod +x ralph/ralph.sh ralph/check.sh
+tmux new -A -s syp-ralph
+AGENT=claude MAX_ROUNDS=3 ralph/ralph.sh add-export
+----
 
-Three practical rules that follow:
+In a second tmux window (kbd:[Ctrl+b] kbd:[c]): `tail -f ralph/ralph.log`.
 
-* *Start clean.* An unattended loop on top of uncommitted work destroys evidence
-  of what it changed. Commit or stash first.
-* *Loop on a branch.* Then the review of the result is an ordinary diff and the
-  undo is `git switch`.
-* *Read the diff before the summary.* The agent's account of what it did is a
-  claim; the diff is the fact. This is not distrust of a machine in particular —
-  it is the same rule that applies to a classmate's pull request.
+* The goal and the abort are in the script, not in the prompt. The agent may
+  believe it is done; the script asks the repository.
+* One round without progress is allowed — the agent may have written into
+  `notes.md` what blocked it, and the next round may get past it. Two in a row
+  are not.
+* Start with `MAX_ROUNDS=3`. A loop that does something wrong does it again in
+  every round.
+====
+
+*Check:* `ralph/ralph.log` shows one line per round and ends with `done` or
+`abort` and a reason. `git log --oneline` shows one commit per ticked task.
+
+== Task 3: another agent, the same loop
+
+Stop the loop when about half of the tasks are done (kbd:[Ctrl+c] between two
+rounds). Start it again with the Antigravity CLI instead of Claude, and let it
+finish the change.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+AGENT=agy ralph/ralph.sh add-export
+----
+
+Nothing else changes: not the prompt, not the check, not the script. The new
+agent finds the ticked tasks, the code and `ralph/notes.md`, and takes the next
+open task. That works only because the state is in the repository and not in
+the context of the first agent.
+
+What does differ is the harness around the prompt. Claude Code reads
+`CLAUDE.md` and `.claude/skills/`; Antigravity reads `AGENTS.md` and
+`GEMINI.md`. A rule that only one of these files contains, only one agent
+follows. Rules every round needs belong in `ralph/PROMPT.md`.
+====
+
+*Check:* `git log` shows commits from both rounds of the loop, no task was done
+twice, and the log names `agy` in the rounds after the switch.
+
+== Task 4: read before you push
+
+The loop has committed; nothing is pushed. Before you push, find out what the
+loop did:
+
+* Run `ralph/check.sh` yourself.
+* Read every commit of the loop (`git log -p`), and `ralph/notes.md`.
+* For each ticked task, check that the code does what the task says — not only
+  that the tests are green.
+
+Push what you can explain. Revert what you cannot — the revert unticks the
+task, because the tick was in the same commit — and say in `ralph/notes.md`
+why.
+
+.Hints
+[%collapsible]
+====
+* `git log --stat @{u}..` shows what is not pushed yet.
+* `git revert <commit>` undoes one commit and keeps the history.
+* A green check proves only what the tests test. An agent that may change tests
+  can make a check green by weakening it — look at the diffs of the test files
+  first.
+====
+
+*Check:* Before `git push` you can say, for every commit of the loop, what it
+changes and why it is right.
+
+== Where the loop fits
+
+`/opsx:apply` from the openspec lesson works through the same tasks in one
+session: one context, which fills with every task. The loop gives every task a
+fresh context and keeps only what is written down. It pays off when there are
+many small tasks and nobody watching; for two tasks, one session is simpler.
+
+Several loops at the same time in the same folder overwrite each other's
+changes. The graph tutorial gives each its own git worktree.
 
 == Decisions
 
-* Every loop is given both a success condition and a budget. A loop without a
-  budget is not started.
-* Success conditions are machine-evaluable — a test, a check script,
-  `openspec validate`. Not an opinion about quality.
-* Unattended loops run on a branch, from a clean working tree, never on `main`.
-* The diff is read before the agent's summary is believed.
-* A loop that weakens a check to satisfy it counts as a failed loop, and the
-  result is discarded rather than repaired.
-* Nothing that pushes, deploys or touches live data runs unattended.
+* The loop runs in the agent box. Unattended and without permission prompts it
+  needs the boundary of the pod. On a laptop, give the agent a list of allowed
+  commands (`--allowedTools` in Claude Code, `permissions.allow` in
+  Antigravity) instead of skipping all permissions.
+* Goal and abort are in the shell script. The agent cannot declare itself done
+  and cannot talk the loop into another round.
+* One task per round, one commit per task. A round that does more is hard to
+  check and hard to revert.
+* The state is in files in the repository: the ticked tasks, the code,
+  `ralph/notes.md`. That makes the agent exchangeable and the work reviewable.
+* The loop commits, it does not push. Pushing is the moment you take
+  responsibility.
+* Antigravity instead of the Gemini CLI, because since June 2026 the free
+  quota for personal Google accounts is only available there.
 
 == Pitfalls
 
-* A stop condition only a human can evaluate. The agent then decides it is done,
-  and it is the worst available judge of that.
-* No budget. A task the agent cannot do becomes an endless one.
-* Accepting a green result without reading how it was achieved.
-* Starting a loop with uncommitted work in the tree, so afterwards nobody can
-  tell what the loop changed.
-* Looping over a task that contains a decision. The agent will make the decision,
-  and it will not tell you that it did.
-* Widening the task mid-loop ("while you are at it …"). That is how drift starts.
+* A loop without an abort criterion. It runs until the quota is gone, and
+  repeats the same mistake in every round.
+* Tasks too large for one round. The agent does half, ticks nothing, and the
+  loop aborts after two rounds — correctly.
+* The agent changes `check.sh` or the tests until they are green. Forbid it in
+  the prompt, and look at those diffs first.
+* Rules only in `CLAUDE.md`. After the switch to `agy` they are gone.
+* A log file in the repository. It grows with every round and fills the diff;
+  ignore it.
+* `IS_SANDBOX=1` copied into a script on your laptop. The boundary was the pod.
 
 == Terminology
 
@@ -205,32 +334,29 @@ Three practical rules that follow:
 |===
 |Deutsch |English
 
-|Schleife, Zyklus
-|loop, iteration
+|Schleife, Durchlauf
+|loop, round
 
-|Abbruchbedingung
-|stop condition
+|Abbruchkriterium
+|abort criterion, stop condition
 
-|Erfolgsbedingung
-|success condition
-
-|Budget, Obergrenze
-|budget, cap
-
-|Konvergenz
-|convergence
+|Fortschritt
+|progress
 
 |unbeaufsichtigt
 |unattended
 
-|abdriften
-|to drift
+|Ausgabemodus ohne Dialog
+|print mode, headless mode
 |===
 
 == Further reading
 
-* Module `ai-harness-engineering` — the permissions that decide what a loop may
-  do
-* Module `ai-context-continuation` — why a long loop runs out of context
-* Module `openspec-hands-on` — `tasks.md` as a stop condition that was written
-  before anybody needed one
+* Geoffrey Huntley: _Ralph Wiggum as a "software engineer"_ (2025),
+  https://ghuntley.com/ralph/
+* Anthropic: _Run Claude Code programmatically_ (print mode),
+  https://code.claude.com/docs/en/headless
+* Google: _Headless mode — Antigravity CLI_,
+  https://antigravity.google/docs/cli/headless/
+* Lulla et al.: _Loop Engineering: Building Blocks, Adoption, and Impact_,
+  arXiv:2608.21884 (2026), https://arxiv.org/abs/2608.21884

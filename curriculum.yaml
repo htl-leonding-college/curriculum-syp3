@@ -510,7 +510,8 @@ topics:
     lesson: 12
     taught_in: jg3
     prerequisite_for: jg4
-    requires: [ai-tutorial-local]
+    requires: [ai-tutorial-leocloud]
+    status: ready
 
   - id: review-milestone-1
     title: First milestone review

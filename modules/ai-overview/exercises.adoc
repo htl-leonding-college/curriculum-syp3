@@ -22,7 +22,7 @@ to a request, (b) `/clear` after updating the continuation prompt, (c) a
 yolo mode, (e) a script that calls the agent until `./check.sh` succeeds,
 (f) a planner that hands three subtasks to three agents, (g) the LeoCloud skill
 in `.claude/skills/`, (h) reading only the two files the task needs instead of
-the whole repository, (i) swapping `claude -p` for `gemini -p` in a loop,
+the whole repository, (i) swapping `claude -p` for `agy -p` in a loop,
 (j) merging the branches of three worktrees and reviewing them.
 
 .Solution

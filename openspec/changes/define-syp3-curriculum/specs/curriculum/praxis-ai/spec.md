@@ -65,7 +65,7 @@ wiederholt aufruft und seinen Zustand in Dateien im Repo hält, den Agenten dari
 austauschen und ein Abbruchkriterium dafür angeben können.
 
 #### Scenario: Anderer Agent
-- **WHEN** statt Claude die Gemini CLI verwendet werden soll
+- **WHEN** statt Claude ein anderer Agent, etwa die Antigravity CLI, verwendet werden soll
 - **THEN** tauscht der Schüler nur den Aufruf in der Schleife aus
 
 #### Scenario: Ablauf kommt nicht zum Ende

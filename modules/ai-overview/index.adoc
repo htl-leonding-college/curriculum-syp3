@@ -236,7 +236,7 @@ done
 
 The state lies in files in the repository, not in the context; every round
 starts with an empty context. And because the loop only calls a command, the
-agent can be exchanged — `gemini -p` works the same way. A loop without a stop
+agent can be exchanged — `agy -p` (Antigravity CLI) works the same way. A loop without a stop
 condition a machine can evaluate is not engineering; it is hope.
 
 === 5 Graph engineering

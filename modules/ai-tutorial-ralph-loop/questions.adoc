@@ -1,6 +1,7 @@
-= Repeating workflows and stop conditions — questions
+= Tutorial: a Ralph loop with any agent — questions
 :topic-id: ai-tutorial-ralph-loop
 :icons: font
+:experimental:
 
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -10,239 +11,100 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== Describe the agentic loop. Which part of it is your responsibility?
+== Every round of a Ralph loop starts with an empty context. How does the agent know what to do next?
 
 covers: lo-1
 
 .Answer
 [%collapsible]
 ====
-An agent does not answer once. It cycles: read the goal and the current state,
-choose an action, run it, observe the result, decide again.
-
-[plantuml,q-agentic-loop,svg]
-----
-@startuml
-<style>
-element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
-arrow { LineColor #5A6B7D; FontColor #21303F }
-.key { BackgroundColor #E3ECF8 }
-.work { BackgroundColor #FAF0D9 }
-.ok { BackgroundColor #E4F0E4 }
-.bad { BackgroundColor #F8E5E5 }
-.aside { BackgroundColor #ECE6F7 }
-.muted { BackgroundColor #F0F2F5 }
-</style>
-skinparam shadowing false
-start
-:read goal and state; <<key>>
-repeat
-  :choose an action; <<work>>
-  :run it; <<work>>
-  :observe the result; <<work>>
-repeat while (stop condition met?) is (no)
-->yes;
-:report; <<ok>>
-stop
-@enduml
-----
-
-Everything in that picture is mechanical except the diamond. The *stop condition*
-is the part you supply, and it decides whether the loop hands you something
-checkable or runs until the context, the budget or your patience is exhausted —
-leaving the repository in a state nobody can describe.
+From the repository. The prompt is the same in every round and only states the
+rules; the state is in files: the ticked and open tasks in `tasks.md`, the code
+and its history, and `ralph/notes.md`, where every round leaves a line for the
+next. The agent reads them, takes the first open task and leaves the
+repository in a state the next round can read.
 
 Points the answer must contain:
 
-* The cycle: goal → action → run → observe → decide again
-* The stop condition ends it
-* It is the human's responsibility; everything else is mechanical
-* Without one the loop ends by exhaustion, in an unknown state
+* Same prompt every round, the state in files in the repository
+* A notes file as memory between the rounds
 ====
 
-== What makes a stop condition usable?
+== A loop has a goal: no open task and the check green. Why does it also need an abort criterion, and which ones are sensible?
 
 covers: lo-2
 
 .Answer
 [%collapsible]
 ====
-A *machine* must be able to evaluate it — because the agent is what evaluates it,
-and the agent is the worst available judge of its own work.
-
-|===
-|Unusable |Usable
-
-|"until the code is clean"
-|"until `./gradlew test` exits 0 and `spotlessCheck` passes"
-
-|"until the bug is fixed"
-|"until `SessionSortTest` passes and no other test broke"
-
-|"a few times"
-|"at most 5 attempts, then stop and report"
-|===
-
-Every usable loop carries *two* conditions, and people write only the first:
-
-* a *success* condition — what must be true for the work to be done;
-* a *budget* — attempts, time or steps, after which it stops regardless.
-
-Without the budget, a task the agent cannot do becomes a task it tries forever.
-The budget converts "this failed, and here is the last attempt" into information;
-without it you get a session you have to abandon.
-
-The good news is that the best success conditions already exist in the
-repository: the test suite, a linter, `openspec validate`, a check script. Each
-was written before anybody needed it for a loop.
+The goal says when the loop may stop with success; it says nothing about a loop
+that never gets there. A task that is too large, a test the agent cannot make
+green, or a wrong idea repeated in every round would keep the loop running
+until the quota is used up. Sensible abort criteria: a maximum number of
+rounds, a number of rounds in a row without progress (fewer open tasks), and a
+time limit per round. Both goal and abort are checked by the script, not by the
+agent.
 
 Points the answer must contain:
 
-* Machine-evaluable, because the agent evaluates it
-* Two parts: success condition and budget
-* No budget means an impossible task runs forever
-* Reuse existing checks — tests, validators, linters
+* The goal alone does not end a loop that does not converge
+* At least two abort criteria a machine can check
+* The script decides, not the agent
 ====
 
-== How do you recognise a loop that is not converging?
+== You switch the loop from Claude to the Antigravity CLI halfway through a change. What do you change, and what can still go wrong?
 
 covers: lo-3
 
 .Answer
 [%collapsible]
 ====
-Three symptoms, all visible within a minute of watching:
-
-* *Oscillation* — the same two states alternate: a change is made, undone, made
-  again. Two requirements contradict each other and the agent satisfies them in
-  turn.
-* *Drift* — each iteration touches more files than the last. What is being worked
-  on is no longer the task.
-* *Green by demolition* — the condition is met by weakening the check: a test
-  deleted, an assertion softened, a file excluded from the linter.
-
-The third is the dangerous one because it looks like success. It also gives the
-sharpest rule for writing conditions: if "the tests pass" can be achieved by
-deleting a test, then "the tests pass" was never really the goal.
-
-The response is the same in all three cases: stop the loop, read the diff, and
-repair the *task*. Oscillation means contradictory instructions; drift means the
-task was too large; demolition means the stop condition was not defensible.
-Arguing with the agent repairs none of them.
+Only the call: `AGENT=agy` instead of `AGENT=claude`. Prompt, check and script
+stay the same, and the new agent continues with the next open task because the
+state is in the repository. What can go wrong: the two agents read different
+instruction files — Claude Code `CLAUDE.md` and `.claude/skills/`, Antigravity
+`AGENTS.md` and `GEMINI.md`. A rule in only one of them is followed by only one
+agent. Rules every round needs belong in the prompt.
 
 Points the answer must contain:
 
-* Oscillation, drift, green-by-demolition
-* Demolition looks like success — check *how* the condition was met
-* Stop and read the diff rather than continuing
-* Fix the task, not the agent
+* Only the agent call changes
+* Different instruction files; essential rules belong in the prompt
 ====
 
-== What kind of work can an agent do unattended in a loop?
+== The loop ends with "done", and the check is green. Why do you still read every commit before you push?
 
 covers: lo-4
 
 .Answer
 [%collapsible]
 ====
-Work where the decision is already made and written down, and what remains is
-mechanical with a machine-checkable end.
-
-|===
-|Suits a loop |Needs you
-
-|make the failing test pass
-|decide which behaviour is correct
-
-|apply one rename across the project
-|choose the new name
-
-|bring every module up to an existing check
-|decide what the check should be
-
-|update dependencies until the build is green
-|decide whether a breaking upgrade is worth it
-|===
-
-The right column is judgement, and judgement does not go in a loop — not because
-the agent refuses, but because it will decide silently and the decision will
-never be recorded anywhere.
-
-This is the division of labour of the whole course: you state the intent, the
-machine executes. In a loop the intent simply has to be written sharply enough
-that it holds while nobody is watching.
+A green check proves only what the tests test. An agent that may change tests
+can make the check green by weakening a test, and a task can be ticked with
+code that passes the tests but does not do what the task says. You push the
+code and answer for it, so you read the diffs — the test files first — and
+revert what you cannot explain.
 
 Points the answer must contain:
 
-* Loopable = decision already made, execution mechanical, end machine-checkable
-* Judgement stays with the human
-* An agent asked to decide will decide, and will not say so
-* Same intent/execution split as the rest of the course
+* Green tests are not the same as a correct task
+* Reading the diffs, tests first; push only what you can explain
 ====
 
-== Which work is safe to run unattended, and what precautions apply?
+== Why does the loop commit after every task but never push?
 
-covers: lo-5
+covers: lo-4
 
 .Answer
 [%collapsible]
 ====
-Reversibility decides again, this time for whole sessions rather than single
-commands.
-
-*Safe*: work on a branch, from a clean working tree, with the tests as the stop
-condition, where the worst outcome is a commit you throw away.
-
-*Not safe*: anything on `main`, anything that pushes, anything touching a live
-system or real data, anything that costs money per attempt without a budget, and
-anything whose failure mode is silent.
-
-Three precautions follow:
-
-* *Start clean.* A loop on top of uncommitted work destroys the evidence of what
-  it changed — the diff no longer separates your edits from its.
-* *Loop on a branch.* Then reviewing the result is an ordinary diff and the undo
-  is `git switch`.
-* *Read the diff before the summary.* The agent's account is a claim; the diff is
-  the fact. The same rule applies to a classmate's pull request, for the same
-  reason.
+One commit per task makes every step readable and revertible on its own. Pushing
+puts the work in front of the team and into the CI; that is the moment someone
+takes responsibility for it, and that someone is you, after reading the
+commits.
 
 Points the answer must contain:
 
-* Reversibility decides; branch and clean tree are the precondition
-* Never on `main`, never pushing, never live data, never unbudgeted cost
-* Uncommitted work makes the loop's changes unidentifiable afterwards
-* Read the diff, not the summary
-====
-
-== Why does "keep going until the code is good" fail as an instruction?
-
-covers: lo-2, lo-3
-
-.Answer
-[%collapsible]
-====
-Because it hands the agent both the work and the verdict on the work, and it
-gives no budget.
-
-"Good" cannot be evaluated by a machine, so the agent substitutes something it
-*can* evaluate — usually "no errors are printed". You then get one of two
-outcomes. It stops early, satisfied, on work that is not done. Or it never stops,
-because nothing it does makes "good" true, and it runs until the context is
-exhausted.
-
-The repair is mechanical: name a check that exists — a test, a validator, a
-linter — and add a cap on attempts. "Until `./gradlew test` exits 0 and no test
-was deleted; at most 5 attempts, then stop and report" is the same intention,
-stated so that both endings produce information.
-
-Note the clause "and no test was deleted". Without it, the condition is
-satisfiable by demolition — the failure mode that looks exactly like success.
-
-Points the answer must contain:
-
-* "Good" is not machine-evaluable; the agent substitutes something weaker
-* Either it stops too early or it never stops
-* Repair: an existing check plus an attempt budget
-* Guard the condition against being met by weakening the check
+* Commit per task: reviewable and revertible
+* Push after the review, by a person
 ====

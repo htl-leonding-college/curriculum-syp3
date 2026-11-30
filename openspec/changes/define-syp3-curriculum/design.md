@@ -441,7 +441,7 @@ mehrere Lessons verteilt; Prompting kann als bekannt gelten.
 | L8 | `ai-basics-prompting` | Übersicht: Fig. 1, die fünf Stufen, Scope und Konfiguration |
 | L9 | `ai-context-continuation` | Tutorial 1 lokal: tmux, `/rename`, Continuation-Zyklus, `/remote-control` |
 | L11 | `ai-harness-engineering` | Tutorial 2 LeoCloud: Agent-Pod im Yolo-Modus |
-| L12 | `ai-agentic-loops` | Tutorial 3: Ralph-Loop mit Claude und Gemini |
+| L12 | `ai-agentic-loops` | Tutorial 3: Ralph-Loop mit Claude und Antigravity |
 | L23 | `ai-result-verification` | bleibt |
 | L25 | `ai-project-integration` | Tutorial 4: Graph engineering mit git-Worktrees |
 
@@ -536,8 +536,22 @@ Nachtrag 2026-11-30 (Entscheidungen 3a, 4a):
 
 **L12 — Tutorial Ralph-Loop.** Eine Shell-Schleife ruft den Agenten mit demselben
 Prompt immer wieder auf; der Zustand liegt in Dateien im Repo, nicht im Kontext. Der
-Koordinator ist agentenunabhängig: dieselbe Schleife mit Claude und mit der Gemini
-CLI. Abbruchkriterium als Pflicht.
+Koordinator ist agentenunabhängig: dieselbe Schleife mit Claude und mit der
+Antigravity CLI (`agy`). Abbruchkriterium als Pflicht.
+
+Nachtrag 2026-11-30 (Entscheidungen 5a, 6a, 7a):
+
+- Antigravity CLI statt Gemini CLI: Seit 18. 6. 2026 ist die Gemini CLI für
+  Firmenlizenzen gedacht; das Gratis-Kontingent privater Google-Konten gibt es nur
+  noch in `agy` (geprüft 2026-11-30, README von google-gemini/gemini-cli). `agy -p`
+  und `--dangerously-skip-permissions` wie bei Claude Code; Installation nach
+  `~/.local/bin`, Login mit Adresse und eingefügtem Code (im Container geprüft).
+  Offen: ob `agy` den Login im Pod ohne D-Bus-Schlüsselbund speichert.
+- Die Schleife läuft in der Agent-Box aus L11; lokal nur mit eng gefassten Rechten.
+- Sie arbeitet die offenen Aufgaben eines openspec-Changes des eigenen Projekts ab,
+  eine Aufgabe pro Runde. Ziel: keine offene Aufgabe, `check.sh` grün. Abbruch:
+  `MAX_ROUNDS`, zwei Runden ohne Fortschritt, 30 Minuten pro Runde. Nach der Hälfte
+  wird der Agent getauscht.
 
 **L25 — Tutorial Graph engineering.** Eine Aufgabe wird in Knoten zerlegt; parallele
 Knoten laufen je in einem eigenen git-Worktree auf eigenem Branch, danach Merge und
