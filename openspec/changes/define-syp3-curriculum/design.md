@@ -526,6 +526,14 @@ Folgerungen (Entscheidung des Lehrenden 2026-11-29, 12b):
   öffentlichen. Die Agent-Box ist ein Werkzeug, keine Anwendung; das Tutorial sagt das
   dem Agenten ausdrücklich.
 
+Nachtrag 2026-11-30 (Entscheidungen 3a, 4a):
+
+- Das User-Manual sagt, die LeoCloud sei nicht zur Software-Entwicklung gedacht
+  (zuerst minikube). Der Lehrende ergänzt im Manual, dass eine Agent-Box als Werkzeug
+  erlaubt ist; L11 verweist darauf.
+- L11 hat vier Aufgaben im Unterricht. Skill-Installation und Fine-grained Token sind
+  Vorbereitung zu Hause.
+
 **L12 — Tutorial Ralph-Loop.** Eine Shell-Schleife ruft den Agenten mit demselben
 Prompt immer wieder auf; der Zustand liegt in Dateien im Repo, nicht im Kontext. Der
 Koordinator ist agentenunabhängig: dieselbe Schleife mit Claude und mit der Gemini

@@ -69,11 +69,15 @@ project.
 * You have logged in yourself with `leocloud auth login`, and
   `kubectl config current-context` prints `leocloud`. Your agent never runs the
   login — the LeoCloud skill forbids it, and the command waits for your browser.
-* Your project repository is on GitHub, and you may create a token for it.
+* Your project repository is on GitHub.
 * You have a claude.ai subscription. The agent in the pod logs in with your own
   account, and Remote Control needs the subscription.
 
-== Task 1: teach your agent the rules of the LeoCloud
+== Preparation at home
+
+Two things take time and do not need the lesson. Do them before it.
+
+=== The rules of the LeoCloud for your agent
 
 Your agent does not know the LeoCloud. Install the LeoCloud skill and the ghcr
 skill into your project repository, exactly the way
@@ -102,7 +106,25 @@ the repository carries the knowledge, and every teammate's agent gets the same.
 namespace has one hostname and that a volume claim may request at most 20Gi,
 and names the skill as its source.
 
-== Task 2: your agent builds the box
+=== A token for one repository
+
+The agent in the pod will push to your project repository, and to nothing
+else. Create a fine-grained personal access token on GitHub and keep it in your
+password manager until Task 2.
+
+.Hints
+[%collapsible]
+====
+_Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+Generate new token._ Repository access: _Only select repositories_, your
+project. Permissions: _Contents: Read and write_. Expiration: the end of the
+semester at the latest. GitHub shows the token only once.
+====
+
+*Check:* The token's page on GitHub lists exactly one repository and one
+permission besides _Metadata_.
+
+== Task 1: your agent builds the box
 
 Let your local agent create, in your namespace:
 
@@ -198,11 +220,11 @@ spec:
 `kubectl get pvc` shows `agent-home` as `Bound`. `kubectl exec deploy/agent-box
 \-- tmux -V` prints a version.
 
-== Task 3: Claude Code and your repository in the pod
+== Task 2: Claude Code and your repository in the pod
 
 Open a tmux session in the pod. Install Claude Code there, log in with your own
-account, and clone your project repository. git may reach only this one
-repository.
+account, and clone your project repository with the token from your
+preparation.
 
 .Hints
 [%collapsible]
@@ -225,9 +247,6 @@ claude --version
 * `claude`, then `/login`: Claude Code shows an address. Open it on your laptop,
   log in, and paste the code back into the pod. The login is stored in the
   home and survives a restart.
-* Token: on GitHub, _Settings → Developer settings → Fine-grained tokens_.
-  Repository access: _Only select repositories_, your project. Permission:
-  _Contents: Read and write_. Short expiry.
 * Clone with the token as password, stored in the home:
 
 [source,bash]
@@ -243,7 +262,7 @@ git clone https://github.com/<user>/<repo>.git    # user name, then the token
 and `git push` of a small change works. Cloning another of your private
 repositories is refused.
 
-== Task 4: yolo mode, and why it is allowed here
+== Task 3: yolo mode, and why it is allowed here
 
 Start Claude Code in the clone without permission prompts. Try
 `claude --dangerously-skip-permissions` first and read what it says. Then start
@@ -291,7 +310,7 @@ agent may break the box and the repository. Both can be repaired — the box by
 applying the manifest again, the repository with git history and branch
 protection.
 
-== Task 5: close the laptop
+== Task 4: close the laptop
 
 Give the agent in the pod a task that takes a while. Connect it with
 `/remote-control`, detach, end the `kubectl exec` and close your laptop. Follow
@@ -354,6 +373,11 @@ shows the local version of the idea: several agents, each in its own worktree.
 * The local agent creates the pod, and you read the manifest first. You use the
   agent with prompts where it touches shared infrastructure, and without them
   only inside the box.
+* The user manual asks not to use the LeoCloud for developing software: an
+  application is built and debugged on minikube first. An agent box is the
+  exception the manual allows — a tool that works on your repository, not an
+  application under development. What the agent builds still runs on your
+  laptop and on minikube first.
 * A public `ubuntu` image instead of an own image, because Docker comes later
   in the year. The agent box is a tool, not an application; the rule of the
   LeoCloud skill about own images is meant for applications.
