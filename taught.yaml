@@ -1,0 +1,6 @@
+# Mit der Klasse durchgenommene Themen, in beliebiger Reihenfolge.
+# Themen-ID aus curriculum.yaml: Datum (JJJJ-MM-TT). Die Website markiert sie im
+# Abschnitt „Lessons" mit ✓ und Datum; tools/check-curriculum.py prüft die IDs.
+#
+# Beispiel:
+#   git-basics: 2026-09-15

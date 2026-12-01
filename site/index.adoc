@@ -25,6 +25,8 @@ plantuml::stoffstruktur.puml[format=svg,opts=inline]
 
 == Lessons
 
+Topics already covered in class are marked with ✓ and the date.
+
 include::nav.adoc[]
 
 == Scope

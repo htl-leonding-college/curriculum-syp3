@@ -398,3 +398,20 @@ def test_images_inside_listing_blocks_are_examples(repo: Repo) -> None:
     """
     repo.write_module("git-basics", index=GOOD_INDEX + example, questions=GOOD_QUESTIONS)
     assert repo.run("images") == []
+
+
+def test_taught_names_only_known_topics_with_a_date(repo: Repo) -> None:
+    repo.write_model(
+        [
+            topic("course-overview", kind="theorie", lesson=1),
+            topic("git-basics", kind="praxis", lesson=1),
+        ]
+    )
+    (repo.root / "taught.yaml").write_text(
+        "git-basics: 2026-12-01\ngit-magic: 2026-12-01\ncourse-overview: soon\n",
+        encoding="utf-8",
+    )
+    messages = repo.messages("taught")
+    assert "unbekanntes Thema 'git-magic'" in messages
+    assert "'course-overview': Datum fehlt" in messages
+    assert "git-basics" not in messages

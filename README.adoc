@@ -27,6 +27,10 @@ Stoffstruktur, Lernmodule und Publikationsweg für den Gegenstand SYP im
 |Stoffstruktur: Themen, Umfang, Blockzuordnung, Unterrichtsnummer,
  Jahrgangszuordnung, Voraussetzungen
 
+|`taught.yaml`
+|Mit der Klasse durchgenommene Themen (Themen-ID: Datum), in beliebiger
+ Reihenfolge; die Website markiert sie unter „Lessons" mit ✓ und Datum
+
 |`modules/<topic-id>/`
 |Lernmodul: `index.adoc`, `exercises.adoc`, `questions.adoc`, `images/`
 

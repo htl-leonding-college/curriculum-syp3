@@ -16,13 +16,14 @@ from tools.curriculum import (  # noqa: E402
     Topic,
     kind_label,
     load,
+    load_taught,
     subject_year_label,
 )
 
 OUTPUT = "nav.adoc"
 
 
-def _entry(topic: Topic) -> str:
+def _entry(topic: Topic, taught: dict | None = None) -> str:
     label = f"{kind_label(topic.kind)}: {topic.title}"
     if topic.is_ready:
         # Neben dem Lerninhalt stehen Aufgaben und Fragen; ohne diese
@@ -36,12 +37,15 @@ def _entry(topic: Topic) -> str:
         entry = f"** {label} _(planned)_"
     if topic.assignment_template:
         entry += f" — https://github.com/{topic.assignment_template}[Assignment]"
+    if taught and topic.id in taught:
+        entry += f" — *✓ {taught[topic.id].isoformat()}*"
     return entry
 
 
 def render(model: Curriculum) -> str:
     # Kein Dokumenttitel: die Navigation wird eingebunden, nicht einzeln gebaut.
     lines: list[str] = []
+    taught, _ = load_taught(model)
     by_lesson: dict[int, list] = {}
     for topic in model.current:
         by_lesson.setdefault(topic.lesson, []).append(topic)
@@ -49,7 +53,7 @@ def render(model: Curriculum) -> str:
     for lesson in sorted(by_lesson):
         lines.append(f"* Lesson {lesson}")
         for topic in sorted(by_lesson[lesson], key=lambda t: t.kind, reverse=True):
-            lines.append(_entry(topic))
+            lines.append(_entry(topic, taught))
 
     # Verschobene Themen stehen ohne Unterricht am Ende, je Jahrgang gruppiert.
     gegenstand = str(model.meta.get("gegenstand", "SYP"))

@@ -333,3 +333,17 @@ def test_questions_of_planned_modules_stay_out_of_the_catalogue(repo: Repo) -> N
     )
     repo.write_module("git-basics", index=GOOD_INDEX, questions=GOOD_QUESTIONS)
     assert questions.collect(repo.model()) == []
+
+
+def test_nav_marks_taught_topics_with_their_date(repo: Repo) -> None:
+    base(repo)
+    (repo.root / "taught.yaml").write_text("git-basics: 2026-12-01\n", encoding="utf-8")
+    lines = nav.render(repo.model()).splitlines()
+    marked = [line for line in lines if "✓" in line]
+    assert len(marked) == 1
+    assert "Git basics" in marked[0] and "2026-12-01" in marked[0]
+
+
+def test_nav_without_taught_file_marks_nothing(repo: Repo) -> None:
+    base(repo)
+    assert "✓" not in nav.render(repo.model())

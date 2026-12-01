@@ -6,6 +6,7 @@ Modulpfade werden aus der Themen-ID abgeleitet, nicht aus der yaml gelesen.
 
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator
@@ -15,6 +16,11 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PATH = REPO_ROOT / "curriculum.yaml"
 MODULES_DIRNAME = "modules"
+
+#: Was mit der Klasse schon durchgenommen ist: Themen-ID -> Datum. Liegt neben
+#: curriculum.yaml, weil es den Verlauf eines Schuljahres festhält und nicht die
+#: Struktur; die Reihenfolge darf von der Unterrichtsnummer abweichen.
+TAUGHT_FILENAME = "taught.yaml"
 
 #: Pflichtfelder je Thema (curriculum-model — "Themen tragen Jahrgangszuordnung
 #: und Voraussetzungen").
@@ -406,6 +412,48 @@ def load(path: Path | str = DEFAULT_PATH, root: Path | None = None) -> Curriculu
         root=root,
         findings=tuple(findings),
     )
+
+
+def load_taught(model: Curriculum) -> tuple[dict[str, dt.date], list[Finding]]:
+    """Liest ``taught.yaml`` neben dem Modell. Fehlt die Datei, ist nichts
+    durchgenommen. Unbekannte Themen und Werte ohne Datum werden gemeldet,
+    nicht geworfen."""
+    path = model.path.parent / TAUGHT_FILENAME
+    if not path.is_file():
+        return {}, []
+    text = path.read_text(encoding="utf-8")
+    data = yaml.safe_load(text) or {}
+    lines = text.splitlines()
+
+    def line_of(key: str) -> int | None:
+        for number, line in enumerate(lines, start=1):
+            if line.strip().startswith(f"{key}:"):
+                return number
+        return None
+
+    if not isinstance(data, dict):
+        return {}, [Finding("taught", "erwartet: Themen-ID -> Datum", path, 1)]
+    taught: dict[str, dt.date] = {}
+    findings: list[Finding] = []
+    for key, value in data.items():
+        topic_id = str(key)
+        if model.by_id(topic_id) is None:
+            findings.append(
+                Finding("taught", f"unbekanntes Thema '{topic_id}'", path, line_of(topic_id))
+            )
+            continue
+        if not isinstance(value, dt.date) or isinstance(value, dt.datetime):
+            findings.append(
+                Finding(
+                    "taught",
+                    f"'{topic_id}': Datum fehlt (erwartet JJJJ-MM-TT)",
+                    path,
+                    line_of(topic_id),
+                )
+            )
+            continue
+        taught[topic_id] = value
+    return taught, findings
 
 
 def _cli() -> int:

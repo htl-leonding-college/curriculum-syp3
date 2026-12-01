@@ -25,6 +25,7 @@ from tools.curriculum import (  # noqa: E402
     Finding,
     Topic,
     load,
+    load_taught,
 )
 
 Check = Callable[[Curriculum], list[Finding]]
@@ -554,6 +555,11 @@ def check_attributes(model: Curriculum) -> list[Finding]:
                     )
                 )
     return findings
+
+
+@check("taught", "11 Durchgenommene Themen: bekannt und mit Datum")
+def check_taught(model: Curriculum) -> list[Finding]:
+    return load_taught(model)[1]
 
 
 # --------------------------------------------------------------------------
