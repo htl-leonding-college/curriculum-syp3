@@ -34,23 +34,12 @@ L23–L25 UML …). Praxis-Budget 58 UE, Puffer am Jahresende 6 UE.
 
 ## Nächster Auftrag
 
-**Zuerst die offene Frage an den Lehrenden beantworten lassen** (am 2026-12-01
-gestellt, zweimal, noch ohne Antwort): Der Lehrende macht Lessons nicht in der gelisteten Reihenfolge und möchte
-auf der Site im Abschnitt „Lessons“ (generiert von `tools/gen-nav.py` aus
-`curriculum.yaml`) markieren, was durchgenommen ist. Vorschlag, noch nicht
-entschieden:
-
-1. Wo wird festgehalten, was durchgenommen ist?
-   1a (Empfehlung) eigene Datei `taught.yaml` (Topic-ID → Datum), weil
-   `curriculum.yaml` die Struktur ist und nicht der Verlauf eines Schuljahres;
-   `check-curriculum.py` prüft die IDs. 1b Feld `taught_on:` in `curriculum.yaml`.
-2. Was wird markiert? 2a (Empfehlung) je Thema (Theorie und Praxis einzeln), 2b je
-   Lesson.
-3. Wie sieht es aus? 3a (Empfehlung) ✓ und Datum hinter dem Eintrag, 3b zusätzlich
-   eine Liste „Taught so far“ in zeitlicher Reihenfolge.
-
-Ablauf danach: Der Lehrende sagt „Lesson X / Thema Y durchgemacht“, der Agent trägt
-es ein, baut, committet lokal.
+**Durchgenommene Themen markieren** (entschieden 1a, 2a, 3a; umgesetzt in `b02e624`):
+Sagt der Lehrende „X und Y durchgemacht“, trägt der Agent die Themen-IDs mit Datum in
+`taught.yaml` ein (`<topic-id>: JJJJ-MM-TT`, ohne Datumsangabe das heutige), baut,
+committet lokal. Die Site markiert sie unter „Lessons“ mit ✓ und Datum; Prüfung 11 in
+`tools/check-curriculum.py` meldet unbekannte IDs und fehlende Daten. Nennt der
+Lehrende nur eine Lesson-Nummer, nachfragen: Theorie, Praxis oder beides?
 
 Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 
@@ -167,7 +156,7 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 
 ```bash
 python3 tools/check-curriculum.py      # 56 Themen, 42 ready, 0 Befunde
-python3 -m pytest tools/tests -q       # 68 passed
+python3 -m pytest tools/tests -q       # 71 passed
 PYTHON=python3 bash local-convert.sh   # exit 0
 python3 tools/rights-report.py         # 41 Bilder: own=24, quoted=8, unclear=9 → exit 1 (bekannt)
 gh run list --limit 3
