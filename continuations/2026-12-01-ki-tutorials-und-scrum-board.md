@@ -4,7 +4,8 @@
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 42 von 56 Themen ready
 **Git:** alles bis einschließlich des Commits mit diesem Prompt ist gepusht
-(Freigabe des Lehrenden am 2026-12-01: „committe und pushe anschließend“).
+(Freigaben des Lehrenden am 2026-12-01: „committe und pushe anschließend“ und
+„committe und pushe alles und update den continuation prompt“).
 
 > Löst `2026-11-29-ki-agenten-d16-und-uml-l21-l22.md` ab (in `continuations/archiv/`).
 > Dort: Kern von D16, Form der Tutorials, LeoCloud-Testergebnisse im Detail.
@@ -34,7 +35,7 @@ L23–L25 UML …). Praxis-Budget 58 UE, Puffer am Jahresende 6 UE.
 ## Nächster Auftrag
 
 **Zuerst die offene Frage an den Lehrenden beantworten lassen** (am 2026-12-01
-gestellt): Der Lehrende macht Lessons nicht in der gelisteten Reihenfolge und möchte
+gestellt, zweimal, noch ohne Antwort): Der Lehrende macht Lessons nicht in der gelisteten Reihenfolge und möchte
 auf der Site im Abschnitt „Lessons“ (generiert von `tools/gen-nav.py` aus
 `curriculum.yaml`) markieren, was durchgenommen ist. Vorschlag, noch nicht
 entschieden:
@@ -86,6 +87,12 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
   Issue. D1 hat einen Nachtrag: Scrum ist wieder der Takt, ohne Story Points.
   Review 1 und 2 zeigen das Board (Kriterium „Way of working“, Burn-up in der Prognose).
   Können Schüler keine Projects anlegen, legt sie der Lehrende an.
+* **Übersicht „Project work on GitHub“** (Infografik nach Vorlage des Lehrenden, auf
+  Englisch, Entscheidungen 4a/5a) in `scrum-github-projects` unter „What you set up“,
+  mit Link zum Ausdrucken. Eigene SVG, erzeugt von
+  `modules/scrum-github-projects/images/project-work-github.py` (Text/Layout dort
+  ändern, dann `python3 project-work-github.py project-work-github.svg`). Das Skript
+  landet mit im Site-Build; bei Bedarf nach `tools/` verschieben.
 * D16 mit Nachträgen zu 3a–10a, D17 neu, Spec `vorgehen-sdd` um „Das Projekt läuft in
   Sprints auf einem Board“ ergänzt, `tasks.md` 7.5–7.7 und 8.1–8.3 abgehakt.
 
