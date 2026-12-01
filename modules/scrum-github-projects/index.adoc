@@ -22,6 +22,11 @@ endif::[]
 
 == What you set up
 
+.Project work on GitHub at a glance (own)
+image::project-work-github.svg["Overview: three rhythms (milestone, sprint, task), what lives in repository, issues, board and milestones, the way of a change in six steps, the end of a sprint, what done means, six pitfalls, and what to show at the milestone review",1000]
+
+link:images/project-work-github.svg[The overview on its own page,window=_blank], for printing.
+
 From this lesson on, your team runs its project in sprints, and the board shows
 where every piece of work stands. The project has three rhythms, and each is
 recorded in one place:
