@@ -65,3 +65,9 @@
 - [x] 7.6 Modul L12 (Tutorial Ralph-Loop) schreiben; Prüfung: dieselbe Schleife mit Claude und mit der Antigravity CLI, Zustand in Dateien im Repo, Abbruchkriterium
 - [x] 7.7 Modul L25 (Tutorial Graph engineering) schreiben; Prüfung: Zerlegung in Knoten, parallele Knoten in eigenen git-Worktrees, Merge und Review, Bezug zum Loop als Knoten
 - [ ] 7.8 Übrige Quellen aus D16 (Huang et al., Tieu et al., IBM, LangChain, DataCamp) prüfen, bevor sie in „Further reading" stehen; Prüfung: jede genannte Quelle ist abrufbar und sagt, wofür sie zitiert wird
+
+## 8. Nachtrag 2026-12-01: Scrum-Board in GitHub Projects (D17)
+
+- [x] 8.1 `curriculum.yaml`: neues Praxisthema `scrum-github-projects` in U11, Praxis ab U11 um einen Unterricht nach hinten, Budget Praxis 58 UE; Prüfung: `tools/check-curriculum.py` ohne Befund
+- [x] 8.2 Modul `scrum-github-projects` schreiben; Prüfung: Board mit Status, Iteration-Feld Sprint und den Ansichten Sprint und Backlog, ein Issue je Change mit Meilenstein, Sprintplanung mit Sprintziel, ein Change vom Issue bis zum schließenden Pull Request
+- [ ] 8.3 Meilenstein-Reviews (`review-milestone-1` bis `-3`) um das Board ergänzen, falls es Teil der Abgabe sein soll; Prüfung: Entscheidung des Lehrenden vermerkt

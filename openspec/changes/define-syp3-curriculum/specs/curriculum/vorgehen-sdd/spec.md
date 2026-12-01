@@ -72,6 +72,21 @@ Projekts den Fortschritt gegenüber dem Antrag ableiten.
 - **THEN** zeigt der Schüler die zugehörige abgeschlossene Änderung und ihren Bezug
   zum Antragsfeld
 
+### Requirement: Das Projekt läuft in Sprints auf einem Board
+Der Schüler SHALL das Projekt in Sprints von zwei Wochen auf einem Board führen, auf dem
+jeder Eintrag ein Change ist, und die Meilensteine des Projektauftrags dort als
+übergeordnete Termine sichtbar halten.
+
+#### Scenario: Sprint-Review
+- **WHEN** ein Sprint endet
+- **THEN** zeigt das Board, welche Changes gemergt und archiviert sind, und das Team
+  entscheidet für jeden offenen Eintrag, ob er in den nächsten Sprint oder zurück in
+  den Backlog geht
+
+#### Scenario: Ein Change wird fertig
+- **WHEN** der Pull Request eines Changes in `main` gemergt wird
+- **THEN** schließt er das zugehörige Issue, und der Eintrag steht ohne Zutun auf Done
+
 ### Requirement: Das Prinzip ist der Lerngegenstand, nicht das Werkzeug
 Der Schüler SHALL das zugrunde liegende Prinzip vom eingesetzten Werkzeug unterscheiden
 können.

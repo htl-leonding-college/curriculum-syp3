@@ -1,0 +1,81 @@
+= Tutorial: Scrum on a GitHub Projects board — exercises
+:topic-id: scrum-github-projects
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Issue, task or nothing?
+
+kind: drill
+
+A team writes down what is still to do. Decide for each line: an issue for a
+change, a task in `tasks.md` of a change, an issue without a milestone, or
+nothing on the board.
+
+. Counter staff can export the rentals of a month as CSV.
+. Write the test for the CSV header.
+. The price is wrong when a bike is returned after midnight.
+. Should we use PostgreSQL or SQLite?
+. Rename the variable `x` in `PriceCalculator`.
+. Customers can reserve a bike online.
+
+.Solution
+[%collapsible]
+====
+. Issue for a change (`add-export`), with a milestone.
+. Task in `tasks.md` of `add-export`.
+. Issue without a milestone; it becomes a small change (`fix-price-midnight`)
+  or a task of a running one.
+. Issue without a milestone, closed with the decision — which goes into the
+  design of the change that needs it.
+. Nothing on the board; it is part of whatever change touches the class.
+. Issue for a change, probably too large for one sprint — cut it before
+  planning.
+====
+
+== A sprint review in ten minutes
+
+kind: drill
+
+The sprint goal was "counter staff can take back a bike and see the price".
+With `sprint:@previous` the board shows:
+
+[cols="2,1,1",options="header"]
+|===
+|Issue |Status |Assignee
+|add-return |Done |Anna
+|add-price |In review |Ben
+|add-receipt |In progress |Cem
+|fix-login-timeout |Todo |Anna
+|===
+
+Was the goal reached? What happens with each open item?
+
+.Solution
+[%collapsible]
+====
+Not reached: the price is not in `main` yet, so counter staff cannot see it.
+`add-price` goes into the next sprint first and is reviewed today. `add-receipt`
+goes into the next sprint if the receipt still serves the next goal, otherwise
+back to the backlog. `fix-login-timeout` was never started: back to the
+backlog, and in the retrospective ask why it was in the sprint. One line for
+the retrospective: "We planned four items for three people; next time three."
+====
+
+== A milestone in sprints
+
+kind: project
+
+Run your project in sprints until the next milestone review. For every sprint
+the README of the project holds the sprint goal and three lines of
+retrospective. At the review, show the milestone page, the burn-up in
+*Insights*, and for one archived change the way from its issue to the pull
+request that closed it.

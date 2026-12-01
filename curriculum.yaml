@@ -38,7 +38,9 @@ meta:
     theorie: 26       # 1 Einführung + 24 Kernbetrieb + 1 Reserve
                       # (governance-weighted-scoring nach jg4 verschoben,
                       # die Theorie rückt nach; L27 ist frei)
-    praxis: 56        # 2 Einführung + 48 Kernbetrieb + 6 Reserve
+    praxis: 58        # 2 Einführung + 48 Kernbetrieb + 8 Reserve
+                      # (scrum-github-projects in U11, die Praxis ab U11
+                      # rückt um einen Unterricht nach; U30 ist frei)
   # Theorie-UE je Block. Feingliederung aus define-syp3-curriculum/design.md:
   #   governance  = 8 Governance + 1 Leistungsfeststellung (Reserve)
   #   vorgehen    = 3 Vorgehensmodelle + 5 SDD + 2 Brücke
@@ -489,13 +491,25 @@ topics:
     requires: [ai-tutorial-local, sdd-why-specs, git-conflicts-remotes]
     status: ready
 
+  - id: scrum-github-projects
+    title: "Tutorial: Scrum on a GitHub Projects board"
+    block: vorgehen
+    theme: Bridge to the project
+    kind: praxis
+    ue: 2
+    lesson: 11
+    taught_in: jg3
+    prerequisite_for: jg4
+    requires: [openspec-hands-on, git-pull-requests]
+    status: ready
+
   - id: ai-tutorial-leocloud
     title: "Tutorial: an agent in a LeoCloud pod"
     block: werkzeuge
     theme: Working with AI agents
     kind: praxis
     ue: 2
-    lesson: 11
+    lesson: 12
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-local]
@@ -507,7 +521,7 @@ topics:
     theme: Working with AI agents
     kind: praxis
     ue: 2
-    lesson: 12
+    lesson: 13
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-leocloud]
@@ -519,7 +533,7 @@ topics:
     theme: Milestone reviews
     kind: praxis
     ue: 2
-    lesson: 13
+    lesson: 14
     taught_in: jg3
     prerequisite_for: none
     requires: [openspec-hands-on, bridge-charter-to-specs]
@@ -531,7 +545,7 @@ topics:
     theme: Containers
     kind: praxis
     ue: 2
-    lesson: 14
+    lesson: 15
     taught_in: jg3
     prerequisite_for: jg4
     requires: [learning-environment-setup]
@@ -543,7 +557,7 @@ topics:
     theme: Containers
     kind: praxis
     ue: 2
-    lesson: 15
+    lesson: 16
     taught_in: jg3
     prerequisite_for: jg4
     requires: [docker-basics]
@@ -555,7 +569,7 @@ topics:
     theme: Containers
     kind: praxis
     ue: 2
-    lesson: 16
+    lesson: 17
     taught_in: jg3
     prerequisite_for: jg4
     requires: [docker-images]
@@ -567,7 +581,7 @@ topics:
     theme: Containers
     kind: praxis
     ue: 2
-    lesson: 17
+    lesson: 18
     taught_in: jg3
     prerequisite_for: jg4
     requires: [docker-images]
@@ -579,7 +593,7 @@ topics:
     theme: Milestone reviews
     kind: praxis
     ue: 2
-    lesson: 18
+    lesson: 19
     taught_in: jg3
     prerequisite_for: none
     requires: [review-milestone-1, governance-milestones]
@@ -591,7 +605,7 @@ topics:
     theme: Multi-service with Compose
     kind: praxis
     ue: 2
-    lesson: 19
+    lesson: 20
     taught_in: jg3
     prerequisite_for: jg4
     requires: [docker-volumes-config]
@@ -602,7 +616,7 @@ topics:
     theme: Multi-service with Compose
     kind: praxis
     ue: 2
-    lesson: 20
+    lesson: 21
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-basics]
@@ -613,7 +627,7 @@ topics:
     theme: Multi-service with Compose
     kind: praxis
     ue: 2
-    lesson: 21
+    lesson: 22
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-multi-service]
@@ -624,7 +638,7 @@ topics:
     theme: Documentation and publishing
     kind: praxis
     ue: 2
-    lesson: 22
+    lesson: 23
     taught_in: jg3
     prerequisite_for: jg4
     requires: [gh-actions-pages]
@@ -635,7 +649,7 @@ topics:
     theme: Working with AI agents
     kind: praxis
     ue: 2
-    lesson: 23
+    lesson: 24
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-ralph-loop]
@@ -646,7 +660,7 @@ topics:
     theme: Milestone reviews
     kind: praxis
     ue: 2
-    lesson: 24
+    lesson: 25
     taught_in: jg3
     prerequisite_for: none
     requires: [review-milestone-2, governance-acceptance]
@@ -657,7 +671,7 @@ topics:
     theme: Working with AI agents
     kind: praxis
     ue: 2
-    lesson: 25
+    lesson: 26
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-ralph-loop, git-branching]
@@ -684,7 +698,7 @@ topics:
     theme: Orchestration
     kind: praxis
     ue: 2
-    lesson: 26
+    lesson: 27
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-networks-dependencies]
@@ -695,7 +709,7 @@ topics:
     theme: Orchestration
     kind: praxis
     ue: 2
-    lesson: 27
+    lesson: 28
     taught_in: jg3
     prerequisite_for: jg4
     requires: [minikube-basics]
@@ -706,7 +720,7 @@ topics:
     theme: Orchestration
     kind: praxis
     ue: 2
-    lesson: 28
+    lesson: 29
     taught_in: jg3
     prerequisite_for: jg4
     requires: [minikube-deploy]

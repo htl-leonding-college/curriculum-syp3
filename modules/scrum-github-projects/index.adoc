@@ -1,0 +1,361 @@
+= Tutorial: Scrum on a GitHub Projects board
+:topic-id: scrum-github-projects
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Set up a GitHub Projects board for a team, with a status, a sprint field, a view for the sprint and a view for the product backlog
+* [[lo-2]] Keep the product backlog as issues, one per openspec change, and attach each to a milestone of the charter
+* [[lo-3]] Plan a sprint with a sprint goal, and take an issue across the board until a merged pull request closes it
+* [[lo-4]] Tell the three rhythms of the project apart — milestone, sprint, task — and say where each is recorded
+
+== What you set up
+
+From this lesson on, your team runs its project in sprints, and the board shows
+where every piece of work stands. The project has three rhythms, and each is
+recorded in one place:
+
+[cols="1,1,2,2",options="header"]
+|===
+|Rhythm |Length |Recorded in |Decided by
+
+|milestone
+|months
+|the charter, and a milestone in the repository
+|the client and the supervisor
+
+|sprint
+|two weeks
+|the field _Sprint_ on the board
+|the team
+
+|task
+|minutes to hours
+|`tasks.md` of an openspec change
+|the developer and their agent
+|===
+
+Scrum in five sentences, enough for now — the Scrum lesson follows later. The
+*product backlog* is everything still to be done, ordered: the top comes next.
+A *sprint* is a fixed time box of two weeks, from one lesson to the one after
+next. In *sprint planning* the team takes items from the top of the backlog
+into the sprint and agrees on a *sprint goal*. In the *sprint review* at the end
+it shows what is done, and in the *retrospective* it decides what it will do
+differently. This course uses no story points: the unit is an openspec change
+that fits into a sprint.
+
+An item on the board is an issue, and an issue is an openspec change. The
+tasks of the change stay in its `tasks.md`.
+
+.The way of one issue across the board (own)
+[plantuml,scrum-board-issue,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+.ok { BackgroundColor #E4F0E4 }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+left to right direction
+state "Product backlog\nno sprint" as B
+state "Todo\ncurrent sprint" as T
+state "In progress" as P
+state "In review" as R
+state "Done" as D <<ok>>
+[*] --> B : issue for a change\n(added automatically)
+B --> T : sprint planning
+T --> P : branch feature/<change>
+P --> R : pull request\n"Closes #12"
+R --> D : merge into main,\nchange archived\n(moved automatically)
+R --> P : changes requested
+D --> [*]
+@enduml
+----
+
+Each task says what must work afterwards. One person of the team shares the
+screen for tasks 1 and 3; everybody creates issues in task 2.
+
+== Before you start
+
+* Your team repository is in the organisation of your class, and every member
+  can push to it.
+* Your charter has milestones with dates.
+* Your baseline specs from the openspec lesson are in the repository, and you
+  have a list of the changes you plan — names and one sentence each are
+  enough.
+* `gh` from the pull-request lesson is installed and logged in.
+
+== Preparation at home
+
+`gh` needs one more permission for project boards. Every member runs:
+
+[source,bash]
+----
+gh auth refresh -s project
+----
+
+*Check:* `gh auth status` lists `project` among the token scopes.
+
+== Task 1: the board
+
+Create a project in the organisation of your class, link it to your
+repository, and set it up:
+
+* a field _Status_ with the options Todo, In progress, In review, Done,
+* a field _Sprint_ of type iteration, two weeks long, starting on the day of
+  the next lesson,
+* a board view _Sprint_ that shows only the current sprint,
+* a table view _Backlog_ that shows only open issues without a sprint,
+* every new issue of the repository lands on the board by itself.
+
+.Hints
+[%collapsible]
+====
+* Organisation page → *Projects* → *New project* → start from scratch with the
+  layout *Board*. Name the project after the repository.
+* Repository page → *Projects* → *Link a project*, or
+  `gh project link <number> --owner <organisation> --repo <organisation>/<repo>`.
+  The number is in the address of the project.
+* Project settings → *Manage access*: give your team members the role *Write*.
+  The teacher sees the project as an owner of the organisation.
+* The board comes with a _Status_ field (Todo, In Progress, Done). Edit it in
+  the settings and add _In review_ before _Done_.
+* *+* in the header of a table → *New field* → field type *Iteration*. Set the
+  length to 2 weeks and *Starts on* to the date of the next lesson. Three
+  iterations are created; more are added in the field settings with *Add
+  iteration*, and holidays with *Insert break*.
+* The filter of a view goes into the bar above it:
++
+[cols="1,2",options="header"]
+|===
+|View |Filter
+|Sprint (board) |`sprint:@current`
+|Backlog (table) |`is:open no:sprint`
+|===
++
+Save the view after changing the filter.
+* Menu at the top right → *Workflows*. *Item closed* and *Pull request merged*
+  are on already; they set the status to Done. Turn on *Auto-add to project*
+  with the filter `is:issue is:open` for your repository, and *Item added to
+  project* with the status Todo.
+====
+
+*Check:* `gh project field-list <number> --owner <organisation>` lists _Status_
+and _Sprint_. A test issue created in the repository appears on the board
+without anybody adding it; close and delete it afterwards.
+
+== Task 2: milestones and the product backlog
+
+Create the milestones of your charter in the repository, with the same names
+and due dates. Then write the product backlog:
+
+* one issue per planned change, titled with the name of the change
+  (`add-export`), assigned to the member who owns the change, attached to the
+  milestone it belongs to;
+* ideas, bugs and open questions as issues without a milestone — they become a
+  change, or they are closed.
+
+Order the backlog view: the top is what the team does next.
+
+.Hints
+[%collapsible]
+====
+Milestones: repository → *Issues* → *Milestones* → *New milestone*, or:
+
+[source,bash]
+----
+gh api repos/{owner}/{repo}/milestones -f title="M1 Rentals" -f due_on=2027-01-29T23:59:59Z
+----
+
+An issue for a change:
+
+[source,bash]
+----
+gh issue create --title "add-export" --assignee @me --milestone "M1 Rentals" \
+  --body "Counter staff can export the rentals of a month as CSV.
+openspec change: openspec/changes/add-export/"
+----
+
+* Order the table by dragging rows. A sorted view cannot be ordered by hand;
+  remove the sort first.
+* The issue is not the specification. It says what the change is for and
+  where it lives; what it must do is in the specs of the change.
+====
+
+*Check:* The backlog view lists every planned change exactly once, each with
+an assignee and a milestone. `gh issue list --milestone "M1 Rentals"` shows the
+changes of the first milestone.
+
+== Task 3: sprint planning
+
+Plan the first sprint together:
+
+* Agree on a sprint goal in one sentence: what can the client do at the end of
+  the sprint that they cannot do now?
+* Take issues from the top of the backlog that serve the goal and that can be
+  archived within two weeks. Set their _Sprint_ to the current iteration.
+* Write the sprint goal into the README of the project.
+
+.Hints
+[%collapsible]
+====
+* Project settings → *README*. One line per sprint is enough:
+  `Sprint 1 (until 2027-01-14): counter staff can take back a bike and see the price.`
+* Fewer items than you think. A sprint in which everything is started and
+  nothing is archived shows an empty Done column at the review.
+* An issue too large for one sprint is cut: two changes, two issues. Close the
+  large one with a comment that names the new ones.
+* At most two items per person in the sprint, and one of them in progress.
+====
+
+*Check:* The sprint view shows the chosen issues in _Todo_, every member has at
+least one, and the README of the project holds the sprint goal.
+
+== Task 4: one change across the board
+
+Take the smallest change of the sprint across the board. If none fits into the
+lesson, create one that does — for example, a section in the README on how to
+build the project.
+
+. Move the issue to _In progress_ and start a branch `feature/<change>`.
+. Implement the change, archive it with `openspec archive`, and open a pull
+  request whose description contains `Closes #<number of the issue>`.
+. Move the issue to _In review_. Another member reviews and merges.
+
+Then open *Insights* of the project.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+git switch -c feature/add-readme-build
+# ... the change, then:
+openspec archive add-readme-build
+git push -u origin feature/add-readme-build
+gh pr create --fill --body "Closes #7"
+----
+
+* `Closes`, `Fixes` and `Resolves` close the issue when the pull request is
+  merged into the default branch. Into any other branch they do nothing.
+* The archive belongs in the same pull request. Done means: in `main` and
+  archived — not "the code works on my laptop".
+* *Insights* opens with the chart _Burn up_: closed against all issues over
+  time. Filter it with `sprint:@current` for the sprint.
+====
+
+*Check:* The issue is closed, its timeline says it was closed by the pull
+request, and its status is _Done_ without anybody having moved it.
+`openspec list` no longer shows the change.
+
+== The rhythm of a sprint
+
+Every second lesson starts with the end of a sprint, ten minutes for the team:
+
+* *Review:* filter the board with `sprint:@previous`. Every item in _Done_ is an
+  archived change; show what the client can do now. Compare with the sprint
+  goal.
+* *Leftovers:* an open item of the past sprint shows up in neither view. Decide
+  for each: into the next sprint, or back to the backlog with an empty
+  _Sprint_.
+* *Retrospective:* one line each under the sprint in the README — what we keep,
+  what we stop, what we try.
+* *Planning:* the next sprint goal and its items, as in task 3.
+
+Between the lessons the board replaces the daily meeting: move your item the
+moment its state changes, and the others see it without asking.
+
+At a milestone review the milestone page in the repository shows how many of
+its issues are closed, next to its due date. Several sprints lead to one
+milestone; if the sprints do not get closer to it, that is the topic of the
+review.
+
+== Decisions
+
+* One issue per openspec change. The tasks stay in `tasks.md`, where the agent
+  reads and ticks them; a copy as sub-issues would differ from it after the
+  first day.
+* Done means merged into `main` and archived. That is also the evidence for a
+  milestone: the change is in the archive, dated.
+* Sprints of two weeks. The project work happens outside the lessons; one week
+  is too short to finish a change, and the review fits into every second
+  lesson.
+* No story points and no velocity. A change that does not fit into a sprint is
+  cut, not estimated; the burn-up counts issues.
+* Milestones from the charter as milestones in the repository. Scrum has no
+  milestones, the governance of the project does; one milestone spans several
+  sprints.
+* The board belongs to the organisation of the class, not to a member. It
+  stays when someone leaves the team, and the teacher can see it.
+
+== Pitfalls
+
+* An issue for every task. The board fills with items nobody moves, and
+  `tasks.md` tells a different story.
+* Closing an issue by hand while the pull request is still open. The board says
+  Done, `main` says otherwise.
+* `Closes #12` in a pull request into another branch than `main`. Nothing
+  closes.
+* Leftovers of a past sprint that nobody moves. They vanish from both views
+  and are forgotten.
+* A project owned by a member instead of the organisation. The team and the
+  teacher cannot see it.
+* Updating the board the evening before the review. Then it shows the past, not
+  the state.
+* A sprint planned full. Everything is in progress at the end, and nothing is
+  done.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Produkt-Backlog, Sprint-Backlog
+|product backlog, sprint backlog
+
+|Sprintziel
+|sprint goal
+
+|Sprint-Planung, Sprint-Review, Retrospektive
+|sprint planning, sprint review, retrospective
+
+|Meilenstein
+|milestone
+
+|Issue, Ticket
+|issue
+
+|Tafel, Ansicht
+|board, view
+
+|Definition of Done
+|definition of done
+|===
+
+== Further reading
+
+* Ken Schwaber, Jeff Sutherland: _The Scrum Guide_ (2020),
+  https://scrumguides.org/scrum-guide.html
+* GitHub Docs: _About iteration fields_,
+  https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields
+* GitHub Docs: _Using the built-in automations_,
+  https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+* GitHub Docs: _Linking a pull request to an issue_,
+  https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue
+* GitHub Docs: _Filtering projects_,
+  https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects

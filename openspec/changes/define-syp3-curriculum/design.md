@@ -69,6 +69,10 @@ formal vorgeschrieben und wäre im 4./5. Jg nachzuholen.
 Schätz- und Taktökonomie voraus, die durch Agenteneinsatz und Schuljahresrhythmus nicht
 mehr trägt.
 
+*Nachtrag 2026-12-01:* Teilweise zurückgenommen. Scrum ist wieder der Takt der
+Durchführung, mit openspec-Changes als Backlog-Einträgen und ohne Story Points und
+Velocity (D17).
+
 ### D2 — `specs/` ersetzt das Pflichtenheft, der Projektauftrag bleibt Beurteilungsanker
 
 Das Pflichtenheft entfällt. Der Soll-Zustand wird als `specs/<capability>/spec.md`
@@ -581,13 +585,50 @@ dann Pull Request nach `main` durch den Schüler. Den Merge-Konflikt übt eine �
 Weitere vom Lehrenden genannte Quellen (Huang et al., Tieu et al., IBM, LangChain,
 DataCamp) werden vor der Aufnahme in „Further reading" einzeln geprüft.
 
+### D17 — Scrum-Board in GitHub Projects (Nachtrag 2026-12-01)
+
+Die Schüler führen ihr Projekt mit GitHub Projects und Issues. Dafür gibt es ein
+eigenes Praxismodul `scrum-github-projects` in U11, direkt nach der openspec-Praxis
+(U10): Dort wissen sie, was ein Change ist, und das Board steht vor dem ersten
+Meilenstein-Review. Die Praxis ab U11 rückt um einen Unterricht nach; minikube liegt
+jetzt in U27–U29, `ai-tutorial-graph` in U26 (Reservezone).
+
+Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a, 6a):
+
+- *Ein Issue je openspec-Change.* Die Tasks bleiben in `tasks.md`; keine Sub-Issues,
+  die sie doppeln. Ideen, Fehler und offene Fragen sind Issues ohne Meilenstein.
+- *Scrum-Takt mit Changes als Backlog-Einträgen.* Sprint als Iteration-Feld, Sprintziel
+  im README des Projects, Review und Retrospektive am Sprintende. **Ändert D1:** Scrum
+  ist wieder der Takt der Durchführung, die Einträge im Backlog sind aber Changes, und
+  Story Points und Velocity bleiben draußen (D5 gilt weiter). Fertig heißt: in `main`
+  und archiviert.
+- *Sprints von zwei Wochen*, also zwei Unterrichte; das Review passt in jeden zweiten
+  Unterricht. (Antwort des Lehrenden „2a“ an der Stelle von Frage 6, gelesen als 6a.)
+- *Meilensteine aus dem Projektauftrag als GitHub Milestones.* Scrum kennt keine
+  Meilensteine, die Governance schon: Makrosteuerung außen, Scrum innen (D12, L20); ein
+  Meilenstein umfasst mehrere Sprints.
+- *Das Project gehört der GitHub-Organisation der Klasse* (2026/27: `2627-3ihif`, Team-Plan,
+  Organisations-Projects eingeschaltet, geprüft 2026-12-01), nicht einem Schüler; mit dem
+  Team-Repo verknüpft.
+
+*Reihenfolge:* Die Praxis in U11 nutzt Scrum-Begriffe, die Theorie dazu kommt erst in
+U20 (`process-scrum`). Das Modul erklärt deshalb die nötigen Begriffe in fünf Sätzen
+und verweist auf die spätere Theorie.
+
+*Geprüft (Dokumentation, 2026-12-01):* Iteration-Feld mit `@current`/`@previous`,
+Filter `no:<Feld>`, die zwei standardmäßig aktiven Workflows (geschlossen bzw.
+gemergt → Done), Schlüsselwörter `close`/`fix`/`resolve` nur bei Merge in den
+Default-Branch, `gh project` braucht den Scope `project`, ein Iteration-Feld lässt sich
+mit `gh project field-create` nicht anlegen (nur TEXT, SINGLE_SELECT, DATE, NUMBER).
+Nicht ausprobiert: ein echtes Project in der Organisation.
+
 ## Jahresrahmen
 
 ```
 30 Unterrichte x 3 UE = 90 UE geplant
    U1      Einführung                             3 UE  =  1 T /  2 P
    U2-U25  Kernbetrieb                           72 UE  = 24 T / 48 P
-   U26-U30 Reserve / Ausfallpuffer               15 UE  (davon 7 UE belegt)
+   U26-U30 Reserve / Ausfallpuffer               15 UE  (davon 9 UE belegt, D17)
 ```
 
 Ein Unterricht besteht aus einem Theorieslot (1 UE) und einem Praxisslot (2 UE); ein
@@ -604,7 +645,7 @@ hier sind die Vorgabe, gegen die der CI-Check prüft (P2, Prüfung 2).
 | `modellierung` | 5 | UML: Überblick, Klassen/Objekt (DOM), Use-Case, Aktivität + Zustand, Architektur (D13) |
 | `werkzeuge` | 2 | Kursüberblick U1 (1) + Was ist Software-Engineering (1) |
 
-**Praxis 56 UE = 28 Themen à 2 UE**
+**Praxis 58 UE = 29 Themen à 2 UE** (D17: +1 Thema)
 
 | Block | UE | Inhalt |
 |---|---|---|
@@ -614,14 +655,15 @@ hier sind die Vorgabe, gegen die der CI-Check prüft (P2, Prüfung 2).
 | Docker (inkl. Multi-Arch) | 8 | 4 Themen |
 | docker compose | 6 | 3 Themen |
 | Meilenstein-Reviews | 6 | 3 Themen |
+| Scrum-Board (GitHub Projects) | 2 | 1 Thema in U11 (D17) |
 | minikube *(Reserve-Zone)* | 6 | 3 Themen |
 
 *Abweichung gegenüber der ersten Fassung:* AI 15 → 14 UE und Reviews 7 → 6 UE. Beide
 Zahlen waren ungerade und passen nicht in ein Raster aus Zwei-UE-Slots. Die frei
 gewordene UE deckt den openspec-Praxisslot mit ab.
 
-*Ungenutzt:* U29 und U30 sowie die Theorieslots von U27 und U28 — 8 UE reiner Puffer
-am Jahresende (D9).
+*Ungenutzt:* U30 sowie die Theorieslots von U27 bis U29 — 6 UE reiner Puffer
+am Jahresende (D9; bis D17 waren es 8 UE).
 
 ## Eröffnungsseqünz
 

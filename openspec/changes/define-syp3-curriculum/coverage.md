@@ -93,6 +93,7 @@ Unterrichte —, geprüft durch die Prüfungen 2, 3 und 5.
 | Spezifikationsgetriebene Entwicklung anwenden | `sdd-openspec-artifacts`, `sdd-change-lifecycle`, `openspec-hands-on` | openspec-Dokumentation |
 | Das Pflichtenheft wird einmal geschrieben, danach lebt der Sollzustand | `sdd-why-specs`, `sdd-specs-replace-requirements` | — |
 | Brücke zwischen Governance und Durchführung | `bridge-charter-to-specs`, `bridge-progress-and-milestones` | — |
+| Das Projekt läuft in Sprints auf einem Board | `scrum-github-projects` | GitHub-Dokumentation (Projects), Scrum Guide 2020 (D17) |
 | Das Prinzip ist der Lerngegenstand, nicht das Werkzeug | `sdd-principle-not-tool` | — |
 
 ## curriculum/uml-basics

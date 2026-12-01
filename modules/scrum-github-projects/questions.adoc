@@ -1,0 +1,111 @@
+= Tutorial: Scrum on a GitHub Projects board — questions
+:topic-id: scrum-github-projects
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Your project has milestones, sprints and tasks. How long is each, where is each recorded, and who decides it?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+A milestone lasts months; it is in the charter and, with the same name and due
+date, as a milestone in the repository. Client and supervisor decide it. A
+sprint lasts two weeks; it is the field _Sprint_ on the board, and the team
+plans it. A task lasts minutes to hours; it is a line in `tasks.md` of an
+openspec change, and the developer works through it with their agent.
+
+Points the answer must contain:
+
+* Three lengths: months, two weeks, minutes to hours
+* Charter and repository milestone, Sprint field, `tasks.md`
+* Governance, team, developer
+====
+
+== Why is there one issue per openspec change on the board, and not one per task?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+The tasks are already in `tasks.md`, where the agent reads and ticks them. A
+second copy as issues would have to be kept in step by hand and would differ
+from it after the first day. The change is the unit that is planned into a
+sprint, reviewed in a pull request and archived; that is the unit the board
+shows.
+
+Points the answer must contain:
+
+* Tasks already live in `tasks.md`
+* Two copies drift apart
+* The change is the unit of planning, review and archive
+====
+
+== A pull request with "Closes #12" in its description is merged, but issue 12 stays open. Name two possible reasons.
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The pull request was merged into a branch other than the default branch —
+the closing keywords only act on `main`. Or the number is wrong, or the issue
+is in another repository and would need `owner/repo#12`. A typo in the
+keyword, such as "Close #12" with a missing s, is not a reason: `close` counts
+too.
+
+Points the answer must contain:
+
+* Keywords act only on merges into the default branch
+* Wrong number or another repository
+====
+
+== The sprint view shows only the current sprint and the backlog view only issues without a sprint. Where is an issue that was not finished in the last sprint, and what do you do with it?
+
+covers: lo-1, lo-3
+
+.Answer
+[%collapsible]
+====
+In neither view: its _Sprint_ is the past iteration. It is found with the
+filter `sprint:@previous` at the sprint review. The team decides: into the
+current sprint, if it still serves the goal, or back to the backlog with an
+empty _Sprint_. And it asks why it was not finished — usually the change was
+too large and is cut.
+
+Points the answer must contain:
+
+* Not visible in either view
+* Found at the review with `sprint:@previous`
+* Next sprint or back to the backlog, decided by the team
+====
+
+== Scrum has no milestones. Why does your board still have them?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+The milestones do not come from Scrum but from the governance of the project:
+the charter fixes them with dates, and they are reviewed with client and
+supervisor. Scrum steers the work inside, sprint by sprint; the milestones set
+the frame outside. Several sprints lead to one milestone, and the milestone page
+shows whether they are getting there.
+
+Points the answer must contain:
+
+* Milestones come from the charter, not from Scrum
+* Governance outside, Scrum inside
+* Several sprints per milestone
+====
