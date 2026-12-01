@@ -80,7 +80,8 @@ out:
 |a spec nobody has run
 
 |*Way of working* — the process is used, not performed
-|commit history, pull requests, review comments
+|commit history, pull requests, review comments; the board with its sprint
+ goals and retrospectives, issues closed by pull requests
 |a record written last week
 
 |*Open questions* — the team knows what it does not know
@@ -102,6 +103,8 @@ Preparation is repository work, and it is work you would have to do anyway:
 . *Run your own scenarios.* Pick two from `specs/` and execute them by hand. If
   one fails, that is a finding you get to report yourself rather than have found.
 . *Update the open-questions list* — with sources, as in elicitation.
+. *Tidy the board.* Every item in the column it really is in; leftovers of past
+  sprints moved on or back to the backlog.
 . *Write three sentences*: what is finished, what is next, what is blocked.
 
 That is the whole presentation. If it takes longer than forty minutes, the
@@ -114,7 +117,9 @@ keeps it from turning into a demo:
 
 . *Three sentences* — finished, next, blocked. Not a narrative.
 . *One scenario, live.* Chosen by the reviewers from `specs/`, not by the team.
-. *The archive*, on screen. What was archived, when, with which tasks.
+. *The archive and the board*, on screen. What was archived, when, with which
+  tasks; the milestone page with its closed issues; for one change, the way
+  from its issue to the pull request that closed it.
 . *Findings* from the reviewing team.
 . *Written record* — the findings, in the repository, before the session ends.
 
@@ -157,8 +162,8 @@ would have been said.
 == After the review
 
 Findings become *changes*, not good intentions. Each one either enters
-`changes/` with a reason and a task list, or is written down as consciously
-rejected, with the reason.
+`changes/` with a reason and a task list — and the backlog as an issue — or is
+written down as consciously rejected, with the reason.
 
 That is the difference between a review that improves a project and one that
 produces a nice conversation. At the second milestone the first question is what
@@ -225,3 +230,4 @@ or it is not there at all.
   `archive/`
 * Module `bridge-charter-to-specs` — how a milestone becomes checkable at all
 * Module `git-pull-requests` — the same feedback rules, in writing
+* Module `scrum-github-projects` — the board, its sprints and milestones

@@ -108,6 +108,10 @@ screen for tasks 1 and 3; everybody creates issues in task 2.
 gh auth refresh -s project
 ----
 
+`project` is the name of the permission (a _scope_), not the name of your
+repository or your board; type it as it stands. `gh` opens the browser once to
+confirm.
+
 *Check:* `gh auth status` lists `project` among the token scopes.
 
 == Task 1: the board
@@ -126,7 +130,9 @@ repository, and set it up:
 [%collapsible]
 ====
 * Organisation page → *Projects* → *New project* → start from scratch with the
-  layout *Board*. Name the project after the repository.
+  layout *Board*. Name the project after the repository. If *New project* is
+  missing, members of the organisation may not create projects; the teacher
+  creates it and gives your team access, and you go on with the fields.
 * Repository page → *Projects* → *Link a project*, or
   `gh project link <number> --owner <organisation> --repo <organisation>/<repo>`.
   The number is in the address of the project.

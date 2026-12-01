@@ -67,15 +67,17 @@ additions.
 . *The findings of review 1, and what became of each.* Archived change,
   documented rejection, or nothing. "Nothing" is an answer, and it is the one
   everybody remembers.
-. *The forecast.* Measured throughput from `archive/`, remaining scope, a range,
-  and the assumption at each end. Plus the milestone trend: where the
+. *The forecast.* Measured throughput from `archive/` and the burn-up of the
+  board, sprint by sprint; remaining scope as the open issues of the
+  milestone; a range, and the assumption at each end. Plus the milestone trend: where the
   feature-complete date has moved since November.
 . *A deployed end-to-end slice, on a machine that is not the team's.* Not
   `localhost`. This is the item that separates projects that will finish from
   projects that will discover deployment in March.
 
 Then the familiar three: the three sentences (finished, next, blocked), the
-archive on screen, and a scenario chosen by the reviewers and run live.
+archive and the board on screen, and a scenario chosen by the reviewers and run
+live.
 
 == Why the deployment is non-negotiable at this review
 

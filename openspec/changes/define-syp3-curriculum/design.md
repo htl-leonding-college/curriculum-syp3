@@ -622,6 +622,12 @@ Default-Branch, `gh project` braucht den Scope `project`, ein Iteration-Feld lä
 mit `gh project field-create` nicht anlegen (nur TEXT, SINGLE_SELECT, DATE, NUMBER).
 Nicht ausprobiert: ein echtes Project in der Organisation.
 
+*Nachtrag 2026-12-01 (Entscheidungen 1a, 2a):* Das Board ist Teil der Meilenstein-Reviews
+(Kriterium „Way of working“, Archiv und Board am Bildschirm, Burn-up in der Prognose von
+Review 2; Review 3 zeigt es ebenso, sobald das Modul geschrieben wird).
+`ai-tutorial-graph` bleibt in U26 in der Reservezone. Dürfen Mitglieder der
+Organisation keine Projects anlegen, legt der Lehrende sie an.
+
 ## Jahresrahmen
 
 ```

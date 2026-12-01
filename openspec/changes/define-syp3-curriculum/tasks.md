@@ -70,4 +70,4 @@
 
 - [x] 8.1 `curriculum.yaml`: neues Praxisthema `scrum-github-projects` in U11, Praxis ab U11 um einen Unterricht nach hinten, Budget Praxis 58 UE; Prüfung: `tools/check-curriculum.py` ohne Befund
 - [x] 8.2 Modul `scrum-github-projects` schreiben; Prüfung: Board mit Status, Iteration-Feld Sprint und den Ansichten Sprint und Backlog, ein Issue je Change mit Meilenstein, Sprintplanung mit Sprintziel, ein Change vom Issue bis zum schließenden Pull Request
-- [ ] 8.3 Meilenstein-Reviews (`review-milestone-1` bis `-3`) um das Board ergänzen, falls es Teil der Abgabe sein soll; Prüfung: Entscheidung des Lehrenden vermerkt
+- [x] 8.3 Meilenstein-Reviews (`review-milestone-1` bis `-3`) um das Board ergänzen, falls es Teil der Abgabe sein soll; Prüfung: Entscheidung des Lehrenden vermerkt (1a: ja; `review-milestone-1` und `-2` ergänzt, `review-milestone-3` ist noch nicht geschrieben und zeigt das Board, sobald es entsteht)
