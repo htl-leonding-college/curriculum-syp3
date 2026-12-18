@@ -184,7 +184,7 @@ terms:
     source: own
 
   - id: spec-driven-development
-    status: planned
+    status: ready
     en:
       term: spec-driven development
       also: [SDD]
@@ -202,7 +202,7 @@ terms:
     source: own
 
   - id: target-state
-    status: planned
+    status: ready
     en:
       term: target state
       definition: >-
