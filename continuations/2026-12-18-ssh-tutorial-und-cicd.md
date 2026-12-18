@@ -3,8 +3,8 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `884f23d`; Specs und Design von
-`build-topic-catalogue` sind nur lokal und warten auf die Freigabe.
+**Git:** gepusht bis einschließlich `0732153`; die Umsetzung von
+`build-topic-catalogue` ist nur lokal und wartet auf die Freigabe.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -91,13 +91,17 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 * **Neue Linie:** 3. Jg ordnet Konzepte und Technologien ein und nutzt sie, mit Wert auf
   Begriffsbestimmungen; 4. Jg wiederholt und geht ins Detail. Das Curriculum des 3. Jg
   bleibt 2026/27, wie es ist.
-* **Change `build-topic-catalogue`** (Proposal, Specs, Design; `tasks.md` fehlt): Stoffkatalog als Verweisschicht neben
-  `curriculum.yaml`, Definitionen zweisprachig, von den Maturafragen öffentlich nur die
-  Nummern. Abgrenzung: alles aus dem Maturakatalog ITP, reine
-  Programmierthemen bleiben bei SEW (K3). Design Patterns und Architekturen sind optional
-  im 4. Jg, um Ergebnisse von KI-Agenten beschreiben und beurteilen zu können (K4).
-  Entwurf der 33 Einträge in K12, vom Lehrenden noch durchzusehen.
-* **Compose (P21–P23) und minikube (P28–P30):** nur einordnen und nutzen. Unterlagen des
+* **Change `build-topic-catalogue`** (17/19 Aufgaben): `catalogue.yaml` (33 Einträge,
+  Verweise und Maturanummern) und `glossary.yaml` (16 zweisprachige Definitionen) liegen
+  neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
+  `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
+  Kopf der zwei Dateien und in `README.adoc`.
+  Offen: **2.6** Freigabe der 16 Definitionen durch den Lehrenden (bis dahin zeigt die Site
+  keinen Text), **5.2** Kontrolle auf GitHub Pages nach dem Push.
+* **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
+  die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
+* **Compose (P21–P23) und minikube (P28–P30):** nur einordnen und nutzen, Zuschnitt in K11
+  bestätigt. Unterlagen des
   Lehrenden: `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg;
   `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In
   `taught.yaml` fehlen Compose (20.10.) und Kubernetes (01.12.) noch.
