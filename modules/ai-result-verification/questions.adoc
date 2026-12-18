@@ -50,6 +50,25 @@ Points the answer must contain:
 * Checked against something outside the model
 ====
 
+== All scenarios of the specification pass. Can the client still be dissatisfied?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Yes. Running the scenarios is verification: the result fulfils what was specified. Whether
+that is what the client needs is validation. If the specification describes the wrong thing,
+an agent builds the wrong thing exactly as written. Only the client can tell, for example in
+a sprint review or at the acceptance.
+
+Points the answer must contain:
+
+* Verification: against the specification
+* Validation: against the actual need
+* Validation needs the client
+====
+
 == Name the five questions for checking a result, and say why the first one comes first.
 
 covers: lo-2

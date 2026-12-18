@@ -438,7 +438,7 @@ terms:
     source: own
 
   - id: verification
-    status: planned
+    status: ready
     en:
       term: verification
       definition: >-
@@ -453,7 +453,7 @@ terms:
     source: own
 
   - id: hallucination
-    status: planned
+    status: ready
     en:
       term: hallucination
       definition: >-
@@ -463,4 +463,18 @@ terms:
       definition: >-
         Eine Ausgabe eines Sprachmodells, die überzeugend klingt, aber falsch oder
         erfunden ist.
+    source: own
+
+  - id: validation
+    status: planned
+    en:
+      term: validation
+      definition: >-
+        Checking whether a result meets the actual need of those who are going to use it,
+        regardless of what was specified.
+    de:
+      term: Validierung
+      definition: >-
+        Die Prüfung, ob ein Ergebnis den tatsächlichen Bedarf derer trifft, die es
+        verwenden werden, unabhängig davon, was festgelegt wurde.
     source: own

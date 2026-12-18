@@ -683,8 +683,8 @@ Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a):
   Fehlern), dann an einem Change des eigenen Projekts. Kein eigenes Übungs-Repo.
 - *Erklären zu zweit:* Die andere Person wählt drei Stellen aus dem Diff. Ohne Note.
 - *Festgehalten* wird die Prüfung als Abschnitt im Pull Request.
-- *Begriffe:* `verification` und `hallucination`. Die Abgrenzung zur Validierung steht in
-  `process-waterfall`.
+- *Begriffe:* `verification` und `hallucination`, auf Wunsch des Lehrenden dazu
+  `validation`. Ausführlich steht die Abgrenzung in `process-waterfall`.
 - *Abgrenzung:* Tests werden gelesen, nicht geschrieben. Tests schreiben, Testarten und
   Code-Qualität gehören zur Qualitätssicherung im 4. Jahrgang.
 

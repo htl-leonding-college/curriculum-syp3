@@ -26,13 +26,19 @@ The agent writes: "Done. The export works and all tests are green." It may be tr
 sentence comes from the same language model that wrote the code. If the model misunderstood
 the task, the code is wrong and the report still sounds confident.
 
-Two terms help to talk about it:
+Three terms help to talk about it:
 
 * *Verification* (Verifikation) is checking whether a result fulfils what was specified.
   It needs a specification and an observation, not a feeling.
+* *Validation* (Validierung) is checking whether the result meets the actual need of the
+  people who use it. The specification itself can be wrong, and then a verified result
+  still does not help anybody.
 * A *hallucination* (Halluzination) is an output of a language model that sounds
   convincing but is wrong or invented: an option that does not exist, a library nobody
   wrote, a test run that never happened.
+
+This lesson is about verification. Validation needs the client, for example at the
+acceptance; no agent and no test can replace them.
 
 You cannot recognise a hallucination by its tone. You recognise it by checking.
 
@@ -285,8 +291,11 @@ The reviewer sees what was checked, and therefore also what was not.
 |===
 |Deutsch |English
 
-|Verifikation
+|Verifikation, Verifizierung
 |verification
+
+|Validierung
+|validation
 
 |Halluzination
 |hallucination
