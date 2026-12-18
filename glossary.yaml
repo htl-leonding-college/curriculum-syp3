@@ -233,7 +233,7 @@ terms:
     source: own
 
   - id: service
-    status: planned
+    status: ready
     en:
       term: service
       definition: >-
@@ -248,7 +248,7 @@ terms:
     source: own
 
   - id: declarative-description
-    status: planned
+    status: ready
     en:
       term: declarative description
       also: [declarative]
@@ -265,7 +265,7 @@ terms:
     source: own
 
   - id: health-check
-    status: planned
+    status: ready
     en:
       term: health check
       definition: >-
