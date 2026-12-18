@@ -3,8 +3,9 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `56d4f7e`; die neuen OpenSpec-Bilder und die
-Compose-Module sind nur lokal und warten auf die Freigabe.
+**Git:** gepusht bis einschließlich `a856bf6`; `compose-basics` in `taught.yaml` und die
+minikube-Module sind nur lokal und warten auf die Freigabe. Im Repo `fragenkatalog` wartet
+`687990a` (Korrektur zu `docker compose down`) ebenfalls.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -96,18 +97,20 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  Die ersten 16 Definitionen sind freigegeben. Offen: Freigabe der drei neuen Begriffe
-  `service`, `declarative-description`, `health-check` (Entwurf, `planned`).
+  Alle 19 Definitionen sind freigegeben.
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
 * **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux
   mit PostgreSQL; alle Befehle und Fehlermeldungen sind ausprobiert. Der Healthcheck
   braucht `pg_isready -h localhost`, sonst meldet er während der Ersteinrichtung zu früh
-  „bereit". In `taught.yaml` fehlt Compose (20.10.) noch: welche der drei Themen?
-* **minikube (P28–P30):** nur einordnen und nutzen (K11). Unterlagen des Lehrenden:
-  `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg; `2024-lab-minikube-pvc` und
-  `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In `taught.yaml` fehlt Kubernetes
-  (01.12.) noch.
+  „bereit". In `taught.yaml` steht nur
+  `compose-basics` (20.10.).
+* **minikube (P28–P30)** ready, Zuschnitt K11, Beispiel `traefik/whoami`. Befehle und
+  Fehlermeldungen sind mit `kubectl` 1.32.2 auf einem k3s-Testcluster ausprobiert, nicht
+  mit minikube selbst (zu wenig Speicher auf der VM): `minikube start`, `stop`,
+  `service`, `image load` einmal auf einem Laptop nachspielen. Für den 4. Jg:
+  `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s`. In `taught.yaml` fehlt
+  Kubernetes (01.12.) noch. Entwürfe zur Freigabe: `cluster`, `pod`, `scaling`.
 * **Testverzeichnis der 5AHITM** (`testvorbereitung.adoc`, ITP Lecture Notes, Clone in
   `~/ai-projekte/2627-5ahitm-itp-lecture-notes`) ist veröffentlicht.
 * **Später, eigener Change:** 4. Jg Qualitätssicherung, Design Patterns, Architekturen.
