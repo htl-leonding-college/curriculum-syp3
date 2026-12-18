@@ -205,14 +205,14 @@ forgotten everything.
 |Unusable |Usable
 
 |"Implement booking"
-|"`BookingService.book()` refuses a full session; verified by
- `BookingServiceTest.refusesWhenFull`"
+|"{empty}``BookingService.book()`` refuses a full session; verified by
+ ``BookingServiceTest.refusesWhenFull``{empty}"
 
 |"Fix the tests"
-|"`./gradlew test` is green"
+|"``./gradlew test`` is green"
 
 |"Documentation"
-|"`README` names the new endpoint; `openspec validate` passes"
+|"``README`` names the new endpoint; `openspec validate` passes"
 |===
 
 Every task names *how it is verified*. A task without a check is a wish, and a

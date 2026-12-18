@@ -70,7 +70,7 @@ covers: lo-1, lo-2, lo-7
 ====
 A commit records the *complete state* of all tracked files at that moment, plus
 the author, the timestamp, the message and the hash of its parent commit. It
-does not store "three lines added in `Booking.java`" — it stores the whole tree
+does not store "three lines added in ``Booking.java``" — it stores the whole tree
 as it looked.
 
 The diff you see in `git show` is *computed*, on demand, by comparing the commit
@@ -479,7 +479,7 @@ complete states of the tracked files:
 |`file1`
 |===
 
-The deletion is not stored as an instruction "remove `file2`". Commit 3 is
+The deletion is not stored as an instruction "remove ``file2``". Commit 3 is
 simply a state in which `file2` does not appear. `git show` displays it as a
 removal because it compares commit 3 with commit 2 — the minus lines are
 computed, not recorded.

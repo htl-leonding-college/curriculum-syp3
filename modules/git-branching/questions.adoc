@@ -28,7 +28,7 @@ $ cat .git/refs/heads/main
 
 The commits themselves form a graph: every commit names its parent, so from one
 hash the whole history can be walked backwards. A branch is only the label that
-says "this end of the graph is called `main`", and `HEAD` is the label that says
+says "this end of the graph is called ``main``", and `HEAD` is the label that says
 "and this is the one I am working on".
 
 That is why creating a branch is cheap — git writes forty-one bytes and is done.

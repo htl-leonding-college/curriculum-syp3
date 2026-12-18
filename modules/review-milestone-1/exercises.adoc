@@ -66,14 +66,14 @@ Add location, defect and repair to each.
 .Solution
 [%collapsible]
 ====
-. "`BookingService` has 340 lines and mixes validation, persistence and mail.
+. "``BookingService`` has 340 lines and mixes validation, persistence and mail.
   Extract the validation into its own class — it is the part with the branching
   you will want to test."
 . "The refusal scenarios in `specs/attendance` are the clearest of the four
   teams; keep that pattern when you spec booking."
-. "`BookingService.book()` has no test for the full-session case, and that is the
+. "``BookingService.book()`` has no test for the full-session case, and that is the
   branch the spec is about. Add `refusesWhenFull` before the next change."
-. "`specs/booking` says a refusal names the reason; the running app returns an
+. "``specs/booking`` says a refusal names the reason; the running app returns an
   empty 400. Either fix the response or change the spec — but they must agree by
   the next review."
 . "Eleven commits are called 'fix'. Nobody could find where the sorting bug came

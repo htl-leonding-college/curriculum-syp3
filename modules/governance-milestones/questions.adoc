@@ -73,7 +73,7 @@ nobody invents the check on the day; and a condition about the *behaviour of the
 system* rather than the activity of the team, which is what lets it survive a
 change of plan.
 
-The strongest criteria are machine-evaluable — "the pipeline is green on `main`"
+The strongest criteria are machine-evaluable — "the pipeline is green on ``main``"
 needs no meeting. Use those where they fit, but do not force them: the
 interesting milestones involve a person watching the software work.
 

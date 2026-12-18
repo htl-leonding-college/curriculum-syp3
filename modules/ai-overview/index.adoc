@@ -152,7 +152,7 @@ rectangle stages #FFFFFF [
 === 1 Prompt engineering
 
 You know this already: say what must be true afterwards, where it belongs and how
-you will check it. "Fix the bug" is a weak prompt; "`GET /sessions` returns 500
+you will check it. "Fix the bug" is a weak prompt; "``GET /sessions`` returns 500
 for an empty group — fix the cause and add a test" is a good one.
 
 === 2 Context engineering

@@ -145,7 +145,7 @@ you ask for help, you name the command, not the button.
 
 The VCS widget in the title bar shows a blue arrow next to the branch when the
 remote has commits you have not merged, and a green one when you have commits
-not yet pushed — `git status`'s "behind" and "ahead", as icons. Both are only as
+not yet pushed — ``git status``'s "behind" and "ahead", as icons. Both are only as
 fresh as the last fetch.
 
 === Resolving a conflict

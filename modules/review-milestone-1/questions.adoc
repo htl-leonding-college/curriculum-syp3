@@ -145,7 +145,7 @@ Three parts: *location, defect, repair*. The repair is the one that gets left of
 |Not usable |Usable
 
 |"The specs are weak."
-|"`specs/booking` has no refusal scenario; add one for the full session — that is
+|"``specs/booking`` has no refusal scenario; add one for the full session — that is
  where the bug will be."
 
 |"Your git history is messy."

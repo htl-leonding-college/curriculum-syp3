@@ -18,7 +18,7 @@ kind: drill
 These were written into a team's repository at review 1. For each, say which of
 the three outcomes applies and write the sentence the team should say.
 
-. "`specs/booking` has no refusal scenario."
+. "``specs/booking`` has no refusal scenario."
 . "38 of 40 commits are from one account."
 . "Nothing is deployed anywhere."
 . "The open-questions list is empty."

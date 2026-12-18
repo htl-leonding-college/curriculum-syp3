@@ -87,7 +87,7 @@ day. And each is written in terms of *behaviour of the system*, not of activity
 of the team, which is why they survive a change of plan.
 
 The strongest possible criterion is one a machine evaluates: "the pipeline is
-green on `main`" needs no meeting at all. Use it wherever it fits — but do not
+green on ``main``" needs no meeting at all. Use it wherever it fits — but do not
 force it, because the interesting milestones involve a person watching the
 software do something.
 

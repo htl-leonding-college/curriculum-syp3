@@ -251,7 +251,7 @@ act on it without a follow-up conversation.
 |"If `members` is empty this divides by zero — line 42. Add a guard or return 0."
 
 |"I don't like this name."
-|"`data` here is a list of bookings; `bookings` would save the next reader a
+|"``data`` here is a list of bookings; `bookings` would save the next reader a
  lookup."
 
 |"LGTM" after ten seconds

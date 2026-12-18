@@ -139,7 +139,7 @@ means three parts, and the third is the one that gets left off:
 |Not usable |Usable
 
 |"The specs are weak."
-|"`specs/booking` has no refusal scenario; add one for the full session, because
+|"``specs/booking`` has no refusal scenario; add one for the full session, because
  that is where the bug will be."
 
 |"Your git history is messy."

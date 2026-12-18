@@ -200,14 +200,14 @@ of wishes cannot tell anybody whether the change is finished.
 |Unusable |Usable
 
 |"Implement booking"
-|"`BookingService.book()` refuses a full session; verified by
- `BookingServiceTest.refusesWhenFull`"
+|"{empty}``BookingService.book()`` refuses a full session; verified by
+ ``BookingServiceTest.refusesWhenFull``{empty}"
 
 |"Fix the tests"
-|"`./gradlew test` is green"
+|"``./gradlew test`` is green"
 
 |"Documentation"
-|"`README` names the new endpoint; `openspec validate` passes"
+|"``README`` names the new endpoint; `openspec validate` passes"
 |===
 
 Tasks phrased as topics — "Testing", "Frontend" — can never be honestly ticked

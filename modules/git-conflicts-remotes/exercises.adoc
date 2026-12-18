@@ -171,7 +171,7 @@ Afterwards the log shows a merge commit with two parents, and `git status`
 reports a clean working tree. After the abort, `git status` reports the same
 clean tree as before the merge: nothing was lost, nothing was merged.
 
-*Accept Yours* would have kept `main`'s file — rounding without the guard, and
+*Accept Yours* would have kept ``main``'s file — rounding without the guard, and
 without the Javadoc line, which never was in conflict.
 ====
 
