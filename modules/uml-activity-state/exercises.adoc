@@ -1,0 +1,230 @@
+= Activity and state diagrams in outline — exercises
+:topic-id: uml-activity-state
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== From branch to merge
+
+kind: drill
+
+Draw this process as an activity diagram in PlantUML, with a swimlane for each of
+the three roles:
+
+[quote]
+____
+The developer commits a fix on a branch and opens a pull request. Then the
+pipeline runs the tests, and at the same time a reviewer reads the changes. If
+the tests are green and the review is approved, the reviewer merges the pull
+request. Otherwise the developer corrects the code and pushes again, and tests
+and review start over.
+____
+
+.Hints
+[%collapsible]
+====
+* Which two actions run in parallel? They need a fork and a join.
+* The decision comes after the join: it needs both results.
+* "Start over" is a loop: `repeat` … `backward` … `repeat while`.
+====
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-activity-pull-request,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam conditionStyle InsideDiamond
+|Developer|
+start
+:Commit fix on branch;
+:Open pull request;
+repeat
+  fork
+    |Pipeline|
+    :Run tests;
+  fork again
+    |Reviewer|
+    :Read changes;
+  end fork
+  |Developer|
+  backward :Correct code and push;
+repeat while () is ([else]\n) not ([tests green and approved])
+|Reviewer|
+:Merge pull request;
+stop
+@enduml
+----
+
+* Tests and review are a fork: both always happen. The join waits for both — a
+  green pipeline alone does not merge anything.
+* The decision has two guards that cover every case: `[tests green and
+  approved]` and `[else]`.
+* The loop leads back to a merge _before_ the fork, so that both the tests and
+  the review are repeated.
+* "Tests green" is not an action. It is a result, so it belongs in a guard.
+====
+
+== Read the life of a rental bike
+
+kind: drill
+
+[plantuml,ex-state-bike,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+state Available
+state Rented
+state "In repair" as InRepair
+[*] --> Available
+Available --> Rented : unlock [account has credit] / start rental
+Rented --> Available : lock / charge price
+Available --> InRepair : report damage
+Rented --> InRepair : report damage / charge price
+InRepair --> Available : repaired
+InRepair --> [*] : written off
+@enduml
+----
+
+. Name the states and the events.
+. Explain the transition from _Available_ to _Rented_ in one sentence.
+. Can a bike be rented while it is in repair? How do you see that?
+. A customer reports damage during the ride. What happens?
+. A bike is stolen. What does the diagram say?
+
+.Solution
+[%collapsible]
+====
+. States: _Available_, _Rented_, _In repair_. Events: unlock, lock, report
+  damage, repaired, written off.
+. When a customer unlocks an available bike and the account has credit, the
+  rental starts and the bike is rented.
+. No. From _In repair_ no transition with the event `unlock` leaves; only
+  `repaired` and `written off` do.
+. The price is charged, the rental is over and the bike goes into repair.
+. Nothing: there is no event for it. That is a gap to be clarified with the
+  client — for example `reported stolen` from _Available_ and _Rented_ to the
+  end.
+====
+
+== Find the errors
+
+kind: drill
+
+A team hands in this state machine diagram for a book in a library. Find five
+errors.
+
+[plantuml,ex-state-errors,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+state "On shelf" as OnShelf
+state "Scan library card" as Scan
+state Lent
+state Damaged
+OnShelf --> Scan : borrow
+Scan --> Lent
+Lent --> OnShelf : return
+Lent --> Damaged : return
+@enduml
+----
+
+.Solution
+[%collapsible]
+====
+. There is no start: in which state does a new book begin?
+. _Scan library card_ is an action, not a state of the book. It belongs into an
+  activity diagram, or behind the slash: `borrow / scan library card`.
+. The transition from _Scan library card_ to _Lent_ has no event.
+. Two transitions leave _Lent_ with the same event `return` and no guards. Which
+  one is taken? `[undamaged]` and `[damaged]` are missing.
+. Nothing leaves _Damaged_. Is the book repaired, or is it thrown away? Then a
+  transition back to _On shelf_ and one to the end are missing.
+
+[plantuml,ex-state-errors-fixed,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+state "On shelf" as OnShelf
+state Lent
+state Damaged
+[*] --> OnShelf
+OnShelf --> Lent : borrow / scan library card
+Lent --> OnShelf : return [undamaged]
+Lent --> Damaged : return [damaged]
+Damaged --> OnShelf : repaired
+Damaged --> [*] : discarded
+@enduml
+----
+====
+
+== One process and one life from your project
+
+kind: project
+
+Put two diagrams as PlantUML in the repository of your project:
+
+. The most important process of your client as an activity diagram, with one
+  swimlane per role and at least one decision.
+. The life of one thing from your domain object model as a state machine diagram.
+  Choose one that has rules — look for an enumeration called _status_.
+
+Then make the table of states and events for the second diagram. Turn one dash
+into a scenario in your specs, and write down every question mark as a question
+for the client.

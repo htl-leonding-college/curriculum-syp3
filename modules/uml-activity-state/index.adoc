@@ -1,0 +1,496 @@
+= Activity and state diagrams in outline
+:topic-id: uml-activity-state
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Draw a process as an activity diagram with start, end, actions and decisions whose branches carry guards
+* [[lo-2]] Show steps that run in parallel with fork and join, and who does what with swimlanes
+* [[lo-3]] Read a state machine diagram: name its states, and explain each transition as event, guard and action
+* [[lo-4]] Choose between an activity diagram and a state machine diagram for a given question
+
+== Two views of behaviour
+
+Both diagrams belong to the behaviour diagrams of UML. They look alike — rounded
+boxes and arrows — but they answer different questions.
+
+[cols="1,2,2",options="header"]
+|===
+| |Activity diagram |State machine diagram
+
+|Question
+|In which order do the steps happen?
+|Which states can one thing be in, and what moves it on?
+
+|Follows
+|one process, across many people and things
+|one thing, across many processes
+
+|A rounded box is
+|an action: something is _done_ ("Check device")
+|a state: something _is_ so ("Defective")
+
+|An arrow means
+|this step is finished, the next one starts
+|an event has happened, the state changes
+
+|Lab equipment loan
+|returning a device
+|the life of one device
+|===
+
+TIP: Read the text in the boxes aloud. Verbs make an activity diagram,
+adjectives and participles make a state machine diagram. A diagram with both is
+two diagrams.
+
+== Activity diagram
+
+The running example is the lab equipment loan from lessons 21 and 22, now the
+return of a device:
+
+[quote]
+____
+The pupil brings the device back. While the lab assistant checks the device, the
+pupil puts the cables back. An undamaged device goes back on the shelf. A damaged
+one is set aside, and the lab assistant writes a damage report. In both cases the
+loan is then closed.
+____
+
+=== Actions and decisions
+
+.Decision and merge: exactly one of the two branches is taken (own)
+[plantuml,activity-decision,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam conditionStyle diamond
+start
+:Check device;
+if () then ([undamaged])
+  :Put device on shelf;
+else ([damaged])
+  :Set device aside;
+  :Write damage report;
+endif
+:Close loan;
+stop
+@enduml
+----
+
+An action (Aktion) is one step, named with a verb and a noun. The diamond after
+"Check device" is a decision (Verzweigung): one arrow in, several out. The
+diamond before "Close loan" is a merge (Zusammenführung): several arrows in, one
+out.
+
+Every arrow that leaves a decision carries a guard (Bedingung) in square
+brackets. The guards of one decision must
+
+* *exclude each other* — never two true at once, and
+* *cover every case* — never none true. `[else]` catches the rest.
+
+A loop needs no symbol of its own: one branch of a decision leads back to a
+merge further up.
+
+=== Fork and join
+
+.Fork and join: both actions happen, in any order or at the same time (own)
+[plantuml,activity-fork,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:Bring device back;
+fork
+  :Put cables back;
+fork again
+  :Check device;
+end fork
+:Close loan;
+stop
+@enduml
+----
+
+The upper bar is a fork (Gabelung): from here all branches run in parallel. The
+lower bar is a join (Synchronisation): it waits until *all* branches have
+arrived. A merge does not wait — only one branch ever arrives there.
+
+[cols="1,1,2,2",options="header"]
+|===
+| |Symbol |Splitting |Bringing back together
+
+|Alternative
+|diamond
+|decision: exactly *one* branch is taken
+|merge: goes on as soon as that branch arrives
+
+|Parallel
+|bar
+|fork: *all* branches are taken
+|join: waits for all branches
+|===
+
+What was opened with a bar is closed with a bar, what was opened with a diamond
+is closed with a diamond. A decision closed with a join waits forever for the
+branch that was not taken.
+
+=== Swimlanes — the whole process
+
+.Activity diagram: returning a device, one swimlane per role (own)
+[plantuml,activity-return,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam conditionStyle diamond
+|Pupil|
+start
+:Bring device back;
+fork
+  :Put cables back;
+fork again
+  |Lab assistant|
+  :Check device;
+end fork
+if () then ([undamaged])
+  :Put device on shelf;
+else ([damaged])
+  :Set device aside;
+  :Write damage report;
+endif
+:Close loan;
+stop
+@enduml
+----
+
+A swimlane (Verantwortlichkeitsbereich) holds all actions of one role. The roles are
+the stakeholders and actors of the project, not names of people. Each arrow that
+crosses a line is a handover — these are the places where a process gets stuck
+and where a system helps most.
+
+=== The symbols and their source
+
+[cols="1,2,2",options="header"]
+|===
+|Element |Symbol |PlantUML
+
+|start (Startknoten)
+|filled circle
+|`start`
+
+|end (Endknoten)
+|filled circle in a ring
+|`stop`
+
+|action
+|rounded box
+|`:Check device;`
+
+|decision, merge
+|diamond
+|`if () then ([undamaged])` … `else ([damaged])` … `endif`
+
+|loop
+|decision with an arrow back to a merge
+|`repeat` … `repeat while () is ([not ready]) not ([ready])`
+
+|fork, join
+|thick bar
+|`fork` … `fork again` … `end fork`
+
+|swimlane
+|column with a heading
+|`\|Lab assistant\|` before the first action of that role
+|===
+
+NOTE: PlantUML draws decisions as hexagons with the question inside. With
+`skinparam conditionStyle diamond` you get the UML diamond. In a diagram with a
+loop use `InsideDiamond` instead of `diamond`, otherwise the guards of `repeat
+while` are not drawn. `end` instead of `stop` draws a circle with a cross, a
+symbol this course does not use.
+
+== State machine diagram
+
+=== A transition
+
+.One transition with everything it can carry (own)
+[plantuml,state-transition,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+left to right direction
+state Available
+state Lent
+Available --> Lent : borrow [no overdue loan] / record loan
+@enduml
+----
+
+A state (Zustand) is a situation that lasts until something happens. A
+transition (Übergang) leads from one state to the next. Its label has up to three
+parts:
+
+[source]
+----
+event [guard] / action
+----
+
+[cols="1,2,2",options="header"]
+|===
+|Part |Says |In the example
+
+|event (Ereignis)
+|what happens and triggers the transition
+|`borrow` — a pupil wants to borrow the device
+
+|guard (Bedingung)
+|what must be true, otherwise the state stays as it is
+|`[no overdue loan]` — the pupil has nothing overdue
+
+|action (Aktion)
+|what is done during the transition
+|`/ record loan`
+|===
+
+Read aloud: _when a pupil borrows an available device and has no overdue loan,
+the loan is recorded and the device is lent._ Guard and action may be missing.
+
+=== The life of one device
+
+.State machine diagram of a device (own)
+[plantuml,state-device,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+state Available
+state Lent
+state Defective
+[*] --> Available
+Available --> Lent : borrow [no overdue loan] / record loan
+Lent --> Available : return [undamaged] / close loan
+Lent --> Defective : return [damaged] / close loan, write report
+Defective --> Available : repaired
+Defective --> [*] : scrapped
+@enduml
+----
+
+The filled circle points to the first state and carries no event. The filled
+circle in a ring is the end: the device is gone, no event moves it any more. A
+thing that never ends needs no end symbol.
+
+Two transitions leave `Lent` with the same event `return`. Their guards decide
+which one is taken, so they must exclude each other, as in a decision.
+
+=== What the diagram forbids
+
+The arrows that are *not* there say as much as those that are. A table with the
+states as rows and the events as columns makes them visible:
+
+[cols="1,2,2,1,1",options="header"]
+|===
+| |borrow |return |repaired |scrapped
+
+|*Available*
+|→ Lent `[no overdue loan]`
+|—
+|—
+|—
+
+|*Lent*
+|—
+|→ Available `[undamaged]` +
+→ Defective `[damaged]`
+|—
+|→ end?
+
+|*Defective*
+|—
+|—
+|→ Available
+|→ end
+|===
+
+Each dash is a rule: a lent device cannot be lent again, a defective one cannot
+be borrowed. The system has to refuse these events. The question mark is a gap
+that the table has uncovered: what happens when a pupil _loses_ a device? Neither
+the text nor the diagram says so — ask the client.
+
+Each cell is a scenario for the spec:
+
+[source]
+----
+#### Scenario: Borrowing a defective device
+- **WHEN** a pupil wants to borrow a device that is defective
+- **THEN** the system refuses the loan and the device stays defective
+----
+
+=== States and the domain object model
+
+The states are not always an attribute. In the domain object model of lesson 22
+a device has a `condition` with the values `OK`, `DEFECTIVE` and `SCRAPPED`.
+`Available` and `Lent` are both `OK`: whether a device is lent follows from a
+`Loan` without `until`. Storing it a second time would allow the two to
+contradict each other.
+
+An enumeration called _status_ in a class diagram is a good hint that a state
+machine diagram is worth drawing. One with only two values and no rules is not.
+
+== Which one to draw
+
+[cols="2,1",options="header"]
+|===
+|The question |Diagram
+
+|What happens from the moment the pupil enters the lab until the device is back on the shelf?
+|activity
+
+|Who does which step, and where is work handed over?
+|activity, with swimlanes
+
+|Which steps can be done at the same time?
+|activity, with fork and join
+
+|May a defective device be borrowed?
+|state machine
+
+|What can happen to a device while it is lent?
+|state machine
+|===
+
+== Decisions
+
+* Only the basic elements are taught. Activity: start, end, action, decision and
+  merge with guards, fork and join, swimlanes. State machine: start, end, state,
+  transition with event, guard and action.
+* Left out on purpose: object flow, signals and exceptions in activity diagrams;
+  composite states, history and parallel regions in state machine diagrams.
+* Guards are written in square brackets at the arrow, as UML does it, not as a
+  question inside the diamond.
+* Symbols follow UML: filled start, filled end in a ring, dark bars, diamonds.
+
+== Pitfalls
+
+* States in an activity diagram ("Device defective") or actions in a state
+  machine diagram ("Check device").
+* A decision without guards, or with guards that overlap or leave a case open
+  (`[less than 5 days]`, `[more than 5 days]` — and exactly 5?).
+* Closing a decision with a bar or a fork with a diamond.
+* Using a fork for "either … or". A fork takes all branches.
+* One state machine diagram for several things. A device and a loan have
+  different lives and get different diagrams.
+* A transition without an event. Nobody can tell when it happens.
+* A state that nothing leaves, although the thing lives on. Either a transition
+  is missing or it is the end.
+* Every click as an action. An activity diagram with more than about fifteen
+  actions is read by nobody; summarise or split it.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Aktivitätsdiagramm, Ablauf
+|activity diagram, process
+
+|Aktion
+|action
+
+|Startknoten, Endknoten
+|initial node, final node (start, end)
+
+|Verzweigung, Zusammenführung
+|decision, merge
+
+|Bedingung
+|guard
+
+|Gabelung, Synchronisation
+|fork, join
+
+|Verantwortlichkeitsbereich
+|swimlane, partition
+
+|Zustandsdiagramm, Zustandsautomat
+|state machine diagram, state machine
+
+|Zustand, Übergang
+|state, transition
+
+|Ereignis, Auslöser
+|event, trigger
+|===
+
+== Further reading
+
+* Module `uml-overview` — where the two diagrams sit among the others
+* Module `uml-class-object` — the domain object model of the lab equipment loan
+* PlantUML: activity diagrams, https://plantuml.com/activity-diagram-beta, and
+  state diagrams, https://plantuml.com/state-diagram
+* Object Management Group: _Unified Modeling Language, Version 2.5.1_,
+  https://www.omg.org/spec/UML/2.5.1

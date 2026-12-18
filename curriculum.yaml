@@ -368,6 +368,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview]
+    status: ready
 
   - id: uml-architecture
     title: Component and deployment diagrams, C4

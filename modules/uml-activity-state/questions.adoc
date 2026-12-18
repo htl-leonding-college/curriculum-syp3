@@ -1,0 +1,212 @@
+= Activity and state diagrams in outline — questions
+:topic-id: uml-activity-state
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Draw as an activity diagram: a pupil enters the PIN at the copier. If it is correct, the copier prints; otherwise it shows an error message. Then the pupil logs out.
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+[plantuml,q-activity-copier,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam conditionStyle diamond
+start
+:Enter PIN;
+if () then ([PIN correct])
+  :Print pages;
+else ([else])
+  :Show error message;
+endif
+:Log out;
+stop
+@enduml
+----
+
+Points the answer must contain:
+
+* Start and end
+* Actions named with a verb
+* A decision with a guard on each branch, and a merge before "Log out"
+====
+
+== Which two rules must the guards of a decision obey? Give an example that breaks each of them.
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+They must exclude each other, and together they must cover every case.
+
+`[up to 5 days]` and `[5 days or more]` overlap: at exactly 5 days both are true.
+`[less than 5 days]` and `[more than 5 days]` leave a gap: at exactly 5 days
+neither is true and the process is stuck. `[else]` on one branch avoids the gap.
+
+Points the answer must contain:
+
+* Guards exclude each other
+* Guards cover every case, for example with `[else]`
+* One example for each
+====
+
+== What is the difference between a decision with a merge and a fork with a join?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+A decision (diamond) takes exactly one of its branches, depending on the guards.
+The merge goes on as soon as this one branch arrives.
+
+A fork (bar) starts all branches in parallel. The join waits until all of them
+have arrived.
+
+That is why they must not be mixed: a decision closed with a join would wait
+forever for the branch that was not taken.
+
+Points the answer must contain:
+
+* Decision: one branch, with guards; fork: all branches, without guards
+* Merge does not wait, join waits for all
+* Symbols: diamond and bar
+====
+
+== What do swimlanes add to an activity diagram, and what do you look at first in a diagram that has them?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Swimlanes show who is responsible: every action stands in the column of the role
+that carries it out. The roles are stakeholders or actors, also a system, but not
+individual people.
+
+Look first at the arrows that cross a line. They are handovers from one role to
+another, the places where a process waits or gets stuck.
+
+Points the answer must contain:
+
+* One lane per role, each action in the lane of the role that does it
+* Arrows across a line are handovers
+====
+
+== Read this state machine diagram of a support ticket: name the states and explain every transition.
+
+covers: lo-3
+
+[plantuml,q-state-ticket,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+activityBar { BackgroundColor #21303F }
+circle {
+  start { BackgroundColor #21303F }
+  stop { BackgroundColor #21303F }
+  end { BackgroundColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide empty description
+state Open
+state "In progress" as InProgress
+state Solved
+[*] --> Open
+Open --> InProgress : assign
+InProgress --> Solved : solve / notify customer
+Solved --> InProgress : complain [within 14 days]
+Solved --> [*] : close
+@enduml
+----
+
+.Answer
+[%collapsible]
+====
+The states are _Open_, _In progress_ and _Solved_. A new ticket is open.
+
+* `assign`: when the ticket is assigned, it is in progress.
+* `solve / notify customer`: when it is solved, the customer is notified and the
+  ticket is solved.
+* `complain [within 14 days]`: when the customer complains and no more than 14
+  days have passed, the ticket is in progress again. After that the complaint
+  changes nothing.
+* `close`: the ticket is closed, its life ends.
+
+Points the answer must contain:
+
+* Three states, and _Open_ as the first one
+* Event, guard and action told apart
+* What happens when the guard is not true: the state stays as it is
+====
+
+== In the diagram of the support ticket no arrow leads from "Open" to "Solved". What does that mean for the system?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+A ticket cannot be solved before it has been assigned. The system must refuse the
+event `solve` while the ticket is open — for example by not offering the button,
+and by checking it in the program as well. A missing transition is a rule, and it
+is a good scenario for the spec: WHEN someone wants to solve an open ticket, THEN
+the system refuses and the ticket stays open.
+
+If the client says that this should be possible, the diagram is wrong and a
+transition is missing.
+
+Points the answer must contain:
+
+* A missing transition forbids the change of state
+* The system has to refuse the event
+* It can be written as a scenario, or it uncovers a gap to clarify
+====
+
+== Activity diagram or state machine diagram? (a) How does a new pupil get a library card? (b) Can a blocked library card be used? (c) Who does what when a device is returned? (d) What can happen to an order once it has been shipped?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+(a) activity diagram — a process with steps in an order. (b) state machine diagram
+of the library card. (c) activity diagram with swimlanes. (d) state machine
+diagram of the order.
+
+The activity diagram follows one process across many people and things. The state
+machine diagram follows one thing across many processes. In the first a box is
+something that is done, in the second something that is so.
+
+Points the answer must contain:
+
+* (a) and (c) activity, (b) and (d) state machine
+* The reason: steps of a process or states of one thing
+====
