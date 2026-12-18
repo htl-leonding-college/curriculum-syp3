@@ -76,4 +76,4 @@
 
 - [x] 9.1 `curriculum.yaml`: neues Praxisthema `ssh-keys-and-sessions` in U12, Praxis ab U12 um einen Unterricht nach hinten, Budget Praxis 60 UE; Prüfung: `tools/check-curriculum.py` ohne Befund
 - [x] 9.2 Modul `ssh-keys-and-sessions` schreiben; Prüfung: alle Aufgaben gegen einen echten Übungsserver durchgespielt (Login, Alias, `scp`, Tunnel, geänderter Host-Schlüssel, Rückzug eines Schlüssels)
-- [ ] 9.3 Abschnitt CI, Continuous Delivery, Continuous Deployment in `gh-actions-pages` mit dem Diagramm des Lehrenden (englisch, lokales git-Repository ergänzt); Prüfung: Diagramm `(own)` eingebunden, die drei Begriffe mit der Stelle der menschlichen Freigabe erklärt
+- [x] 9.3 Abschnitt CI, Continuous Delivery, Continuous Deployment in `gh-actions-pages` mit dem Diagramm des Lehrenden (englisch, lokales git-Repository ergänzt); Prüfung: Diagramm `(own)` eingebunden, die drei Begriffe mit der Stelle der menschlichen Freigabe erklärt

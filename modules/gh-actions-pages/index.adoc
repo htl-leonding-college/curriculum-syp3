@@ -3,6 +3,7 @@
 :icons: font
 :source-highlighter: rouge
 :experimental:
+:imagesdir: images
 
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -127,6 +128,15 @@ nothing, so the site always shows the last state that passed.
 The documentation pipeline above goes all the way: a green push is on the
 website a minute later. For the application of your project, the same chain is
 longer, and the three terms say how far it runs *without a person deciding*.
+
+.The CI/CD pipeline: from the local repository to the cluster (own)
+image::cicd-pipeline.png["Code is committed to a local git repository and pushed to the remote one; a GitHub runner with secrets compiles, tests, packages and builds a Docker image, pushes it to an image repository; a staging server runs it for smoke tests before it is deployed to Kubernetes",900]
+
+Read it from left to right: you *commit* into the git repository on your
+computer and *push* to the remote one. The push starts a runner, which gets its
+credentials from the secrets, builds and tests, and pushes an image to the
+registry. From there it is run on a staging server, checked with smoke tests,
+and finally deployed. The green bars show how far each stage reaches.
 
 [cols="1,2,2",options="header"]
 |===

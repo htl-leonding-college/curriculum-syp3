@@ -646,7 +646,9 @@ Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a):
   `review-milestone-3` liegt jetzt in U26, `ai-tutorial-graph` in U27, minikube in
   U28–U30. Budget Praxis 60 UE, die Reservezone ist voll belegt.
 - *CI/CD-Begriffe als Abschnitt in `gh-actions-pages`* mit dem Diagramm des
-  Lehrenden, englisch, ergänzt um das lokale git-Repository.
+  Lehrenden, ergänzt um das lokale git-Repository. Keynote läuft auf der VM nicht;
+  der Lehrende hat die Folie selbst geändert und als `assets/gh-actions-pipeline.png`
+  exportiert (im Modul `images/cicd-pipeline.png`, `(own)`).
 - *Die Projekt-Pipeline endet beim Image in `ghcr.io`* (Continuous Delivery);
   Ausrollen auf minikube und LeoCloud bleibt ein bewusster Schritt von Hand. Die
   SSH-Verteilung der Demo wird erklärt, nicht gebaut.
