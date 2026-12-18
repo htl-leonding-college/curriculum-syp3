@@ -3,8 +3,8 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `abdeb3c`; das Proposal `build-topic-catalogue` und
-diese Fassung des Prompts sind nur lokal und warten auf die Freigabe.
+**Git:** gepusht bis einschließlich `884f23d`; Specs und Design von
+`build-topic-catalogue` sind nur lokal und warten auf die Freigabe.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -91,9 +91,12 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 * **Neue Linie:** 3. Jg ordnet Konzepte und Technologien ein und nutzt sie, mit Wert auf
   Begriffsbestimmungen; 4. Jg wiederholt und geht ins Detail. Das Curriculum des 3. Jg
   bleibt 2026/27, wie es ist.
-* **Change `build-topic-catalogue`** (nur Proposal): Stoffkatalog als Verweisschicht neben
+* **Change `build-topic-catalogue`** (Proposal, Specs, Design; `tasks.md` fehlt): Stoffkatalog als Verweisschicht neben
   `curriculum.yaml`, Definitionen zweisprachig, von den Maturafragen öffentlich nur die
-  Nummern. Offen: Abgrenzung SYP/ITP zu SEW im 4. und 5. Jg, dann Specs und Design.
+  Nummern. Abgrenzung: alles aus dem Maturakatalog ITP, reine
+  Programmierthemen bleiben bei SEW (K3). Design Patterns und Architekturen sind optional
+  im 4. Jg, um Ergebnisse von KI-Agenten beschreiben und beurteilen zu können (K4).
+  Entwurf der 33 Einträge in K12, vom Lehrenden noch durchzusehen.
 * **Compose (P21–P23) und minikube (P28–P30):** nur einordnen und nutzen. Unterlagen des
   Lehrenden: `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg;
   `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In
