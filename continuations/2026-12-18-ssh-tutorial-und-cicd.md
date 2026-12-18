@@ -2,9 +2,9 @@
 
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
-**Module:** 43 von 57 Themen ready
-**Git:** alles bis einschließlich des Commits mit diesem Prompt ist gepusht
-(Freigabe des Lehrenden am 2026-12-18: „commit and push").
+**Module:** 44 von 57 Themen ready
+**Git:** gepusht bis einschließlich `72ca02a`; die Commits ab `9c06e20` (Abschnitt
+„Zweite Sitzung") sind nur lokal und warten auf die Freigabe.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -70,6 +70,25 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 
 ---
 
+### Zweite Sitzung am 2026-12-18
+
+* **`taught.yaml`** nach den Lecture Notes der 3IHIF (https://3ihif.stuetz.info/, Repo
+  `2627-3ihif/2627-3ihif-syp-lecture-notes`) befüllt: 22 Themen vom 2026-09-22 bis
+  2026-12-15. Bei Nennung an zwei Tagen gilt der spätere. Lesson-Nummern in den Notizen
+  beziehen sich auf den Stand von `curriculum.yaml` am jeweiligen Tag.
+* **Offen (5a):** Docker Compose (20.10.), Kubernetes (01.12.) und Spec-Driven
+  Development (15.12.) sind unterrichtet, aber keinem Thema zugeordnet. Der Lehrende
+  will dazu **seine eigenen Unterlagen einarbeiten**; vorher klären, welche.
+* **L24 `uml-activity-state`** ready. PlantUML: Start, Ende und Balken über
+  `activityBar` und `circle` im Style-Block füllen; `skinparam conditionStyle diamond`,
+  bei `repeat while` aber `InsideDiamond`, sonst fehlen die Bedingungen.
+* **OpenSpec 2.4.1:** Skills in `.agents/skills`, Links in `.claude/skills`; `/opsx:…`
+  heißt jetzt `/openspec-…`. L11, P10 und P14 angepasst, beide Bilder in L11 als SVG neu
+  (`modules/sdd-openspec-artifacts/images/openspec-diagrams.py`).
+  Achtung: `openspec init` installiert ohne `--scope project` global ins Home.
+
+---
+
 ## Nächster Auftrag
 
 **Durchgenommene Themen markieren** (entschieden 1a, 2a, 3a; umgesetzt in `b02e624`,
@@ -84,8 +103,7 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 
 * **7.8** übrige Quellen aus D16 prüfen (Huang et al., Tieu et al., IBM, LangChain,
   DataCamp). Dafür braucht es vom Lehrenden genaue Titel oder Links.
-* **UML** L23 `uml-use-case` (erst auf Zuruf), L24 `uml-activity-state`, L25
-  `uml-architecture` (6.7, D13), dann L18 `sdd-principle-not-tool` (6.3, D14).
+* **UML** L23 `uml-use-case` (erst auf Zuruf), L25 `uml-architecture` (6.7, D13), dann L18 `sdd-principle-not-tool` (6.3, D14).
 * **`review-milestone-3`** (P26, planned): beim Schreiben das Board einbauen wie in
   Review 1 und 2 (D17, Nachtrag 1a).
 
@@ -202,7 +220,7 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 ## Verifikation
 
 ```bash
-python3 tools/check-curriculum.py      # 57 Themen, 43 ready, 0 Befunde
+python3 tools/check-curriculum.py      # 57 Themen, 44 ready, 0 Befunde
 python3 -m pytest tools/tests -q       # 71 passed
 PYTHON=python3 bash local-convert.sh   # exit 0
 python3 tools/rights-report.py         # 43 Bilder: own=26, quoted=8, unclear=9 → exit 1 (bekannt)
