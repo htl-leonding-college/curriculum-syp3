@@ -83,11 +83,11 @@ Widersprüche zwischen den Quellen, die der Katalog auflösen muss:
 - Von den Maturafragen stehen nur die Nummern öffentlich.
 - Die Begriffsbestimmungen sind zweisprachig.
 - Compose und minikube im 3. Jahrgang: nur einordnen und nutzen.
-
-## Offene Frage
-
-Vor `design.md` zu klären: Welche Inhalte des 4. und 5. Jahrgangs gehören zu SYP/ITP und
-welche zu SEW?
+- Der Katalog umfasst alles, was der Maturakatalog ITP verlangt, also auch
+  Qualitätssicherung und CI/CD. Reine Programmierthemen bleiben bei SEW.
+- Design Patterns und Architekturen kommen als Themen des 4. Jahrgangs ohne Maturanummer in
+  den Katalog. Sie werden später eventuell behandelt, damit die Schüler die Ergebnisse von
+  KI-Agenten beschreiben und beurteilen können.
 
 ## Capabilities
 
@@ -105,8 +105,8 @@ Changes `define-syp3-curriculum` und `setup-curriculum-repository` bleiben unber
 
 ## Impact
 
-- **Dieses Repository:** eine neue Datendatei neben `curriculum.yaml`, ein Generator
-  und eine Prüfung auf tote Verweise
+- **Dieses Repository:** zwei neue Datendateien neben `curriculum.yaml` (Katalog und
+  Begriffe), ein Generator und Prüfungen
 - **Module `compose-*` und `minikube-*`** (geplant): Zuschnitt wie oben
 - **`htl-quiz`:** liest Themen-IDs aus `curriculum.yaml`; keine Änderung nötig, solange sie
   stabil bleiben
