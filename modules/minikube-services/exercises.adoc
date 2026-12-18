@@ -1,0 +1,123 @@
+= Reaching an application from outside — exercises
+:topic-id: minikube-services
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+All exercises continue with the Deployment `whoami` from `minikube-deploy`, with at
+least three replicas. Before you start: `kubectl config current-context` has to print
+`minikube`.
+
+== One name for many pods
+
+kind: drill
+
+. Write the Service from the lesson and apply it.
+. Start the pod `probe` and call `+http://whoami:8080+` from it ten times. Count how often
+  each `Hostname` appears.
+. Open a tunnel with `kubectl port-forward service/whoami 8085:8080` and call
+  `+http://localhost:8085+` ten times. Count again.
+. Explain the difference.
+. Delete the pod that answered in step 3, and call the address again.
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+kubectl run probe --image=busybox:1.37 --restart=Never --command -- sleep 3600
+kubectl exec probe -- sh -c \
+  'for i in $(seq 10); do wget -qO- http://whoami:8080 | grep Hostname; done'
+----
+
+In step 2 several names appear, in no fixed order and not equally often: each request is
+assigned at random. In step 3 it is always the same one. `port-forward` uses the Service
+only to find *one* pod, and then connects directly to it.
+
+After step 5 the tunnel is broken (`lost connection to pod`), although the Service
+itself continues to work: from `probe` you still get an answer.
+
+Clean up with `kubectl delete pod probe`.
+====
+
+== Which port is which?
+
+kind: drill
+
+A program listens on port 3000. Other pods shall reach it under `+http://shop:80+`. From
+outside it shall be reachable through the node.
+
+. Complete the manifest.
+. Which address do you use from another pod, and which command opens it in the browser?
+. Who decides the third number, and where do you see it?
+
+[source,yaml]
+----
+kind: Service
+metadata:
+  name: …
+spec:
+  type: …
+  selector:
+    app: shop
+  ports:
+    - port: …
+      targetPort: …
+----
+
+.Solution
+[%collapsible]
+====
+. `name: shop`, `type: NodePort`, `port: 80`, `targetPort: 3000`
+. `+http://shop+` — port 80 is the default and can be left out; `minikube service shop`
+. Kubernetes chooses the `nodePort` between 30000 and 32767. `kubectl get service shop`
+  shows it after the colon, for example `80:31245/TCP`.
+====
+
+== Break it, and find it again
+
+kind: drill
+
+Work in pairs. One person makes *one* of these changes and applies it, the other finds
+it without looking at the file. Then swap.
+
+* `app: whomai` in the selector of the Service
+* `targetPort: 8080`
+* `replicas: 0` in the Deployment
+
+Which command brought you to the cause each time?
+
+.Solution
+[%collapsible]
+====
+All three give the same message from `probe`: `Connection refused`.
+`kubectl describe service whoami` separates them:
+
+* *Selector:* no endpoints, although `kubectl get pods` shows running pods. Comparing
+  `Selector:` with `kubectl get pods --show-labels` shows the typing error.
+* *targetPort:* endpoints are present, but with `:8080` instead of `:80`.
+* *replicas:* no endpoints, and `kubectl get pods` shows no pods either.
+
+Kubernetes did not report an error in any of the cases. All three manifests are valid;
+they only describe something other than what you meant.
+====
+
+== Show your application
+
+kind: project
+
+. Write a Service for the application you deployed in `minikube-deploy`, and commit it
+  next to the Deployment.
+. Decide: does it need a `NodePort`, or do only other pods talk to it? Note the reason in
+  the issue.
+. Write into the `README` the commands with which a new team member brings the
+  application onto their own minikube and opens it in the browser.
+. Somebody who did not work on it follows the `README`. Every question they have to ask
+  is a gap in the text.

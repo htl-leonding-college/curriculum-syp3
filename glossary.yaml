@@ -297,6 +297,50 @@ terms:
     source: own
 
   # ---------------------------------------------------------- Arbeiten mit KI-Agenten
+  - id: cluster
+    status: planned
+    en:
+      term: cluster
+      definition: >-
+        Several computers that are managed together and appear to their users as one
+        system.
+    de:
+      term: Cluster
+      also: [Rechnerverbund]
+      definition: >-
+        Mehrere Rechner, die gemeinsam verwaltet werden und nach außen wie ein einziges
+        System wirken.
+    source: own
+
+  - id: pod
+    status: planned
+    en:
+      term: pod
+      definition: >-
+        The smallest unit that Kubernetes starts and replaces: one container, or
+        several that belong closely together and share one network address.
+    de:
+      term: Pod
+      definition: >-
+        Die kleinste Einheit, die Kubernetes startet und ersetzt: ein Container oder
+        mehrere eng zusammengehörige, die sich eine Netzwerkadresse teilen.
+    source: own
+
+  - id: scaling
+    status: planned
+    en:
+      term: scaling
+      definition: >-
+        Adapting the capacity of an application to the load, either with more
+        instances (horizontally) or with a stronger machine (vertically).
+    de:
+      term: Skalierung
+      also: [Skalieren]
+      definition: >-
+        Die Anpassung der Leistungsfähigkeit einer Anwendung an die Last, entweder durch
+        mehr Instanzen (horizontal) oder durch einen stärkeren Rechner (vertikal).
+    source: own
+
   - id: ai-agent
     status: ready
     en:

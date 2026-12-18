@@ -1,0 +1,274 @@
+= Container orchestration, first look
+:topic-id: minikube-basics
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain which problem an orchestrator solves that Docker Compose leaves
+  open
+* [[lo-2]] Place Kubernetes, minikube and `kubectl` in the project flow
+* [[lo-3]] Tell cluster, node, pod and container apart
+* [[lo-4]] Start a local cluster and check which cluster `kubectl` talks to
+* [[lo-5]] Show that the cluster replaces a pod that disappears, and say why
+
+== What Compose leaves open
+
+With Compose one command starts the whole application — on *one* machine. Three
+questions remain open:
+
+* The machine fails at night. Who starts the application somewhere else?
+* Ten times as many people use it. Who starts more containers, and who distributes the
+  requests?
+* A container crashes or disappears. Who notices?
+
+Somebody could watch the servers and type commands. An *orchestrator* is a program that
+does this instead. You describe the state that shall exist — "three containers of this
+image" — and it compares again and again:
+
+[plantuml,k8s-control-loop,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "**target state**\n3 containers of\nthis image" as T #FAF0D9
+rectangle "**orchestrator**\ncompares, again\nand again" as O #E3ECF8
+rectangle "**actual state**\n2 containers\nare running" as A #E4F0E4
+
+T --> O
+A --> O : "observe"
+O --> A : "difference?\nstart one more"
+@enduml
+----
+
+This is the _declarative description_ you know from Compose, with one addition. Compose
+compares when you type `up`. An orchestrator never stops comparing.
+
+The best-known orchestrator is *Kubernetes*, often written _k8s_: k, eight letters, s.
+
+== Where it sits in the project flow
+
+[cols="2,3,2",options="header"]
+|===
+|Step in the project |What happens |Tool
+
+|Develop and test
+|application and database on your own computer
+|Docker Compose
+
+|Integrate
+|the pipeline builds and tests an image and pushes it to a registry
+|GitHub Actions, `ghcr.io`
+
+|Try out the deployment
+|the same manifests as later, on a small cluster of your own
+|*minikube*
+
+|Deploy
+|the application runs for its users
+|a real cluster, for example the LeoCloud
+|===
+
+Three names that are easily mixed up:
+
+Kubernetes:: the orchestrator itself
+minikube:: a program that starts a small Kubernetes cluster on your laptop, for
+  learning and trying out
+`kubectl`:: the command-line tool that talks to a cluster — to minikube today, to the
+  LeoCloud tomorrow, with the same commands
+
+== Cluster, node, pod, container
+
+[plantuml,k8s-cluster-node-pod,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "you\n(kubectl)" as U
+rectangle "**cluster**" as C #F0F2F5 {
+  rectangle "Kubernetes\n(decides)" as K #E3ECF8
+  rectangle "**node** 2" as N1 #FFFFFF {
+    rectangle "**pod**\none container" as P1 #E4F0E4
+    rectangle "**pod**\none container " as P2 #E4F0E4
+  }
+  rectangle "**node** 1" as N2 #FFFFFF {
+    rectangle "**pod**\none container  " as P3 #E4F0E4
+  }
+}
+
+U --> K : "target state"
+K --> N1
+K --> N2
+@enduml
+----
+
+[cols="1,3",options="header"]
+|===
+|Term |Meaning
+
+|*cluster*
+|all the machines that Kubernetes manages together
+
+|*node*
+|one of these machines. minikube has a single one, so it shows the commands, not the
+ safety: if your laptop fails, everything is gone
+
+|*pod*
+|the smallest unit Kubernetes starts: one container, sometimes several that belong
+ closely together and share one address
+
+|*container*
+|the same as in Docker, a running instance of an image
+|===
+
+You never tell Kubernetes on which node a pod shall run. That is its decision. How a
+cluster is built inside is a topic of the 4th year.
+
+== Starting the cluster
+
+[source,bash]
+----
+minikube start                      # <1>
+kubectl config current-context      # <2>
+kubectl get nodes                   # <3>
+----
+<1> takes a few minutes the first time, because it downloads an image of its own
+<2> has to print `minikube`
+<3> has to show one node with the status `Ready`
+
+----
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   60s   v1.32.0
+----
+
+With the Docker driver, the node itself is a container on your laptop. Docker has to be
+running, and the cluster needs about 2 GB of memory.
+
+WARNING: `kubectl` talks to the cluster of the *current context*. If you also use the
+LeoCloud, that may be the LeoCloud. Check the context before every command that changes
+or deletes something, and switch with `kubectl config use-context minikube`.
+
+`minikube stop` halts the cluster and keeps its contents; `minikube delete` removes it.
+On a laptop, stop it when you are done.
+
+== The cluster repairs itself
+
+The example is `traefik/whoami`, a tiny web server that answers with the name of the
+pod it runs in. A single command is enough for a first try:
+
+[source,bash]
+----
+kubectl create deployment hello --image=traefik/whoami:v1.10
+kubectl get pods
+----
+
+----
+NAME                     READY   STATUS    RESTARTS   AGE
+hello-868dbfdbb6-l77pd   1/1     Running   0          12s
+----
+
+Now take the pod away — use the name your own cluster shows:
+
+----
+$ kubectl delete pod hello-868dbfdbb6-l77pd
+pod "hello-868dbfdbb6-l77pd" deleted
+
+$ kubectl get pods
+NAME                     READY   STATUS              RESTARTS   AGE
+hello-868dbfdbb6-grrnt   0/1     ContainerCreating   0          1s
+----
+
+Nobody typed a command to start it. The target state says "one pod", the actual state
+was "none", and the difference was removed. Look at the name: it is a *new* pod, not
+the old one. What the old one had stored inside itself is gone, as with every
+container.
+
+To really remove the application, change the target state, not the actual one:
+
+[source,bash]
+----
+kubectl delete deployment hello
+----
+
+== Decisions
+
+* We use Compose for development and Kubernetes for deployment. One does not replace
+  the other.
+* Every deployment is tried out on minikube first, then on the LeoCloud.
+* Before every `apply` and `delete`: `kubectl config current-context`.
+* Nobody in this course has to run a cluster of several machines.
+
+== Pitfalls
+
+* Deleting a pod to stop an application. It comes back. Delete the deployment.
+* `The connection to the server localhost:8080 was refused`: `kubectl` has no cluster.
+  minikube has not been started, or no context is set.
+* Believing that minikube makes an application fail-safe. It has one node.
+* Taking an orchestrator because it sounds professional. One application on one server
+  with few users is well served by Compose.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|English |Deutsch
+
+|orchestration
+|Orchestrierung
+
+|cluster
+|Cluster, Rechnerverbund
+
+|node
+|Knoten
+
+|pod
+|Pod
+
+|target state / actual state
+|Sollzustand / Istzustand
+
+|declarative description
+|deklarative Beschreibung
+
+|self-healing
+|Selbstheilung
+
+|context
+|Kontext
+|===
+
+The binding definitions of _orchestration_, _cluster_, _pod_ and _container_ are in the
+{glossary}[list of definitions^].
+
+== Further reading
+
+* https://kubernetes.io/docs/concepts/overview/[Kubernetes documentation: overview^]
+* https://minikube.sigs.k8s.io/docs/start/[minikube: get started^]
+* https://quarkus-seminar.github.io/2024-lab-minikube/[Lab: minikube^] — installation,
+  start and dashboard step by step
+* Module `compose-basics` — the description for one machine
+* Module `docker-basics` — image and container

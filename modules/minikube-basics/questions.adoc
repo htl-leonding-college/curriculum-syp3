@@ -1,0 +1,124 @@
+= Container orchestration, first look — questions
+:topic-id: minikube-basics
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== What does an orchestrator do that Docker Compose does not?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Compose starts the containers of an application on one machine when somebody types a
+command. After that it does nothing more. If the machine fails, the application is
+gone.
+
+An orchestrator manages several machines as one cluster. It knows the target state, for
+example "three containers of this image", and compares it permanently with the actual
+state. If a container disappears or a machine fails, it starts a replacement, on
+another machine if necessary. It can also run more containers of the same image and
+distribute the requests among them.
+
+Points the answer must contain:
+
+* Compose: one machine, acts when a command is given
+* Orchestrator: several machines, compares target and actual state permanently
+* Replaces, distributes and scales containers
+* For a small application on one server, Compose is enough
+====
+
+== Kubernetes, minikube and `kubectl`: what is what, and when do you use it in the project?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Kubernetes is the orchestrator. minikube is a program that starts a small Kubernetes
+cluster on one's own computer. `kubectl` is the command-line tool with which one talks
+to a cluster, no matter which one.
+
+In the project, Compose comes first, for development. The pipeline then builds the image
+and pushes it to a registry. With minikube the team tries out whether the deployment
+works. After that, the same manifests go to a real cluster such as the LeoCloud.
+
+Points the answer must contain:
+
+* Kubernetes = orchestrator, minikube = local cluster, `kubectl` = tool
+* Order: develop with Compose, build the image in the pipeline, try out on minikube,
+  deploy to the real cluster
+* Same commands and manifests for minikube and the real cluster
+====
+
+== Explain cluster, node, pod and container
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+From the outside to the inside: the *cluster* is the group of machines that Kubernetes
+manages together. A *node* is one of these machines. A *pod* runs on a node and is the
+smallest unit Kubernetes starts. In the pod there is usually one *container*, the
+running instance of an image. Several containers in one pod share an address and are
+always started together; that is the exception.
+
+Points the answer must contain:
+
+* Cluster contains nodes, a node runs pods, a pod contains one or more containers
+* The pod is the smallest unit Kubernetes manages, not the container
+* Kubernetes chooses the node
+* minikube: a cluster with a single node
+====
+
+== How do you find out which cluster `kubectl` talks to, and why does it matter?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+`kubectl config current-context` prints the name of the current context. A context
+stands for a cluster and the login used for it. `kubectl config use-context minikube`
+switches.
+
+It matters because every command goes to this cluster. Whoever works with minikube and
+with the LeoCloud and forgets to switch, deletes in the wrong place — and the command
+looks exactly the same.
+
+Points the answer must contain:
+
+* `kubectl config current-context`, switch with `use-context`
+* The same command acts on different clusters
+* Check it before commands that change or delete something
+====
+
+== You delete a pod and a moment later there is a new one. Why?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+The pod belongs to a deployment, and the deployment contains the target state "one
+pod of this image". By deleting the pod you changed only the actual state. Kubernetes
+notices the difference and starts a new pod. It has another name, and what the old
+one had stored inside itself is lost.
+
+To remove the application, you delete the deployment, that is, the target state.
+
+Points the answer must contain:
+
+* Target state in the deployment, actual state = running pods
+* Kubernetes removes the difference by starting a *new* pod
+* Data inside the old pod is lost
+* To stop it for good: delete the deployment
+====

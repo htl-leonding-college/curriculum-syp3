@@ -1,0 +1,253 @@
+= Reaching an application from outside
+:topic-id: minikube-services
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain why an application needs a Service although its pods have addresses
+* [[lo-2]] Write a Service manifest and connect it to the right pods
+* [[lo-3]] Tell `port`, `targetPort` and `nodePort` apart
+* [[lo-4]] Choose the right way to reach an application: from inside, for a quick
+  look, and from outside
+* [[lo-5]] Find out why a Service does not answer
+
+== Pods come and go
+
+After the last lesson several pods are running, and nobody can reach them. Every pod
+has an address, but you cannot use it:
+
+* A new pod gets a *new* address. After every update and every crash the old one is
+  wrong.
+* With four pods, which of the four addresses should the others use?
+
+What is needed is one fixed name in front of the changing pods. That is a *Service*:
+
+[plantuml,k8s-service-pods,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "another pod" as O
+rectangle "**Service** whoami\nfixed name, port 8080\nselector app: whoami" as S #E3ECF8
+rectangle "**pod**, port 80\nlabel app: whoami" as P1 #E4F0E4
+rectangle "**pod**, port 80\nlabel app: whoami " as P2 #E4F0E4
+rectangle "**pod**, port 80\nlabel app: other" as P3 #F0F2F5
+
+O --> S : "whoami:8080"
+S --> P1
+S --> P2
+S .[hidden]. P3
+@enduml
+----
+
+The Service does not know the names of the pods. It sends requests to every running pod
+that carries the label — to a new one as well, without anybody telling it.
+
+.Again one word, two meanings
+NOTE: In general, a _service_ is a part of an application that runs on its own and
+offers something to others. In Compose it is the entry under `services:`, container and
+name in one. In Kubernetes these are two objects: the `Deployment` runs the pods, the
+`Service` gives them a name.
+
+== The manifest
+
+[source,yaml]
+.k8s/whoami-service.yaml
+----
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami            # <1>
+spec:
+  type: NodePort          # <2>
+  selector:
+    app: whoami           # <3>
+  ports:
+    - port: 8080          # <4>
+      targetPort: 80      # <5>
+----
+<1> the name under which the others reach the application
+<2> also reachable from outside the cluster; without this line only from inside
+<3> all pods with this label — the one from the `template` of the Deployment
+<4> the port of the Service
+<5> the port on which the program in the container listens
+
+----
+$ kubectl apply -f k8s/whoami-service.yaml
+service/whoami created
+
+$ kubectl get service whoami
+NAME     TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+whoami   NodePort   10.43.72.102   <none>        8080:30601/TCP   2s
+----
+
+[cols="1,1,3",options="header"]
+|===
+|Port |Here |Who uses it
+
+|`targetPort`
+|80
+|the Service, to reach the program in the pod
+
+|`port`
+|8080
+|other pods: `+http://whoami:8080+`
+
+|`nodePort`
+|30601
+|you, from outside, at the address of the node. Kubernetes chooses a number between
+ 30000 and 32767
+|===
+
+== Three ways to the application
+
+*From inside* — the normal case between parts of an application. The name of the
+Service is the address, as in Compose:
+
+[source,bash]
+----
+kubectl run probe --image=busybox:1.37 --restart=Never --command -- sleep 3600
+kubectl exec probe -- wget -qO- http://whoami:8080
+----
+
+Repeat the second command a few times. The line `Hostname` changes: the Service
+distributes the requests among the pods.
+
+*For a quick look* — a tunnel from your laptop, open as long as the command runs:
+
+[source,bash]
+----
+kubectl port-forward service/whoami 8085:8080     # then http://localhost:8085
+----
+
+It works with every cluster and publishes nothing. But it picks *one* pod and stays with
+it. You see no distribution, and if this pod disappears, the tunnel breaks:
+`error: lost connection to pod`. It is a tool for developers, not for users.
+
+*From outside* — with `type: NodePort`. minikube finds the address for you and opens the
+browser:
+
+[source,bash]
+----
+minikube service whoami
+minikube service whoami --url      # only print the address
+----
+
+With Docker on macOS and Windows, minikube has to open a tunnel for this. Leave the
+terminal open.
+
+On a real cluster, users do not type port numbers. There an _Ingress_ stands in front of
+the Services and distributes by host name and path. That is a topic of the 4th year.
+
+== Where does it get stuck?
+
+Between the browser and the program there are several links. Ask the Service first:
+
+----
+$ kubectl describe service whoami | grep -E 'Selector|TargetPort|Endpoints'
+Selector:                 app=whoami
+TargetPort:               80/TCP
+Endpoints:                10.42.0.7:80,10.42.0.4:80,10.42.0.5:80 + 1 more...
+----
+
+The *endpoints* are the pods the Service has found. This one line separates most of the
+mistakes:
+
+[cols="2,2,3",options="header"]
+|===
+|What you see |Endpoints |Cause
+
+|`bad address 'whomi:8080'`
+|—
+|the *name* is wrong; there is no such Service
+
+|`Connection refused`
+|*none*, the line is empty
+|the *selector* matches no pod, or no pod is running: compare with
+ `kubectl get pods --show-labels`
+
+|`Connection refused`
+|present, with the wrong port
+|`targetPort` is not the port on which the program listens
+
+|no answer until the time runs out
+|present
+|the wrong *port* of the Service: here 8080, not 80
+|===
+
+The message is the same in the second and third case. Only the endpoints tell you which
+one it is.
+
+== Decisions
+
+* Every application that others talk to has a Service. Nobody writes down the address of
+  a pod.
+* Deployment and Service have the same name, and so has the label `app`.
+* A Service that only other pods need gets no `type`. It is then reachable only from
+  inside. A database never gets a `NodePort`.
+* `port-forward` for a look, `minikube service` for a demonstration on your own laptop.
+
+== Pitfalls
+
+* Label and selector differ by one letter. Kubernetes reports *no* error; the Service
+  simply finds nobody.
+* Swapping `port` and `targetPort`. `targetPort` belongs to the container.
+* Judging the distribution of requests with `port-forward`.
+* Closing the terminal with the tunnel and looking for the mistake in the manifest.
+* Using `localhost` between two pods. As in Compose, that is the pod itself.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|English |Deutsch
+
+|service
+|Dienst
+
+|selector
+|Auswahlkriterium, Selektor
+
+|endpoint
+|Endpunkt
+
+|load balancing
+|Lastverteilung
+
+|port forwarding
+|Portweiterleitung
+
+|reachable from outside
+|von außen erreichbar
+|===
+
+The binding definition of _service_ is in the {glossary}[list of definitions^].
+
+== Further reading
+
+* https://kubernetes.io/docs/concepts/services-networking/service/[Kubernetes
+  documentation: Service^]
+* https://minikube.sigs.k8s.io/docs/handbook/accessing/[minikube handbook: accessing
+  apps^]
+* https://quarkus-seminar.github.io/2024-lab-minikube/[Lab: minikube^] — an application
+  of your own, reached with `port-forward`
+* Module `minikube-deploy` — the Deployment used here
+* Module `compose-networks-dependencies` — names instead of addresses in Compose

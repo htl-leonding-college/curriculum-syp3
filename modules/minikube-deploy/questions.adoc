@@ -1,0 +1,145 @@
+= Running an application on the orchestrator — questions
+:topic-id: minikube-deploy
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Explain the parts of this manifest
+
+covers: lo-1
+
+[source,yaml]
+----
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whoami
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: whoami
+  template:
+    metadata:
+      labels:
+        app: whoami
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.10
+----
+
+.Answer
+[%collapsible]
+====
+`kind` says what is described, here a Deployment, and `name` how it is called.
+`replicas: 2` is the number of pods that shall run. `template` is the pattern for each
+of these pods: which container with which image. Each pod is given the label
+`app: whoami`, and through the `selector` the Deployment finds the pods that belong to
+it. That is why both have to be the same.
+
+Points the answer must contain:
+
+* `kind` and `name`
+* `replicas` = target number of pods
+* `template` = pattern for a pod, with image and version
+* `selector` and label have to match
+====
+
+== What does `kubectl apply` do, and why may you run it several times?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+`apply` hands over the described target state to the cluster. Kubernetes compares it
+with what exists and changes only the difference: `created` the first time,
+`configured` after a change, `unchanged` if nothing is different.
+
+Because the file describes a state and not steps, repeating it does no harm. A
+pipeline can therefore run it after every commit. `kubectl rollout status` then shows
+whether the pods are really running.
+
+Points the answer must contain:
+
+* Target state instead of steps (declarative)
+* Only differences are changed; repeating is harmless
+* Success of `apply` does not mean that the pods run — check the status
+====
+
+== You scaled with a command to one pod. The next day there are four again. Why?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+`kubectl scale` changed the number only in the cluster. The manifest in the repository
+still said four. Somebody, or the pipeline, applied the file, and the cluster
+established the state described there.
+
+The number therefore belongs in the file. There the whole team can see it, the history
+shows who changed it and when, and the next `apply` confirms it instead of undoing it.
+
+Points the answer must contain:
+
+* Command changes the cluster, not the file
+* `apply` establishes the state of the file again
+* Committed file = one source for everyone, with a history
+* Scaling only makes sense for applications that keep no data in the pod
+====
+
+== `ImagePullBackOff` and `CrashLoopBackOff`: what is the difference, and how do you proceed?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+With `ImagePullBackOff` the node cannot fetch the image. The program has never
+started, so there is no log. The cause is in the events of `kubectl describe pod`: the
+name or the version is wrong, the package is private, or the image exists only on the
+laptop.
+
+With `CrashLoopBackOff` the image is there and the program starts, but it ends again
+and again. Here `kubectl logs` helps, because the program usually says itself what it
+lacks: a setting, or a database it cannot reach.
+
+Points the answer must contain:
+
+* First `get pods`, then `describe` or `logs`
+* Image problem: not started, no log, look at the events
+* Crash: started and ended, look at the log
+* _BackOff_ = growing pause before the next attempt
+====
+
+== Your image runs with `docker run`, but the cluster does not find it. What is the cause?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+The image is stored in Docker on the laptop. In the cluster, the node fetches the
+images, and it has a store of its own. If the name contains no registry, it looks on
+Docker Hub and finds nothing.
+
+The normal way is a registry: the pipeline builds the image, pushes it to `ghcr.io`,
+and the manifest contains the full name with a version. For a quick try on minikube,
+`minikube image load` copies the image into the cluster. That does not help with a real
+cluster.
+
+Points the answer must contain:
+
+* The node pulls the image, not the laptop
+* Full name with registry and version in the manifest
+* Package public, or the cluster needs a login
+* `minikube image load` only for trying out locally
+====

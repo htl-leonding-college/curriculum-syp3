@@ -1,0 +1,281 @@
+= Running an application on the orchestrator
+:topic-id: minikube-deploy
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Read a Deployment manifest and say what each part is for
+* [[lo-2]] Bring an application onto the cluster with `kubectl apply` and check the
+  result
+* [[lo-3]] Scale an application, and say why the number belongs in the file
+* [[lo-4]] Find out with three commands why a pod does not run
+* [[lo-5]] Explain how an image gets from your laptop into the cluster
+
+== From a command to a file
+
+In the last lesson a command created the application. It works, and the knowledge is
+again in somebody's shell history. The same step as from `docker run` to Compose leads
+to a file, the *manifest* (Manifest):
+
+[source,yaml]
+.k8s/whoami.yaml
+----
+apiVersion: apps/v1
+kind: Deployment                        # <1>
+metadata:
+  name: whoami                          # <2>
+spec:
+  replicas: 2                           # <3>
+  selector:
+    matchLabels:
+      app: whoami                       # <4>
+  template:                             # <5>
+    metadata:
+      labels:
+        app: whoami                     # <4>
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.10   # <6>
+          ports:
+            - containerPort: 80
+----
+<1> what kind of object this is
+<2> the name under which you address it
+<3> how many pods shall run
+<4> the *label* (Etikett) by which the Deployment recognises its pods; both places have
+    to match
+<5> from here on: the template for every single pod
+<6> the image, with its version — the same rule as always
+
+Nobody types this from memory. `kubectl` writes the skeleton, and you delete what you
+do not need:
+
+[source,bash]
+----
+kubectl create deployment whoami --image=traefik/whoami:v1.10 \
+  --replicas=2 --port=80 --dry-run=client -o yaml > k8s/whoami.yaml
+----
+
+.One word, two meanings
+NOTE: In the project, _deployment_ is an *activity*: bringing a version into an
+environment and starting it there. In Kubernetes, a `Deployment` is an *object*: the
+description of which pods shall run. In this lesson, the object is written with a
+capital letter.
+
+== Apply and check
+
+[source,bash]
+----
+kubectl apply -f k8s/whoami.yaml
+kubectl rollout status deployment/whoami    # waits until all pods are running
+kubectl get deployment,pods
+----
+
+----
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/whoami   2/2     2            2           1s
+
+NAME                          READY   STATUS    RESTARTS   AGE
+pod/whoami-55675549d6-58f9s   1/1     Running   0          1s
+pod/whoami-55675549d6-qgcfc   1/1     Running   0          1s
+----
+
+`apply` means "make it so". Applied a second time without a change, it answers
+`unchanged` and does nothing. That is why a pipeline may run it as often as it likes.
+
+[plantuml,k8s-deployment-pods,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "k8s/whoami.yaml\nreplicas: 2" as F #FAF0D9
+rectangle "cluster" as C #F0F2F5 {
+  rectangle "**Deployment**\nwhoami" as D #E3ECF8
+  rectangle "**pod**\nlabel app: whoami" as P1 #E4F0E4
+  rectangle "**pod**\nlabel app: whoami " as P2 #E4F0E4
+}
+rectangle "registry\ntraefik/whoami:v1.10" as R #F7E1E1
+
+F --> D : "kubectl apply"
+D --> P1 : "keeps running"
+D --> P2
+C ..> R : "the node pulls\nthe image"
+@enduml
+----
+
+== Scaling
+
+More load, more pods. Change `replicas` in the file to `4` and apply it again:
+
+----
+$ kubectl apply -f k8s/whoami.yaml
+deployment.apps/whoami configured
+----
+
+A few seconds later four pods are running. The two old ones stayed, two were added.
+
+There is also a command for it, `kubectl scale deployment/whoami --replicas=1`. It
+works at once — until the next `apply`. Then the cluster does what the file says, and
+there are four pods again. What is only typed is lost; what is in the file stays.
+`kubectl diff -f k8s/whoami.yaml` shows the difference before you apply.
+
+WARNING: Scaling works for applications that keep nothing in the pod. Four pods of a
+PostgreSQL image are not one fast database but four separate ones. Databases on a
+cluster are a topic of the 4th year.
+
+== Where does the image come from?
+
+In the cluster, the *node* pulls the image, not your laptop. It does not see the images
+that `docker image ls` shows you. There are two ways:
+
+[cols="1,2,2",options="header"]
+|===
+| |Registry |Load directly
+
+|How
+|the pipeline pushes to `ghcr.io`, the manifest names
+ `ghcr.io/<organisation>/<app>:0.3.0`
+|`minikube image load my-app:0.1.0`
+
+|For
+|the normal case, and the only way for a real cluster
+|a quick try on your own laptop
+
+|Beware
+|the package has to be public, otherwise the cluster needs a login
+|use a version, not `latest`; with `latest`, Kubernetes always asks the registry
+|===
+
+== When a pod does not run
+
+Change the version to one that does not exist, `v9.99`, and apply:
+
+----
+$ kubectl get pods
+NAME                      READY   STATUS             RESTARTS   AGE
+whoami-55675549d6-g2drg   1/1     Running            0          26s
+whoami-55675549d6-qgcfc   1/1     Running            0          34s
+whoami-55675549d6-ql8rw   1/1     Running            0          26s
+whoami-6bf6f4c8c5-rgdvl   0/1     ImagePullBackOff   0          25s
+whoami-6bf6f4c8c5-wcsh2   0/1     ImagePullBackOff   0          25s
+----
+
+Notice what did *not* happen: the application is still available. Kubernetes keeps most
+of the old pods until the new ones are running. `kubectl rollout undo deployment/whoami`
+goes back; then correct the file too.
+
+Always ask in the same order — *what* is wrong, *why*, and what does the program itself
+say:
+
+[source,bash]
+----
+kubectl get pods                    # what: the status
+kubectl describe pod <name>         # why: the events at the end
+kubectl logs <name>                 # what the program itself wrote
+----
+
+[cols="2,3,3",options="header"]
+|===
+|Status |What it means |Where to look
+
+|`ErrImagePull`, `ImagePullBackOff`
+|the image could not be fetched: wrong name or version, private package, or it exists
+ only on your laptop
+|`describe`, line `Failed to pull image`
+
+|`CrashLoopBackOff`
+|the image is there, the program starts and ends again and again
+|`logs`: usually a missing setting or an unreachable database
+
+|`Pending`
+|no node has room for the pod
+|`describe`, line `FailedScheduling`
+
+|`Running`, but no answer
+|the program is running; the way to it is wrong
+|next lesson
+|===
+
+_BackOff_ means that Kubernetes waits a little longer before each new attempt.
+
+== Decisions
+
+* Manifests are in the directory `k8s/` of the repository and are committed.
+* We change the file and apply it. `create`, `scale` and `edit` are for trying out.
+* Images have a version, never `latest`.
+* We scale only what keeps no data in the pod.
+* Passwords do not belong in a manifest. How Kubernetes handles them is part of the 4th
+  year; until then we deploy nothing to a cluster that needs a real password.
+
+== Pitfalls
+
+* The label in `selector` and the one in `template` differ:
+  `selector does not match template labels`.
+* Indentation. `replicas` belongs under `spec`, not under `metadata`.
+* Changing something with a command and forgetting the file. The next `apply` undoes it.
+* Reading only `get pods` and guessing. The reason is in `describe`.
+* Looking for the mistake in the cluster although the image does not even start with
+  `docker run`. Try that first.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|English |Deutsch
+
+|manifest
+|Manifest, Beschreibungsdatei
+
+|deployment
+|Deployment, Bereitstellung
+
+|scaling
+|Skalierung
+
+|replica
+|Replik, gleichartige Instanz
+
+|label
+|Etikett, Label
+
+|to apply
+|anwenden
+
+|to roll back
+|zurücksetzen
+|===
+
+The binding definitions of _deployment_ (the activity), _pod_ and _scaling_ are in the
+{glossary}[list of definitions^].
+
+== Further reading
+
+* https://kubernetes.io/docs/concepts/workloads/controllers/deployment/[Kubernetes
+  documentation: Deployments^]
+* https://kubernetes.io/docs/concepts/containers/images/[Kubernetes documentation:
+  images^]
+* https://kubernetes.io/docs/reference/kubectl/quick-reference/[kubectl quick
+  reference^]
+* https://quarkus-seminar.github.io/2024-lab-minikube/[Lab: minikube^] — the whole way
+  from the source code to the cluster
+* Module `docker-images` — building and publishing the image
+* Module `minikube-basics` — cluster, node and pod

@@ -1,0 +1,104 @@
+= Container orchestration, first look — exercises
+:topic-id: minikube-basics
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Start your cluster
+
+kind: drill
+
+. Start Docker, then `minikube start`.
+. Which context is `kubectl` using? How many nodes does the cluster have, and what is
+  their status?
+. Run `docker ps`. What do you find there?
+. Run `minikube stop`, then `kubectl get nodes`. Read the message. Start the cluster
+  again.
+
+.Solution
+[%collapsible]
+====
+. The first start takes a few minutes, later ones are faster.
+. `kubectl config current-context` prints `minikube`. `kubectl get nodes` shows one
+  node called `minikube` with the status `Ready`.
+. With the Docker driver, a container called `minikube`. The "machine" of your cluster
+  is a container, and the pods run inside it. `docker ps` therefore does not show them.
+. `kubectl` cannot reach the cluster. The message names an address and says that the
+  connection was refused. The tool is fine; nobody is answering.
+
+If `kubectl get nodes` shows several nodes or an unknown name, you are talking to
+another cluster. Switch with `kubectl config use-context minikube`.
+====
+
+== Try to get rid of a pod
+
+kind: drill
+
+. Create the deployment `hello` with the image `traefik/whoami:v1.10`.
+. Open a second terminal with `kubectl get pods --watch`.
+. Delete the pod. What does the second terminal show? Compare the names.
+. Delete it again. Does anything change?
+. Remove the application so that it stays away.
+
+Explain to a partner, with the words _target state_ and _actual state_, what happened in
+step 3.
+
+.Solution
+[%collapsible]
+====
+The second terminal shows the old pod as `Terminating` and, at almost the same moment,
+a new one as `Pending`, `ContainerCreating` and `Running`. The last part of the name is
+different: it is another pod.
+
+You changed the *actual* state. The *target* state "one pod of this image" still
+existed, so the difference was removed, as often as you like.
+
+Only `kubectl delete deployment hello` changes the target state. After that no pod
+belongs to it, and the last one disappears.
+====
+
+== Compose or an orchestrator?
+
+kind: drill
+
+Decide for each case, and give one reason.
+
+. Four people develop an application with a database and want the same environment on
+  every laptop.
+. A web shop has ten times the usual number of visitors in the weeks before Christmas
+  and may not be down during that time.
+. A club runs one small application for 30 members on one rented server.
+. Before they deploy to the LeoCloud, a team wants to find out whether their manifests
+  work.
+
+.Solution
+[%collapsible]
+====
+. *Compose.* One machine per person, one file in the repository.
+. *An orchestrator.* More containers when needed, distributed over several machines, and
+  replaced when one fails.
+. *Compose.* An orchestrator needs knowledge and machines, and solves a problem the
+  club does not have. If the server is down for an hour, nobody is harmed.
+. *minikube.* It understands the same manifests, and a mistake harms nobody.
+
+The deciding questions are: how many machines, and what does a failure cost? The size
+of the source code does not matter.
+====
+
+== Where does your project stand?
+
+kind: project
+
+. Draw the path of your application from a commit to its users. Write the tool at every
+  arrow. Mark what already exists and what is still missing.
+. Every team member starts minikube on their own computer. Record problems and their
+  solutions in the documentation of the project.
+. Write one sentence in the documentation: where will the application run at the end of
+  the project, and why there?

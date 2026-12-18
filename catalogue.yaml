@@ -286,7 +286,7 @@ entries:
   - id: orchestration
     area: operation
     title: {en: Container orchestration, de: Container-Orchestrierung}
-    terms: [orchestration, declarative-description]
+    terms: [orchestration, declarative-description, cluster, pod, scaling]
     topics: [minikube-basics, minikube-deploy, minikube-services]
     years:
       jg3:

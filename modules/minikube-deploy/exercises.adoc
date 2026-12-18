@@ -1,0 +1,102 @@
+= Running an application on the orchestrator — exercises
+:topic-id: minikube-deploy
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+Before you start: `kubectl config current-context` has to print `minikube`.
+
+== Deploy, change, deploy again
+
+kind: drill
+
+. Let `kubectl create deployment … --dry-run=client -o yaml` write the manifest for
+  `traefik/whoami:v1.10` with two replicas into `k8s/whoami.yaml`. Compare it with the
+  one from the lesson. What can be deleted?
+. Apply it and wait with `kubectl rollout status`.
+. Apply it again without a change. What is the answer?
+. Set `replicas` to `4`. Look at the difference with `kubectl diff`, then apply.
+
+.Solution
+[%collapsible]
+====
+. `creationTimestamp: null`, `strategy: {}`, `resources: {}`, `status: {}` and the
+  labels of the Deployment itself are empty or not needed. The rest is the manifest
+  from the lesson.
+. `deployment "whoami" successfully rolled out`
+. `unchanged`. Target and actual state are the same, so there is nothing to do.
+. `diff` shows `-  replicas: 2` and `+  replicas: 4`. After `apply` the answer is
+  `configured`, and two pods are added. The old ones keep running.
+====
+
+== The command against the file
+
+kind: drill
+
+. With four pods running, type `kubectl scale deployment/whoami --replicas=1`. How many
+  pods are left?
+. A colleague applies the unchanged file from the repository. How many are there now?
+. Which of the two numbers is right? Write down a rule for your team.
+
+.Solution
+[%collapsible]
+====
+. One. The other three are terminated within seconds.
+. Four. The file says four, and `apply` establishes what the file says.
+. The one in the file, because it is the only one that the others can see and that
+  appears in the history. A rule could be: "We change the manifest and apply it.
+  Commands that change the cluster directly are allowed only on our own minikube."
+====
+
+== Three pods that do not run
+
+kind: drill
+
+Create each deployment, wait half a minute, and find the cause with `get`, `describe`
+and `logs`. Write down the status and the line that told you the cause.
+
+[source,bash]
+----
+kubectl create deployment a --image=traefik/whoami:v9.99
+kubectl create deployment b --image=my-app:0.1.0
+kubectl create deployment c --image=busybox:1.37 -- \
+  sh -c 'echo "no database address set" >&2; exit 1'
+----
+
+Clean up with `kubectl delete deployment a b c`.
+
+.Solution
+[%collapsible]
+====
+*a:* `ErrImagePull`, later `ImagePullBackOff`. `describe` says `Failed to pull image
+"traefik/whoami:v9.99"` and `not found`: this version does not exist.
+
+*b:* the same status, another cause: `pull access denied, repository does not exist or
+may require authorization`. The name has no registry in front, so the node looks on
+Docker Hub. An image that exists only on your laptop has to be pushed, or loaded with
+`minikube image load`.
+
+*c:* `CrashLoopBackOff`. The image was fetched and the program started, but it ends at
+once. `describe` only says that the container is started again and again. The reason is
+in `kubectl logs deployment/c`: `no database address set`.
+
+The status says where to look next: for image problems `describe`, for crashes `logs`.
+====
+
+== Bring your own application onto the cluster
+
+kind: project
+
+. Take an image of your project that the pipeline has pushed to `ghcr.io`. Is the
+  package public? Choose a part that needs neither a password nor a database, for
+  example the web client or the documentation.
+. Write `k8s/<app>.yaml` with two replicas and apply it on minikube.
+. If it does not run: record status, cause and solution in the issue.
+. Commit the manifest. Somebody else from the team applies it on their computer.

@@ -1,0 +1,124 @@
+= Reaching an application from outside — questions
+:topic-id: minikube-services
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Every pod has an address. Why do you need a Service?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Pods are replaced: after a crash, after an update, when scaling. Every new pod gets a
+new address, so a noted address soon becomes wrong. And if several pods of the same
+application are running, a caller would have to choose one.
+
+A Service has a fixed name and a fixed address. It forwards each request to one of the
+running pods and distributes the load. New pods are included automatically.
+
+Points the answer must contain:
+
+* Pod addresses change
+* Service = fixed name in front of changing pods
+* Distributes requests among several pods
+====
+
+== How does a Service know which pods belong to it?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+By labels. In the `template` of the Deployment each pod is given a label, for example
+`app: whoami`. The Service contains a `selector` with the same label. Every running pod
+that carries it becomes an endpoint of the Service.
+
+The Service does not refer to the Deployment. If the label and the selector differ,
+there is no error message; the Service just has no endpoints.
+
+Points the answer must contain:
+
+* Label on the pod, selector in the Service
+* Set in the `template` of the Deployment
+* No match = no endpoints, and no error message
+====
+
+== Explain `port`, `targetPort` and `nodePort`
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+`targetPort` is the port on which the program in the container listens. `port` is the
+port of the Service; other pods use it together with the name. `nodePort` is opened on
+the node, so that the application can be reached from outside the cluster. It exists
+only with `type: NodePort` and lies between 30000 and 32767.
+
+A request from outside passes through all three: `nodePort`, `port`, `targetPort`.
+
+Points the answer must contain:
+
+* `targetPort` = container
+* `port` = Service, inside the cluster
+* `nodePort` = node, from outside
+====
+
+== When do you use `port-forward`, and when a `NodePort`?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+`kubectl port-forward` opens a tunnel from one's own computer to one pod, for as long as
+the command runs. It is right for a quick look or for debugging, and nothing is
+published. It is not suitable for users: it ends with the terminal and with the pod, and
+it does not distribute requests.
+
+A `NodePort` makes the Service reachable from outside permanently. On minikube,
+`minikube service <name>` opens it. Between two pods one needs neither of them; the name
+of the Service is enough.
+
+On a real cluster an Ingress is used for users, because nobody wants to type port
+numbers.
+
+Points the answer must contain:
+
+* `port-forward`: temporary, one pod, for developers
+* `NodePort`: permanent, from outside, through the Service
+* Inside the cluster: name of the Service
+====
+
+== The Service answers `Connection refused`. How do you proceed?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+First `kubectl describe service`, and there the line `Endpoints`.
+
+If there are none, the Service has not found a pod. Either no pod is running, which
+`kubectl get pods` shows, or the selector does not match the labels, which
+`kubectl get pods --show-labels` shows.
+
+If endpoints are present, the pods have been found. Then `targetPort` is probably wrong:
+the number after the colon has to be the port on which the program listens.
+
+Points the answer must contain:
+
+* Look at the endpoints first
+* None: no pods running, or label and selector differ
+* Present: check `targetPort`
+* A wrong name would give a different message (`bad address`)
+====

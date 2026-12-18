@@ -719,6 +719,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-networks-dependencies]
+    status: ready
 
   - id: minikube-deploy
     title: Running an application on the orchestrator
@@ -730,6 +731,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [minikube-basics]
+    status: ready
 
   - id: minikube-services
     title: Reaching an application from outside
@@ -741,6 +743,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [minikube-deploy]
+    status: ready
 
 # ============================================================================
 # Verschoben in einen späteren Jahrgang — kein Unterricht, kein Budget.
