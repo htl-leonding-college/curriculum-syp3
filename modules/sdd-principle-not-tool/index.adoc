@@ -1,0 +1,262 @@
+= The principle is the subject, not the tool
+:topic-id: sdd-principle-not-tool
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Name the five steps of spec-driven development without naming a tool
+* [[lo-2]] Assign the files and commands of openspec to these steps
+* [[lo-3]] Find the same steps in an unfamiliar tool and say which one it leaves to
+  the team
+* [[lo-4]] Explain how a team continues when its tool disappears
+* [[lo-5]] Say what waterfall and Scrum do with the same steps
+
+== What stays when the tool goes
+
+In the last lessons you worked with openspec: folders, commands, an archive. Some of
+that will be gone in a few years. Commands were renamed even while this course was
+being written.
+
+A *tool* (Werkzeug) is how something is done today. A *principle* (Prinzip) is why it
+is done. Whoever has learned only the commands starts from zero with the next tool.
+Whoever has understood the principle looks for five things and finds them in an hour.
+
+== Five steps without a tool
+
+[cols="1,3,3",options="header"]
+|===
+|Step |What is done |What goes wrong without it
+
+|*1. Write down the target state*
+|what the system must do now, in sentences that can be checked
+|everybody has a different system in mind
+
+|*2. Describe the change as a difference*
+|only what is added, altered or removed, and why
+|nobody can say what is new, so nobody can review it
+
+|*3. Check before building*
+|somebody reads the change while it is still only text
+|the misunderstanding is found in the finished code
+
+|*4. Verify against scenarios*
+|the finished software is compared with the sentences from step 2
+|"it works" means "it did not crash when I tried it"
+
+|*5. Close, and update the target state*
+|the difference becomes part of the target state
+|after three changes the description is out of date
+|===
+
+After step 5 comes step 2 of the next change. The target state is written once and
+then only updated.
+
+[plantuml,sdd-five-steps,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+rectangle "**1** target state\nwritten down" as T #E4F0E4
+rectangle "**2** change as\na difference" as D #FAF0D9
+rectangle "**3** check\nbefore building" as C #E3ECF8
+rectangle "build" as B #F0F2F5
+rectangle "**4** verify against\nscenarios" as V #E3ECF8
+rectangle "**5** close and\nupdate" as U #FAF0D9
+T --> D
+D --> C
+C --> B
+B --> V
+V --> U
+U --> T : "next change"
+@enduml
+----
+
+== Three tools, the same five rows
+
+Besides openspec, the table shows *Spec Kit*, an open-source tool from GitHub, and a
+solution without any special tool: Markdown files, git and pull requests.
+
+[cols="1,2,2,2",options="header"]
+|===
+|Step |openspec |Spec Kit |Markdown and git
+
+|1. target state
+|`openspec/specs/`, one file per capability
+|`specs/<feature>/spec.md`, one per feature; in addition a _constitution_ with rules for
+ the whole project
+|`docs/specs/*.md`
+
+|2. change
+|`openspec/changes/<id>/` with ADDED, MODIFIED, REMOVED
+|a new feature directory, or an edited `spec.md`
+|a branch; the difference is the `diff`
+
+|3. check
+|read `proposal.md` and the specs, `openspec validate`
+|read `spec.md` and `plan.md`, `/speckit-analyze`
+|review in the pull request, before the code is written
+
+|4. verify
+|scenarios: WHEN … THEN
+|acceptance scenarios: Given … When … Then; `/speckit-converge` looks for gaps
+|scenarios in the file, tests next to it
+
+|5. close
+|`/openspec-archive-change` folds the difference into `specs/`
+|*left to the team*
+|merge; the history is the archive
+|===
+
+NOTE: As of December 2026 (openspec 2.4, Spec Kit 1.5). The commands in this table will
+change. The first column will not.
+
+Read the table by rows, not by columns. Each row is one step, and each cell is an answer
+to the same question.
+
+== The row in which they differ
+
+Steps 1 to 4 look alike. The interesting row is the last one. openspec has an opinion:
+archiving updates the target state, and afterwards `specs/` describes the whole system.
+Spec Kit deliberately has none. Its documentation describes several ways of dealing with
+a finished specification, and the team has to choose, for example:
+
+* *keep it up to date* — the specification stays the contract and is changed first
+* *leave it as it is* — every change gets a new directory, the old ones are a history
+
+With the second way there is no single place that says what is true today. Somebody has
+to read ten directories to find out. That can be a sensible choice, but it has to *be* a
+choice. A team that does not notice the open row has no target state after half a year.
+
+This is what the five steps are good for: they show what a tool does *not* do.
+
+== When a new tool arrives
+
+Five questions, one per step. They can be answered from the documentation and a first
+try:
+
+. Where is it written what the system must do now?
+. Where do I see what one change alters?
+. At which point does a person read and agree *before* anything is built?
+. What is the result compared with?
+. Who updates the description at the end — the tool, or we?
+
+If the tool has no answer to one of them, the team needs a rule of its own. If it has no
+answer to three of them, it is a tool for something else.
+
+What the tool does better or faster comes only after that. A step that nobody performs is
+not replaced by a beautiful command.
+
+== Waterfall and Scrum fill the same rows
+
+The steps are older than any AI agent. The process models of the next two lessons contain
+them too. What differs is how often they are repeated:
+
+[cols="2,2,2,2",options="header"]
+|===
+|Step |Waterfall |Scrum |Spec-driven
+
+|target state
+|functional specification (Pflichtenheft)
+|product backlog and finished increment
+|`specs/`
+
+|change
+|change request
+|backlog item
+|change with a difference
+
+|check
+|approval of the document
+|sprint planning
+|review of the proposal
+
+|verify
+|test phase, acceptance
+|acceptance criteria, sprint review
+|scenarios
+
+|close
+|handover
+|done at the end of the sprint
+|archive
+
+|*one round takes*
+|*months*
+|*weeks*
+|*minutes*
+|===
+
+Keep this table. In lessons 19 and 20 you can check whether it is right.
+
+== Decisions
+
+* In this course we use openspec. It answers all five questions by itself.
+* The steps have to be understood; commands can be looked up.
+* Whoever proposes another tool first fills in the table for it — all five rows, in
+  writing.
+* The specifications are plain text in the repository. They stay readable without the
+  tool that produced them.
+
+== Pitfalls
+
+* Answering "How does spec-driven development work?" with a list of commands.
+* Taking a tool for a process. The commands also run when nobody reads the proposal.
+* Skipping step 3 because the agent is fast. Then it builds the wrong thing fast.
+* Changing the tool in the middle of the project because the new one looks better. The
+  old changes have to be taken along, and the problem is usually in a step that nobody
+  performs.
+* Comparing tools by the number of commands instead of by the five rows.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Prinzip, Werkzeug
+|principle, tool
+
+|spezifikationsgetriebene Entwicklung
+|spec-driven development
+
+|Zielzustand, Sollzustand
+|target state
+
+|Änderung, Unterschied
+|change, difference (delta)
+
+|fortschreiben
+|to keep up to date
+
+|Vorgehensmodell
+|process model
+|===
+
+The binding definitions of _spec-driven development_ and _target state_ are in the
+{glossary}[list of definitions^].
+
+== Further reading
+
+* GitHub: Spec Kit, https://github.com/github/spec-kit, and how it deals with finished
+  specifications, https://github.github.io/spec-kit/how-to/persisting-specs.html
+* openspec, https://github.com/Fission-AI/OpenSpec
+* Module `sdd-change-lifecycle` — the steps with openspec in detail
+* Module `process-models-overview` — one pattern, three tempos
+* Modules `process-waterfall` and `process-scrum` — the next two lessons

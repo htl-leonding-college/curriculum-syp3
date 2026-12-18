@@ -183,6 +183,39 @@ terms:
         anbietet, aber nicht, wie er innen arbeitet.
     source: own
 
+  - id: spec-driven-development
+    status: planned
+    en:
+      term: spec-driven development
+      also: [SDD]
+      definition: >-
+        A way of working in which the intended behaviour is written down and checked
+        before it is built, and in which this description is kept up to date with every
+        change.
+    de:
+      term: spezifikationsgetriebene Entwicklung
+      also: [Spec-Driven Development]
+      definition: >-
+        Eine Arbeitsweise, bei der das gewünschte Verhalten vor dem Bauen
+        aufgeschrieben und geprüft wird und diese Beschreibung mit jeder Änderung
+        aktuell bleibt.
+    source: own
+
+  - id: target-state
+    status: planned
+    en:
+      term: target state
+      definition: >-
+        The description of what a system must do or what it must look like now; the
+        actual state is measured against it.
+    de:
+      term: Zielzustand
+      also: [Sollzustand, Sollstand]
+      definition: >-
+        Die Beschreibung dessen, was ein System jetzt leisten oder wie es jetzt
+        aussehen soll. Daran wird der Istzustand gemessen.
+    source: own
+
   - id: version-control
     status: ready
     en:

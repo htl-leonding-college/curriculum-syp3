@@ -1,0 +1,119 @@
+= The principle is the subject, not the tool — questions
+:topic-id: sdd-principle-not-tool
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Explain spec-driven development without naming a tool
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+It is written down what the system must do: the target state, in sentences that can be
+checked. Whoever wants to change something first describes the difference — what is added,
+altered or removed. Somebody checks this description before anything is built. After that
+the finished software is compared with the scenarios from the description. At the end the
+difference is taken over into the target state, so that it is up to date again.
+
+Points the answer must contain:
+
+* Target state in writing
+* Change as a difference
+* Check before building
+* Verify against scenarios
+* Close and update the target state
+====
+
+== Which part of openspec belongs to which step?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+The target state is in `openspec/specs/`. A change is a directory under
+`openspec/changes/` with a proposal and the differences to the specs. It is checked by
+reading the proposal and the specs before implementation, supported by `openspec
+validate`. It is verified against the scenarios with WHEN and THEN. It is closed by
+archiving, which folds the differences into `specs/`.
+
+Points the answer must contain:
+
+* `specs/` = target state, `changes/` = difference
+* Proposal and review before implementation
+* Scenarios as the yardstick
+* Archiving updates the target state
+====
+
+== A new tool for spec-driven development appears. How do you find out whether it suits your team?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+I look for the five steps: where is the target state, where do I see a single change, when
+does a person check it, what is the result compared with, and who updates the description
+at the end?
+
+If one of the steps is missing, we need a rule of our own for it. Spec Kit is an example:
+it leaves to the team what happens to a specification after a feature is finished. If
+nobody decides that, there is soon no valid description of the whole system.
+
+Points the answer must contain:
+
+* One question per step, not a comparison of commands
+* A missing step has to be covered by a rule of the team
+* An example of a step that a tool leaves open
+====
+
+== openspec disappears tomorrow. What do you lose, and how does the team go on?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+We lose the commands, the automatic check and the instructions for the agent. We keep the
+content, because target state and changes are Markdown files in the git repository.
+
+The steps can be done with git: a branch first changes only the specification, a pull
+request shows the difference, somebody approves it, then the code is written and tested
+against the scenarios, and with the merge the target state is up to date. What is missing
+is the tool that reminds us of the order. A rule or a checklist has to replace it.
+
+Points the answer must contain:
+
+* Content stays, because it is plain text in git
+* All five steps are possible with branch, pull request and merge
+* Discipline has to be replaced by a rule
+====
+
+== What do waterfall, Scrum and spec-driven development have in common, and what distinguishes them?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+All three describe what is to be built, check it, verify the result and close the round.
+In the waterfall model the description is the functional specification, in Scrum the
+product backlog, in spec-driven development the target state with its changes.
+
+They differ mainly in the length of a round: months, weeks or minutes. The shorter
+the round, the earlier a mistake is noticed and the cheaper it is.
+
+Points the answer must contain:
+
+* Same steps, different artefacts
+* Different tempo: months, weeks, minutes
+* Short rounds make mistakes cheaper
+====

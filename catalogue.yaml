@@ -122,7 +122,7 @@ entries:
   - id: spec-driven-development
     area: requirements
     title: {en: Spec-driven development, de: Spec-Driven Development}
-    terms: [specification]
+    terms: [specification, spec-driven-development, target-state]
     topics:
       - sdd-openspec-artifacts
       - sdd-change-lifecycle

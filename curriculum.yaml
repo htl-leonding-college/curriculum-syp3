@@ -298,6 +298,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [sdd-specs-replace-requirements]
+    status: ready
 
   - id: process-waterfall
     title: Waterfall and the V-model
