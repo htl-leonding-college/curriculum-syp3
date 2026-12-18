@@ -137,6 +137,52 @@ terms:
     source: own
 
   # ------------------------------------------------- Vorgehensmodelle und Auslieferung
+  - id: software-architecture
+    status: planned
+    en:
+      term: software architecture
+      also: [architecture]
+      definition: >-
+        The basic structure of a system: its parts, how they are connected, and the
+        decisions that can later be changed only with great effort.
+    de:
+      term: Softwarearchitektur
+      also: [Systemarchitektur, Architektur]
+      definition: >-
+        Der grundlegende Aufbau eines Systems: seine Teile, deren Beziehungen und die
+        Entscheidungen, die sich später nur mit großem Aufwand ändern lassen.
+    source: own
+
+  - id: component
+    status: planned
+    en:
+      term: component
+      definition: >-
+        A part of a piece of software with a clear task that the others use only
+        through its interfaces and that can therefore be exchanged.
+    de:
+      term: Komponente
+      also: [Baustein]
+      definition: >-
+        Ein Teil einer Software mit einer klaren Aufgabe, den die anderen nur über seine
+        Schnittstellen benutzen und der deshalb ausgetauscht werden kann.
+    source: own
+
+  - id: interface
+    status: planned
+    en:
+      term: interface
+      definition: >-
+        The agreement on how a part of a system is used from outside: what it offers,
+        but not how it works inside.
+    de:
+      term: Schnittstelle
+      also: [Interface]
+      definition: >-
+        Die Festlegung, wie ein Teil eines Systems von außen benutzt wird: was er
+        anbietet, aber nicht, wie er innen arbeitet.
+    source: own
+
   - id: version-control
     status: ready
     en:

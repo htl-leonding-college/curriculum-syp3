@@ -1,0 +1,358 @@
+= Component and deployment diagrams, C4
+:topic-id: uml-architecture
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Show a project to an outsider with a C4 context diagram: users, system, neighbouring systems
+* [[lo-2]] Draw a C4 container diagram, and tell a C4 container from a Docker container
+* [[lo-3]] Read and draw a component diagram with provided and required interfaces
+* [[lo-4]] Draw a deployment diagram that matches the compose file of the project
+* [[lo-5]] Choose the right one of the four diagrams for a given question
+
+== What architecture is
+
+The software architecture (Softwarearchitektur) of a system is its basic structure:
+the parts it consists of, how they are connected, and the decisions that can later be
+changed only with great effort. Whether there is a web client, which database is used,
+whether the program is one piece or five — that is architecture. The name of a method is
+not.
+
+No single picture shows all of this. Four questions, four diagrams:
+
+[cols="3,2,1",options="header"]
+|===
+|Question |Diagram |Notation
+
+|Who uses the system, and which other systems does it need?
+|context diagram
+|C4, level 1
+
+|Which separately running parts does it consist of?
+|container diagram
+|C4, level 2
+
+|Which building blocks is the code made of, and how do they use each other?
+|component diagram
+|UML
+
+|On which machine does which part run?
+|deployment diagram
+|UML
+|===
+
+The running example is the lab equipment loan from lessons 21, 22 and 24.
+
+== C4: zooming in
+
+C4 works like a map: first the country, then the city. It has four levels — context,
+container, component, code. This course uses the first two. For the lower levels we
+already have UML: the component diagram and the class diagram.
+
+C4 prescribes no symbols. What matters is the text in each box: *name*, *[kind]* and
+*one line on what it does*. Every arrow says what it is for.
+
+=== Level 1: context
+
+.C4 context diagram — the system as one box (own)
+[plantuml,c4-context,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+actor "**Pupil**\n[person]\nborrows devices" as P
+actor "**Lab assistant**\n[person]\nhands out and checks" as L
+rectangle "**Lab equipment loan**\n[software system]\nknows who has which device\nand until when" as S #E4F0E4
+rectangle "**School directory**\n[external system]\nknows all pupils" as D #F0F2F5
+rectangle "**Mail server**\n[external system]\ndelivers messages" as M #F0F2F5
+P -down-> S : "looks for and\nreserves devices"
+L -down-> S : "records loan\nand return"
+S -down-> D : "checks the login"
+S -down-> M : "sends reminders"
+@enduml
+----
+
+Your own system is *one* box. No database, no programming language, no server. Somebody
+who has never heard of the project understands the picture in a minute — the client, the
+supervisor, a new team member. That is why it belongs on the first page of the
+documentation.
+
+The grey boxes are systems that others operate. Each of them is a dependency and a
+risk: who gives you access, and what happens when it is down?
+
+=== Level 2: container
+
+.C4 container diagram — what is inside the one box (own)
+[plantuml,c4-container,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+actor "**Pupil**,\n**lab assistant**\n[person]" as P
+rectangle "**Lab equipment loan**" as S #FFFFFF {
+  rectangle "**Web client**\n[container: JavaScript,\nruns in the browser]" as W #E4F0E4
+  rectangle "**Loan service**\n[container: Java]\nrules of the loan" as A #E4F0E4
+  database "**Database**\n[container: PostgreSQL]\ndevices, loans" as D #E3ECF8
+}
+rectangle "**School directory**\n[external system]" as X #F0F2F5
+rectangle "**Mail server**\n[external system]" as M #F0F2F5
+P --> W : "uses"
+W --> A : "JSON/HTTPS"
+A --> D : "SQL"
+A --> X : "LDAPS"
+A --> M : "SMTP"
+@enduml
+----
+
+Now the technology is named, in the boxes and at the arrows. People and neighbouring
+systems are the same as on level 1; only your own box has been opened.
+
+.One word, two meanings
+IMPORTANT: A *C4 container* is a part that runs separately or stores data: a web client,
+a service, a database. A *Docker container* is a running instance of an image. They often
+coincide, but not always: the web client is a C4 container and runs in the browser, not
+in Docker.
+
+== Component diagram
+
+The component diagram goes into the loan service and shows its building blocks.
+
+.Component diagram — who offers what, and who needs it (own)
+[plantuml,arch-component,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+component "Web client" as W
+component "Loan" as L
+component "Device catalogue" as C
+component "Notification" as N
+interface "Loan API" as LA
+interface "Device search" as DS
+interface "Send message" as SM
+W --( LA
+LA -- L
+L --( DS
+DS -- C
+L --( SM
+SM -- N
+@enduml
+----
+
+A component (Komponente) is a part of the software with a clear task that the others
+use only through its interface (Schnittstelle). The interface says *what* a component
+can do, not *how* it does it.
+
+[cols="2,2,3",options="header"]
+|===
+|Symbol |Name |Read as
+
+|circle (ball)
+|provided interface (angebotene Schnittstelle)
+|"Notification offers _Send message_"
+
+|half circle (socket)
+|required interface (benötigte Schnittstelle)
+|"Loan needs _Send message_"
+|===
+
+The picture answers a practical question: *what can be exchanged?* If messages are to be
+sent by chat instead of by mail, only `Notification` changes, as long as it still offers
+_Send message_. `Loan` does not notice. It also shows how to divide the work: two people
+agree on the interface and then work at the same time.
+
+== Deployment diagram
+
+The deployment diagram (Verteilungsdiagramm) shows what runs where. If the project has a
+compose file, most of the diagram is already written down (`environment:` is left out here):
+
+[source,yaml]
+.compose.yaml
+----
+services:
+  web:
+    image: ghcr.io/example/loan-web:1.2.0
+    ports:
+      - "8443:443"
+  app:
+    image: ghcr.io/example/loan-app:1.2.0
+  db:
+    image: postgres:17-alpine
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+volumes:
+  dbdata:
+----
+
+.Deployment diagram of this compose file (own)
+[plantuml,arch-deployment,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+node "Pupil's device" as U {
+  node "browser" as B
+}
+node "School server" as S {
+  node "web" as W {
+    artifact "loan-web:1.2.0" as AW
+  }
+  node "app" as A {
+    artifact "loan-app:1.2.0" as AA
+  }
+  node "db" as D {
+    artifact "postgres:17-alpine" as AD
+  }
+}
+B -- W : "HTTPS, 8443"
+W -- A : "HTTP, 8080"
+A -- D : "TCP, 5432"
+@enduml
+----
+
+[cols="2,3,3",options="header"]
+|===
+|Element |Meaning |In the compose file
+
+|node (Knoten), a cuboid
+|something on which software runs: a computer, a container, a browser. Nodes can contain
+ nodes
+|each entry under `services:`; the computer around them is *not* in the file
+
+|artifact (Artefakt), a sheet
+|the thing that is delivered: an image, a `.jar` file
+|`image:`, with its version
+
+|communication path (Kommunikationspfad), a line
+|these two talk to each other; with protocol and port
+|from outside: `ports:`. Between services: the addresses in the configuration
+|===
+
+The diagram shows what the file does not: the server around the containers, the device of
+the user, and who talks to whom. And it raises questions early: is port 8443 open in the
+firewall? Is the database reachable from outside? Here it is not, no line leads there. The school directory and the
+mail server are missing to keep the picture small; in your project, draw them as nodes
+outside the server.
+
+== Four diagrams, one system
+
+The same things must have the same names everywhere. This is how to check a set of
+diagrams:
+
+* Every person and every external system of the context diagram appears in the container
+  diagram.
+* Every C4 container runs on a node of the deployment diagram — the web client in the
+  browser, delivered by `web`.
+* Every service in the compose file is a node, and every node inside the server is a
+  service.
+* Every arrow between two parts has a communication path between their nodes — directly,
+  or through another node: the web client reaches the loan service through `web`.
+
+If something does not match, either a diagram is out of date or the team does not agree.
+Both are worth knowing.
+
+== Decisions
+
+* Every project has a context diagram on the first page of the documentation and a
+  deployment diagram that matches the compose file.
+* A component diagram is drawn when several people work on one service or when a part is
+  to be exchangeable.
+* C4 only on levels 1 and 2. Below that we use UML.
+* Left out on purpose: ports and delegation in the component diagram, and the details of
+  execution environments in the deployment diagram.
+* The diagrams are PlantUML sources in the repository. Whoever changes the compose file
+  changes the deployment diagram in the same commit.
+
+== Pitfalls
+
+* A database in the context diagram. It is inside your system; level 1 does not show it.
+* Boxes without a kind and arrows without a label. "Uses" between two programs says
+  nothing; "JSON/HTTPS" does.
+* Mixing the levels: a class next to a server, a person next to a Java package.
+* Drawing the web client on the server only. It is *delivered* from there and *runs* in
+  the browser.
+* Swapping ball and socket. The ball belongs to the one who offers.
+* A component for every class. Four to eight components are enough for a project.
+* Drawing what you would like to have. The deployment diagram shows what runs today.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Softwarearchitektur
+|software architecture
+
+|Komponente, Baustein
+|component
+
+|Schnittstelle
+|interface
+
+|angebotene / benötigte Schnittstelle
+|provided / required interface
+
+|Komponentendiagramm
+|component diagram
+
+|Verteilungsdiagramm
+|deployment diagram
+
+|Knoten
+|node
+
+|Artefakt
+|artifact
+
+|Kommunikationspfad
+|communication path
+
+|Systemkontext, Nachbarsystem
+|system context, external system
+|===
+
+The binding definitions of _software architecture_, _component_ and _interface_ are in
+the {glossary}[list of definitions^].
+
+== Further reading
+
+* Simon Brown: The C4 model, https://c4model.com
+* PlantUML: component diagrams, https://plantuml.com/component-diagram, and deployment
+  diagrams, https://plantuml.com/deployment-diagram
+* Object Management Group: _Unified Modeling Language, Version 2.5.1_,
+  https://www.omg.org/spec/UML/2.5.1
+* Module `uml-overview` — where these diagrams sit among the others
+* Module `compose-basics` — the compose file

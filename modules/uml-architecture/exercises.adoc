@@ -1,0 +1,215 @@
+= Component and deployment diagrams, C4 — exercises
+:topic-id: uml-architecture
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== From the compose file to the deployment diagram
+
+kind: drill
+
+This file starts a reader for news feeds on a rented server. Draw the deployment
+diagram, including the user's device.
+
+[source,yaml]
+----
+services:
+  app:
+    image: miniflux/miniflux:2.3.6
+    ports:
+      - "8083:8080"
+    environment:
+      DATABASE_URL: postgres://reader:${DB_PASSWORD}@db/reader?sslmode=disable
+  db:
+    image: postgres:17-alpine
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+volumes:
+  dbdata:
+----
+
+. Which nodes, artifacts and communication paths are there?
+. From which line of the file do you know that `app` talks to `db`?
+. What does your diagram show that is not in the file?
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-deployment-reader,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+node "user's device" as U {
+  node "browser" as B
+}
+node "rented server" as S {
+  node "app" as A {
+    artifact "miniflux:2.3.6" as AA
+  }
+  node "db" as D {
+    artifact "postgres:17-alpine" as AD
+  }
+}
+B -- A : "HTTP, 8083"
+A -- D : "TCP, 5432"
+@enduml
+----
+
+. Nodes: device, browser, server, `app`, `db`. Artifacts: the two images with their
+  versions. Paths: browser to `app`, `app` to `db`.
+. From `DATABASE_URL`: the host in it is `db`. The port is missing, so it is the default
+  of PostgreSQL, 5432.
+. The server, the device and the browser. And it makes something visible: the path from
+  outside is HTTP, not HTTPS. The password is sent over the internet unencrypted.
+====
+
+== Find the errors
+
+kind: drill
+
+A team hands in this diagram as the "C4 context diagram" of a bike rental. Find five
+errors, then draw it correctly.
+
+[plantuml,ex-context-errors,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+actor "Customer" as C
+rectangle "Web client\n(Angular)" as W
+rectangle "Backend" as B
+database "PostgreSQL" as D
+rectangle "class Bike" as K
+rectangle "Payment" as P
+C --> W
+W --> B
+B --> D
+B --> K
+B --> P
+@enduml
+----
+
+.Hints
+[%collapsible]
+====
+* How many boxes does your own system have on level 1?
+* Which of the boxes is operated by somebody else, and how do you see that?
+* What do the arrows say?
+====
+
+.Solution
+[%collapsible]
+====
+. Web client and backend are parts of the system. On level 1 the system is one box; the
+  parts belong into the container diagram.
+. The database is inside the system too.
+. `class Bike` belongs to the code, into a class diagram.
+. Nothing shows that `Payment` is an external system, and no box says what it does.
+. The arrows have no labels.
+
+A sixth one: the staff who repair the bikes are missing. Ask who else uses the system.
+
+[plantuml,ex-context-fixed,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+actor "**Customer**\n[person]" as C
+actor "**Workshop staff**\n[person]" as H
+rectangle "**Bike rental**\n[software system]\nrents out bikes and\ncalculates the price" as S #E4F0E4
+rectangle "**Payment provider**\n[external system]\ncharges credit cards" as P #F0F2F5
+C --> S : "finds and\nrents a bike"
+H --> S : "records repairs"
+S --> P : "charges the price"
+@enduml
+----
+====
+
+== Who offers, who needs?
+
+kind: drill
+
+Draw a component diagram for this description, with balls and sockets:
+
+[quote]
+____
+The timetable view needs lessons and gets them from the timetable service. The timetable
+service looks up substitutions in the substitution service. Both services write to the
+same log component.
+____
+
+Then answer: the school buys a new program for substitutions. Which components change,
+and under which condition does the timetable service stay the same?
+
+.Solution
+[%collapsible]
+====
+[plantuml,ex-component-timetable,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+component "Timetable view" as V
+component "Timetable service" as T
+component "Substitution service" as U
+component "Log" as G
+interface "Lessons" as IL
+interface "Substitutions" as IU
+interface "Write entry" as IG
+V --( IL
+IL -- T
+T --( IU
+IU -- U
+T --( IG
+U --( IG
+IG -- G
+@enduml
+----
+
+One interface can be needed by several components: _Write entry_ has one ball and two
+sockets.
+
+Only the substitution service is replaced. The timetable service stays the same if the
+new program offers the interface _Substitutions_ in the same form — or if a small
+adapter translates.
+====
+
+== The architecture of your project
+
+kind: project
+
+. Draw the C4 context diagram of your project. Show it to somebody from another team for
+  one minute, take it away, and let them explain your project. What was missing?
+. Draw the deployment diagram from your compose file. If there is none yet, draw what is
+  planned and write "planned" into the title.
+. Check both with the list "Four diagrams, one system".
+. Commit the sources to the documentation, the context diagram on the first page.

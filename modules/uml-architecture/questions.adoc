@@ -1,0 +1,157 @@
+= Component and deployment diagrams, C4 — questions
+:topic-id: uml-architecture
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== What does a C4 context diagram show, and what does it leave out on purpose?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+It shows the own system as a single box, the people who use it, and the external systems
+it exchanges data with. Every arrow says what it is for.
+
+It leaves out everything inside the system: web client, database, programming language,
+servers. It is meant for people who do not know the project, for example the client. They
+shall understand what the system is for and what it depends on, not how it is built.
+
+Points the answer must contain:
+
+* Own system = one box
+* People and external systems, with labelled arrows
+* No technology, nothing from the inside
+* Target group: outsiders
+====
+
+== What is a container in C4, and how does it differ from a Docker container?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+In C4, a container is a part of the system that runs separately or stores data, for
+example a web client, a service or a database. It says nothing about how it is started.
+
+A Docker container is a running instance of an image. A service and a database often are
+both. The web client is a C4 container, but it runs in the user's browser and not in a
+Docker container.
+
+Points the answer must contain:
+
+* C4: separately running part or data store
+* Docker: running instance of an image
+* Example in which they differ, such as the web client
+====
+
+== Explain this component diagram. What changes if messages are to be sent by chat instead of by mail?
+
+covers: lo-3
+
+[plantuml,q-component,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+component "Loan" as L
+component "Notification" as N
+interface "Send message" as SM
+L --( SM
+SM -- N
+@enduml
+----
+
+.Answer
+[%collapsible]
+====
+There are two components. `Notification` offers the interface _Send message_, shown by
+the ball. `Loan` needs it, shown by the socket. `Loan` does not know how a message is
+sent, only that it can be sent.
+
+If the message is to go to a chat, only `Notification` changes. As long as it offers the
+same interface, `Loan` stays as it is.
+
+Points the answer must contain:
+
+* Ball = provided, socket = required
+* `Loan` depends on the interface, not on the implementation
+* Only `Notification` is changed or exchanged
+====
+
+== Draw the deployment diagram: an application and its database run as two containers on one server; users come with the browser over HTTPS.
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+[plantuml,q-deployment,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+node "user's device" as U {
+  node "browser" as B
+}
+node "server" as S {
+  node "app" as A {
+    artifact "app:1.0.0" as AA
+  }
+  node "db" as D {
+    artifact "postgres:17-alpine" as AD
+  }
+}
+B -- A : "HTTPS, 443"
+A -- D : "TCP, 5432"
+@enduml
+----
+
+Points the answer must contain:
+
+* Nodes: device, server, and the two containers inside the server
+* Artifacts: the images with their versions
+* Communication paths with protocol and port
+* No path from the browser to the database
+====
+
+== Which diagram do you use?
+
+covers: lo-5
+
+(a) The client asks what your system has to do with the school's login. +
+(b) Two people want to work on the same service without waiting for each other. +
+(c) The administrator asks which ports have to be open. +
+(d) A new team member asks which programs the project consists of.
+
+.Answer
+[%collapsible]
+====
+(a) C4 context diagram: it shows the neighbouring systems. +
+(b) Component diagram: they divide the components and agree on the interfaces. +
+(c) Deployment diagram: the communication paths carry protocol and port. +
+(d) C4 container diagram: it shows the separately running parts and their technology.
+
+Points the answer must contain:
+
+* All four assignments
+* A reason that names the content of the diagram, not only its name
+====

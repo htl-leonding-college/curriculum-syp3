@@ -380,6 +380,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview, compose-basics]
+    status: ready
 
 # ============================================================================
 # Kernbetrieb U2-U25 — Praxis

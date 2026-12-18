@@ -160,6 +160,7 @@ entries:
   - id: architecture-diagrams
     area: modelling
     title: {en: Modelling structure and distribution, de: Aufbau und Verteilung modellieren}
+    terms: [software-architecture, component, interface]
     topics: [uml-architecture]
     matura: [15]
 
