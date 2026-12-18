@@ -310,7 +310,7 @@ entries:
   - id: ai-agents
     area: ai
     title: {en: Working with AI agents, de: Arbeiten mit KI-Agenten}
-    terms: [ai-agent]
+    terms: [ai-agent, verification, hallucination]
     topics:
       - ai-overview
       - ai-tutorial-local

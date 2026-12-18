@@ -672,6 +672,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [ai-tutorial-ralph-loop]
+    status: ready
 
   - id: review-milestone-3
     title: Third milestone review

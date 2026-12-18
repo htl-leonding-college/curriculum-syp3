@@ -65,6 +65,7 @@
 - [x] 7.6 Modul L12 (Tutorial Ralph-Loop) schreiben; Prüfung: dieselbe Schleife mit Claude und mit der Antigravity CLI, Zustand in Dateien im Repo, Abbruchkriterium
 - [x] 7.7 Modul L25 (Tutorial Graph engineering) schreiben; Prüfung: Zerlegung in Knoten, parallele Knoten in eigenen git-Worktrees, Merge und Review, Bezug zum Loop als Knoten
 - [ ] 7.8 Übrige Quellen aus D16 (Huang et al., Tieu et al., IBM, LangChain, DataCamp) prüfen, bevor sie in „Further reading" stehen; Prüfung: jede genannte Quelle ist abrufbar und sagt, wofür sie zitiert wird
+- [x] 7.9 Modul P25 `ai-result-verification` nach D19 schreiben; Prüfung: die fünf Fragen, ein Beispiel mit eingebauten Fehlern bei grünem Build, dessen Ausgabe nachgestellt ist, Übung am eigenen Change und zu zweit, Abschnitt im Pull Request
 
 ## 8. Nachtrag 2026-12-01: Scrum-Board in GitHub Projects (D17)
 

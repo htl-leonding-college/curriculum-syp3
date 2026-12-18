@@ -436,3 +436,31 @@ terms:
         Ziel hinarbeitet. Es wählt Werkzeuge, führt sie aus und richtet den nächsten
         Schritt nach den Ergebnissen.
     source: own
+
+  - id: verification
+    status: planned
+    en:
+      term: verification
+      definition: >-
+        Checking, on the basis of observations, whether a result fulfils what was
+        specified.
+    de:
+      term: Verifikation
+      also: [Verifizierung]
+      definition: >-
+        Die Prüfung anhand von Beobachtungen, ob ein Ergebnis erfüllt, was festgelegt
+        wurde.
+    source: own
+
+  - id: hallucination
+    status: planned
+    en:
+      term: hallucination
+      definition: >-
+        An output of a language model that sounds convincing but is wrong or invented.
+    de:
+      term: Halluzination
+      definition: >-
+        Eine Ausgabe eines Sprachmodells, die überzeugend klingt, aber falsch oder
+        erfunden ist.
+    source: own

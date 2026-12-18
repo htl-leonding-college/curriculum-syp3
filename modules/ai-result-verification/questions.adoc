@@ -1,0 +1,191 @@
+= Checking what the agent produced — questions
+:topic-id: ai-result-verification
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== The agent reports "Done, all tests are green". Why is that not enough to merge?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+The report is a claim of the same language model that wrote the code. If it misunderstood
+the task, code and report are wrong together. The green build shows only that the code
+compiles and that the existing tests did not fail. A case without a test stays invisible,
+and tests written by the agent contain the same misunderstanding as its code.
+
+Points the answer must contain:
+
+* The report is a claim, not evidence
+* Green means: the tests that exist did not fail
+* Code and tests from the same source share the same misunderstanding
+====
+
+== What is a hallucination, and how do you recognise one?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+A hallucination is an output of a language model that sounds convincing but is wrong or
+invented, for example an option or a library that does not exist. It cannot be recognised by
+its wording, because it is written just as confidently as a correct answer. It is recognised
+by checking against a source outside the model: the official documentation, the package
+registry, or running it.
+
+Points the answer must contain:
+
+* Convincing, but wrong or invented, with an example
+* Not recognisable by its tone
+* Checked against something outside the model
+====
+
+== Name the five questions for checking a result, and say why the first one comes first.
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+What was asked for? What was changed, and was it asked for? Does it do what was asked? What
+does the green build prove? Can I explain it?
+
+The specification comes first because it is the measure. Whoever reads the code first takes
+over its view of the task and then finds that the code does what the code does.
+
+Points the answer must contain:
+
+* All five questions, in their order
+* The scenarios of the specification are the measure
+* Reading the code first makes the code the requirement
+====
+
+== Which scenarios do you run yourself, and why is the normal case not enough?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+All scenarios of the specification: the normal case, the case exactly at the limit and the
+case that has to be refused. The normal case nearly always works. Faults are in the other
+two, for example a cancellation exactly two hours before the start or an export requested by
+somebody who is not allowed to have it. For each I write down what I expected and what I
+observed.
+
+Points the answer must contain:
+
+* Normal case, limit, refusal
+* An example of a fault at the limit or in the refusal
+* Expected and observed are written down
+====
+
+== The diff of a new export function also contains a changed test for the booking. What do you do?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+I look at this test first. The export does not need it, so there must be a reason. Often the
+agent changed the behaviour of the booking and then adjusted the test so that the build
+stays green. I compare the old and the new value, look for the change in the code that goes
+with it, and check which behaviour the specification demands. Without a good reason I have
+both undone.
+
+Points the answer must contain:
+
+* The change was not asked for and needs a reason
+* A weakened test can hide a fault
+* Compare with the specification, undo it if there is no reason
+====
+
+== An agent proposes a library you do not know. What do you check before you install it?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+I check whether it exists and whether it is the right one: in the package registry and on
+the official page of the project. I look at who maintains it, whether it is still being
+developed and whether the function the agent uses appears in the documentation. And I ask
+whether we need it at all.
+
+This comes before the installation, because attackers can publish harmful packages under
+names that language models often invent.
+
+Points the answer must contain:
+
+* Existence and origin, in the registry and the documentation
+* Before the installation
+* Reason: an invented name can be taken by an attacker
+====
+
+== You find a fault. How do you send the result back to the agent?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+With the scenario, what I observed and what I expected, for example: "Export of a session
+without members: observed an error page with status 500, expected a file with only the header
+line." I add what must not be changed, such as existing tests. After the correction I run all
+scenarios again, because a correction can break something else. If the same scenario keeps
+failing, I check whether the specification can be understood in two ways.
+
+Points the answer must contain:
+
+* Scenario, observed, expected
+* All scenarios again after the correction
+* Repeated failure: look at the specification
+====
+
+== "The agent wrote that part." Why is this not an answer in the oral exam, and what do you have to be able to say?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+Whoever commits a part answers for it, no matter who or what wrote it. For every part I have
+to be able to say what it is for, how it works and what would happen without it. If I cannot,
+I have it explained and check the explanation, I ask for a simpler solution, or I do not take
+it over.
+
+Points the answer must contain:
+
+* Responsibility comes with the commit
+* Purpose, function, effect of leaving it out
+* What to do with a part you cannot explain
+====
+
+== What belongs into the pull request about the check, and who benefits from it?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+Which scenarios were run and with which result, what was sent back, and which parts were
+explained to another person. The reviewer sees what was checked and therefore also what was
+not, and can repeat the check. Only what somebody really did is ticked; otherwise it is a
+false claim of our own.
+
+Points the answer must contain:
+
+* Scenarios with result, findings sent back
+* The reviewer sees what was not checked
+* Only checks that were really carried out
+====

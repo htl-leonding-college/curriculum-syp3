@@ -1,0 +1,321 @@
+= Checking what the agent produced
+:topic-id: ai-result-verification
+:icons: font
+:source-highlighter: rouge
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain why neither the agent's "done" nor a green build proves that a result is right
+* [[lo-2]] Check a result against its specification with the five questions
+* [[lo-3]] Recognise typical faults of generated code in a diff
+* [[lo-4]] Send a result back so that the agent can correct it: scenario, observed, expected
+* [[lo-5]] Explain every part you take over, and record the check in the pull request
+
+== "Done" is a claim
+
+The agent writes: "Done. The export works and all tests are green." It may be true. But the
+sentence comes from the same language model that wrote the code. If the model misunderstood
+the task, the code is wrong and the report still sounds confident.
+
+Two terms help to talk about it:
+
+* *Verification* (Verifikation) is checking whether a result fulfils what was specified.
+  It needs a specification and an observation, not a feeling.
+* A *hallucination* (Halluzination) is an output of a language model that sounds
+  convincing but is wrong or invented: an option that does not exist, a library nobody
+  wrote, a test run that never happened.
+
+You cannot recognise a hallucination by its tone. You recognise it by checking.
+
+Asking the agent "Are you sure?" is not a check. Neither is a second agent that reads the
+code. Its findings can be very useful, but they are again claims.
+
+== Five questions
+
+.From the agent's "done" to the merge (own)
+[plantuml,ai-verify-flow,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:the agent reports "done";
+:**1** What was asked for?
+read the scenarios;
+:**2** What was changed?
+read the list of files, then the diff;
+:**3** Does it do what was asked?
+run every scenario yourself;
+:**4** What does the green build prove?
+look at the tests;
+:**5** Can I explain it?
+tell another person;
+if (all five answered?) then (yes)
+  :record the check,
+  merge;
+  stop
+else (no)
+  :send it back:
+  scenario, observed, expected;
+  detach
+endif
+@enduml
+----
+
+The order matters. Whoever reads the code first soon believes that the code is the
+requirement.
+
+=== 1 What was asked for?
+
+Open the specification of the change and read the scenarios *before* you look at the code.
+The example for this lesson is an export:
+
+[source,markdown]
+----
+### Requirement: A trainer exports the attendance list
+
+The system SHALL export the attendance list of a session as a CSV file, and SHALL
+refuse the export to everybody who is not the trainer of this session.
+
+#### Scenario: a session with members
+- **WHEN** the trainer exports a session with 12 members
+- **THEN** the file has a header line and 12 lines
+
+#### Scenario: nobody came
+- **WHEN** the trainer exports a session without members
+- **THEN** the file has only the header line
+
+#### Scenario: somebody else
+- **WHEN** a member requests the export
+- **THEN** the system refuses it
+----
+
+If there are no scenarios, you have nothing to check against. Then write them first, even if
+the code already exists.
+
+=== 2 What was changed, and was it asked for?
+
+Start with the list of files, not with the code:
+
+[source,bash]
+----
+git diff --stat main...feature/attendance-export    # which files, how many lines
+git diff main...feature/attendance-export           # the whole diff
+----
+
+Go through the list and ask for every file: why does the export need this? A new class for
+the export is expected. These are not:
+
+* a changed file that has nothing to do with the export, for example the booking,
+* a changed test that existed before,
+* a new dependency in the build file.
+
+None of them has to be wrong. But each needs a reason, and you have to know it. Agents like
+to "tidy up" on the way, and such a side change is the one nobody looks at.
+
+=== 3 Does it do what was asked?
+
+Start the application and run every scenario yourself, one after the other. Write down what
+you *see*, not what you expect:
+
+[cols="2,2,2,1",options="header"]
+|===
+|Scenario |Expected |Observed |Result
+
+|a session with members
+|header and 12 lines
+|header and 12 lines
+|ok
+
+|nobody came
+|only the header line
+|error page, status 500
+|*fault*
+
+|somebody else
+|refused
+|the file is downloaded
+|*fault*
+|===
+
+The normal case nearly always works; the agent tried that one too. Faults are in the empty
+list, exactly at the limit, and in the case that has to be refused.
+
+=== 4 What does the green build prove?
+
+A green build says: the code compiles, and the tests that exist did not fail. It says
+nothing about a case without a test. And if the agent wrote the code *and* the tests, both
+contain the same misunderstanding.
+
+You do not have to write tests for this, but you can read them. The name says which case is
+meant, and the line with `assert` says what must be true at the end.
+
+* Look at the test files of the diff first. Was an existing test changed, switched off or
+  deleted? Then the question is not "is it green?" but "why was it necessary?".
+* Put the scenarios next to the tests. Which scenario has no test?
+* Not sure whether a test checks anything? Break the code on purpose, for example by
+  removing the condition. The test must turn red. Then undo your change.
+
+=== 5 Can I explain it?
+
+You commit it, so you answer for it. In the oral exam it does not matter who wrote a line.
+For every part you take over you can say:
+
+* what it is for,
+* how it works,
+* what would happen if it were missing.
+
+Try it aloud with another person from the team. If you get stuck, you have three ways: ask
+the agent to explain the part and check the explanation; ask for a simpler solution; or do
+not take the part over.
+
+== Typical faults
+
+[cols="2,3,3",options="header"]
+|===
+|Fault |What it looks like |How you find it
+
+|invented library or option
+|a name that sounds right, but that the documentation does not know
+|look it up in the official documentation or the package registry, *before* you install it
+
+|missing refusal
+|only the normal case is handled, or the code does nothing and says nothing
+|run the scenario that has to be refused
+
+|wrong at the limit
+|`<` instead of `\<=`, a rounded number
+|run the scenario exactly at the limit, and one just next to it
+
+|weakened test
+|an existing test has a different value, or is switched off
+|read the test files of the diff first
+
+|change nobody asked for
+|a file in the list that does not belong to the task
+|`git diff --stat`
+
+|outdated usage
+|it works, but the compiler reports _deprecated_
+|read the warnings of the build; compare with the documentation of *your* version
+
+|secret in the code
+|a password or token in a source file or a configuration file
+|read the configuration files of the diff; if one was pushed, replace it at once
+|===
+
+An invented library is more than a nuisance. Attackers can publish a harmful package under a
+name that language models often invent. Whoever installs it without looking executes foreign
+code.
+
+== Sending it back
+
+"It does not work" makes the agent guess. A useful report has three parts, the same ones as
+in a good bug report:
+
+[source,text]
+----
+Scenario: nobody came (export of a session without members)
+Observed: error page, status 500
+Expected: a file with only the header line
+
+Fix this case. Do not change existing tests and do not touch other files.
+----
+
+After the correction all scenarios are run again, not only the failed one. A correction can
+break what worked before.
+
+If the same scenario fails again and again, read the specification instead of writing the
+next prompt. Often it can be understood in two ways, and the agent has taken the other one.
+
+== Recording the check
+
+A pull request answers three questions, and the third is _How did you check it?_. Write the
+answer as a short section:
+
+[source,markdown]
+----
+## How I checked it
+
+- [x] a session with members: header and 12 lines
+- [x] nobody came: only the header line
+- [x] somebody else: refused
+
+Sent back once: the empty session ended in an error page.
+Explained to another team member: the refusal, the line endings, the file name.
+----
+
+The reviewer sees what was checked, and therefore also what was not.
+
+== Decisions
+
+* Nothing an agent produced is merged before the five questions are answered.
+* The scenarios of the specification are the measure, not the agent's report.
+* The check is recorded in the pull request, in a few lines.
+* Explaining is practised in pairs and without a mark.
+* In the third year you read tests and judge what they prove. Writing tests, kinds of tests
+  and code quality follow in the fourth year.
+
+== Pitfalls
+
+* Reading the code before the specification.
+* Trying only the normal case. It is the one that works.
+* Taking a green build as the answer to question 3.
+* Accepting a diff that is too large to read. Ask for smaller steps instead.
+* Correcting a fault by hand and forgetting the specification. If the scenario was unclear,
+  the next change gets it wrong again.
+* Ticking scenarios in the pull request that nobody ran. That is now *your* false claim.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Verifikation
+|verification
+
+|Halluzination
+|hallucination
+
+|Behauptung, Nachweis
+|claim, evidence
+
+|Grenzfall
+|boundary case
+
+|Abhängigkeit
+|dependency
+
+|Paketverzeichnis
+|package registry
+
+|beobachtet, erwartet
+|observed, expected
+
+|veraltet
+|deprecated
+|===
+
+== Further reading
+
+* Anthropic: _Reduce hallucinations_,
+  https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+* Spracklen et al.: _We Have a Package for You! A Comprehensive Analysis of Package
+  Hallucinations by Code Generating LLMs_, arXiv:2406.10279,
+  https://arxiv.org/abs/2406.10279
+* OWASP: _LLM09:2025 Misinformation_,
+  https://genai.owasp.org/llmrisk/llm092025-misinformation/

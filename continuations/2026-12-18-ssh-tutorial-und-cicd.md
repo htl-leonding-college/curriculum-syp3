@@ -5,6 +5,7 @@
 **Module:** 44 von 57 Themen ready
 **Git:** gepusht bis einschließlich L18, dem archivierten Change `build-topic-catalogue` und
 der Freigabe von 27 Definitionen, auch `687990a` im Repo `fragenkatalog`.
+P25 `ai-result-verification` (D19) ist geschrieben, aber nur lokal.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -97,7 +98,7 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  27 Definitionen sind freigegeben, es gibt keine offenen Entwürfe.
+  27 Definitionen sind freigegeben; Entwürfe: `verification`, `hallucination`.
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
 * **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux

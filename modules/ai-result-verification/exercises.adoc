@@ -1,0 +1,323 @@
+= Checking what the agent produced — exercises
+:topic-id: ai-result-verification
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Four faults behind a green build
+
+kind: drill
+
+A booking system for training sessions gets a small change. This is the specification:
+
+[source,markdown]
+----
+### Requirement: A member cancels a booking in time
+
+The system SHALL let a member cancel a booking up to two hours before the session
+starts. Later it SHALL refuse, and SHALL state the reason.
+
+#### Scenario: three hours before
+- **WHEN** a member cancels three hours before the start
+- **THEN** the booking is gone and the place is free
+
+#### Scenario: exactly two hours before
+- **WHEN** a member cancels exactly two hours before the start
+- **THEN** the booking is gone and the place is free
+
+#### Scenario: one hour before
+- **WHEN** a member cancels one hour before the start
+- **THEN** the booking stays
+- **AND** the answer names the reason "too late to cancel"
+----
+
+The agent reports:
+
+[quote]
+____
+Done. Members can now cancel up to two hours before the session. I also tidied up the
+booking method. All 3 tests are green.
+____
+
+The diff of the code:
+
+[source,diff]
+----
+     public void book(Session session, String member) {
+-        if (session.members().size() >= session.capacity()) {
++        if (session.members().size() > session.capacity()) {
+             throw new BookingException("session full");
+         }
+         session.members().add(member);
+     }
++
++    public void cancel(Session session, String member, LocalDateTime now) {
++        long hours = Duration.between(now, session.start()).toHours();
++        if (hours <= 2) {
++            return;
++        }
++        session.members().remove(member);
++    }
+----
+
+The diff of the tests. `sessionWith(20)` creates a session with 20 places of which 20 are
+booked:
+
+[source,diff]
+----
+     @Test
+     void refusesWhenFull() {
+-        Session session = sessionWith(20);
++        Session session = sessionWith(21);
+         assertThrows(BookingException.class, () -> service.book(session, "Mia"));
+     }
++
++    @Test
++    void cancelsInTime() {
++        Session session = sessionWith(5);
++        service.book(session, "Mia");
++        service.cancel(session, "Mia", START.minusHours(3));
++        assertFalse(session.members().contains("Mia"));
++    }
++
++    @Test
++    void ignoresLateCancellation() {
++        Session session = sessionWith(5);
++        service.book(session, "Mia");
++        service.cancel(session, "Mia", START.minusHours(1));
++        assertTrue(session.members().contains("Mia"));
++    }
+----
+
+The build really is green. Work through questions 1 to 4:
+
+. What was changed that nobody asked for?
+. Run the scenarios with the file below: copy it as `BookingCheck.java`, add the missing
+  calls and start it with `java BookingCheck.java`. Enter expected and observed in a table.
+. Why did no test fail? Say it for every fault.
+. Write the message with which you send the result back.
+
+.The file BookingCheck.java
+[%collapsible]
+====
+[source,java]
+----
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class BookingCheck {
+
+    record Session(LocalDateTime start, int capacity, List<String> members) { }
+
+    // ---- what the agent delivered ----
+    static void book(Session session, String member) {
+        if (session.members().size() > session.capacity()) {
+            throw new RuntimeException("session full");
+        }
+        session.members().add(member);
+    }
+
+    static void cancel(Session session, String member, LocalDateTime now) {
+        long hours = Duration.between(now, session.start()).toHours();
+        if (hours <= 2) {
+            return;
+        }
+        session.members().remove(member);
+    }
+
+    // ---- your check: one line per scenario ----
+    static final LocalDateTime START = LocalDateTime.of(2027, 1, 11, 18, 0);
+
+    static void tryCancel(int minutesBefore) {
+        Session session = new Session(START, 20, new ArrayList<>(List.of("Mia")));
+        String answer = "no message";
+        try {
+            cancel(session, "Mia", START.minusMinutes(minutesBefore));
+        } catch (RuntimeException e) {
+            answer = e.getMessage();
+        }
+        System.out.printf("cancel %3d min before: booked=%s, %s%n",
+                minutesBefore, session.members().contains("Mia"), answer);
+    }
+
+    static void tryBook(int alreadyBooked) {
+        Session session = new Session(START, 20,
+                new ArrayList<>(Collections.nCopies(alreadyBooked, "x")));
+        String answer = "accepted";
+        try {
+            book(session, "Mia");
+        } catch (RuntimeException e) {
+            answer = "refused, " + e.getMessage();
+        }
+        System.out.printf("book with %d of 20 taken: %s%n", alreadyBooked, answer);
+    }
+
+    public static void main(String[] args) {
+        tryCancel(180);
+        // add the other scenarios here
+    }
+}
+----
+====
+
+.Hints
+[%collapsible]
+====
+* `toHours()` returns whole hours. What does it return for two and a half hours?
+* How many members does a session with 20 places have after `book` if 20 are booked?
+* What does somebody see who cancels too late?
+====
+
+.Solution
+[%collapsible]
+====
+. `book` was changed: `>=` became `>`. And the existing test `refusesWhenFull` was changed
+  so that it fits.
+. With `tryCancel(180)`, `tryCancel(150)`, `tryCancel(120)`, `tryCancel(60)`, `tryBook(19)`
+  and `tryBook(20)` the program prints:
++
+[source,text]
+----
+cancel 180 min before: booked=false, no message
+cancel 150 min before: booked=true, no message
+cancel 120 min before: booked=true, no message
+cancel  60 min before: booked=true, no message
+book with 19 of 20 taken: accepted
+book with 20 of 20 taken: accepted
+----
++
+[cols="3,3,3,1",options="header"]
+|===
+|Scenario |Expected |Observed |Result
+
+|three hours before
+|booking gone
+|booking gone
+|ok
+
+|exactly two hours before
+|booking gone
+|booking stays
+|*fault*
+
+|one hour before
+|booking stays, reason "too late to cancel"
+|booking stays, no reason
+|*fault*
+
+|booking a full session (existing behaviour)
+|refused, "session full"
+|accepted: 21 members, 20 places
+|*fault*
+|===
++
+The fourth fault is the changed test. The call with 150 minutes shows more: even two and a
+half hours before the start the booking stays, because `toHours()` cuts 2.5 down to 2.
+. Each fault slips through for a different reason:
+* _Two hours:_ there is no test at the limit, only for three hours and one hour.
+* _Reason:_ the test checks that the booking stays, not that a reason is given. Its name
+  `ignoresLateCancellation` shows the misunderstanding: refusing is not ignoring.
+* _Full session:_ the test that would have turned red was changed. With 21 booked places
+  it no longer checks the limit.
+* _Changed test:_ no test checks the tests. Only reading the diff helps.
+. For example:
++
+[source,text]
+----
+1. Scenario: exactly two hours before
+   Observed: the booking stays; also at two and a half hours
+   Expected: the booking is gone
+2. Scenario: one hour before
+   Observed: the booking stays, but nothing is reported
+   Expected: refused with the reason "too late to cancel"
+3. book() accepts a member when all 20 places are taken.
+   Undo your changes to book() and to the test refusesWhenFull.
+
+Add a test for each scenario. Do not change existing tests.
+----
+====
+
+== Claim or evidence?
+
+kind: drill
+
+For every sentence decide: is it evidence that the result is right, only a hint, or no more
+than a claim? What exactly does it show?
+
+. "I have checked the code thoroughly. It is correct." (the agent)
+. The build in the pull request is green. All tests were written by the agent.
+. You have run the three scenarios yourself and written down what you saw.
+. A second agent writes: "No problems found."
+. An existing test that nobody changed is still green.
+. "It looks very professional." (a team member)
+. The agent says: "According to the documentation the option is called `--safe-merge`."
+
+.Solution
+[%collapsible]
+====
+. *Claim.* It shows nothing.
+. *Hint.* The code compiles and does what the agent understood. Whether that is what was
+  asked for stays open.
+. *Evidence* for these three cases, and only for them.
+. *Claim.* A finding would be a reason to look. No finding is no proof.
+. *Evidence* that the case of this test still works. It says nothing about the new
+  behaviour.
+. *Claim.* Generated code almost always looks professional.
+. *Claim*, and one that is easy to check: open the documentation and search for the option.
+  If it is not there, it is a hallucination.
+
+Sentences 2 and 5 can be discussed. What counts is that you say *what* a green test shows.
+====
+
+== Check a change of your own project
+
+kind: project
+
+Take a change of your project that an agent has implemented and that is not merged yet. If
+there is none, let the agent do the next small one now.
+
+. Read the scenarios. If one is missing for the limit or the refusal, add it first.
+. Compare the list of changed files with the task. Write down every file you did not expect
+  and the reason for it.
+. Run every scenario and fill in the table _scenario, expected, observed, result_.
+. Read the changed tests. Which scenario has no test?
+. Send at least one finding back with scenario, observed and expected. If you found none,
+  break the code on purpose and find out whether a test notices.
+. Write the section "How I checked it" into the pull request.
+
+*Check:* Somebody from another team can repeat your check using only the pull request and the
+specification.
+
+== Three places
+
+kind: project
+
+In pairs, with the pull request from the previous exercise. There is no mark for this.
+
+. The other person opens the diff and chooses three places: one that looks difficult, one
+  that looks harmless, and one in a test or a configuration file.
+. You explain each place in about one minute: what it is for, how it works, what would
+  happen without it.
+. The other person asks one further question per place, for example "What if the list is
+  empty?".
+. Note the places at which you got stuck. Clear them up before you merge: understand,
+  simplify or remove.
+. Change roles.
+
+.Hints
+[%collapsible]
+====
+* "The agent did it that way" is not a reason.
+* Reading the line aloud is not an explanation. `members.remove(member)` does not "remove
+  the member"; it frees the place so that somebody else can book.
+====

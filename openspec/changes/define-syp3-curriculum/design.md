@@ -673,6 +673,24 @@ Tunnel `-L 9090:localhost:8080`, Warnung bei neuem Container und `ssh-keygen -R`
 Rückzug eines Schlüssels. Nicht geprüft: macOS und WSL, `ssh -T git@github.com` mit
 einem Schüler-Konto.
 
+### D19 — Inhalt von P25 `ai-result-verification` (Nachtrag 2026-12-18)
+
+Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a):
+
+- *Ablauf mit fünf Fragen:* Was war verlangt? Was wurde geändert, und war es verlangt?
+  Tut es das Verlangte? Was beweist der grüne Build? Kann ich es erklären?
+- *Geübt* wird zuerst an einem kurzen Beispiel im Modul (Spec und Diff mit eingebauten
+  Fehlern), dann an einem Change des eigenen Projekts. Kein eigenes Übungs-Repo.
+- *Erklären zu zweit:* Die andere Person wählt drei Stellen aus dem Diff. Ohne Note.
+- *Festgehalten* wird die Prüfung als Abschnitt im Pull Request.
+- *Begriffe:* `verification` und `hallucination`. Die Abgrenzung zur Validierung steht in
+  `process-waterfall`.
+- *Abgrenzung:* Tests werden gelesen, nicht geschrieben. Tests schreiben, Testarten und
+  Code-Qualität gehören zur Qualitätssicherung im 4. Jahrgang.
+
+*Geprüft (2026-12-18):* Das Beispiel wurde gebaut: Build grün mit 3 Tests trotz der vier
+eingebauten Fehler; die Ausgabe von `BookingCheck.java` in der Lösung ist die echte.
+
 ## Jahresrahmen
 
 ```
