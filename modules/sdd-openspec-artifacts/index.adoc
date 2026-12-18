@@ -28,7 +28,7 @@ that loop leaves behind, because the artefacts — not the commands — are what
 project is assessed on.
 
 .The openspec workflow — explore the idea with the agent, propose a specification, apply it (own)
-image::openspec-workflow.svg["A person with an idea; /openspec-explore leads to a discussion with an AI agent, /openspec-propose to a specification, /openspec-apply-change to the built application",800]
+image::openspec-workflow.jpeg["A person with an idea; /openspec-explore leads to a discussion with an AI agent, /openspec-propose to a specification, /openspec-apply-change to the built application",800]
 
 Everything rests on one distinction:
 
@@ -42,8 +42,8 @@ arrow { LineColor #5A6B7D; FontColor #21303F }
 skinparam shadowing false
 skinparam defaultFontName Helvetica
 
-rectangle "openspec/specs/\nthe target state\n*present tense*\nwhat is true today" as S #E4F0E4
-rectangle "openspec/changes/<id>/\none intention\n*future tense*\nwhat shall become true" as C #FAF0D9
+rectangle "openspec/specs/\nthe target state\n**present tense**\nwhat is true today" as S #E4F0E4
+rectangle "openspec/changes/<id>/\none intention\n**future tense**\nwhat shall become true" as C #FAF0D9
 rectangle "changes/archive/\nwhat was decided, and when" as A #E3ECF8
 C -down-> S : "archive: the delta\nfolds into the target state"
 C -right-> A : "the change moves"
@@ -63,7 +63,7 @@ while the work is being done, it belongs to the change.
 The whole life of one change, from the existing application to the archive:
 
 .The life of a change — the delta spec is built, synced into the target state, then archived (own)
-image::openspec-changes.svg["App and spec as input; /openspec-explore leads to a discussion, /openspec-propose to a delta spec, /openspec-apply-change builds the changes, /openspec-sync-specs folds the delta into the updated specification (new spec = old spec + delta spec), /openspec-archive-change moves the change into the archive",800]
+image::openspec-changes.jpeg["App and spec as input; /openspec-explore leads to a discussion, /openspec-propose to a delta spec, /openspec-apply-change builds the changes, /openspec-sync-specs folds the delta into the updated specification (new spec = old spec + delta spec), /openspec-archive-change moves the change into the archive",800]
 
 [cols="1,2",options="header"]
 |===
