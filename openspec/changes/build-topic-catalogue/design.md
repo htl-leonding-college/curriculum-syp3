@@ -69,6 +69,7 @@ unverändert bleiben.
 
 ```yaml
 meta:
+  site: https://htl-leonding-college.github.io/curriculum-syp3
   matura:
     edition: "2026"
     questions: 31
@@ -91,7 +92,6 @@ entries:
           - title: Lab minikube with persistent storage
             url: https://quarkus-seminar.github.io/2024-lab-minikube-pvc/
     matura: [15, 29]
-    missing: Module for Kubernetes is still planned
 
   - id: design-patterns
     area: modelling
@@ -138,8 +138,8 @@ Liste der Lücken heraus, sie erscheinen gesondert als „optional“.
 
 | Anzeige | Bedingung |
 |---|---|
-| vorhanden | mindestens ein Thema mit `status: ready` oder ein Link, kein `missing` |
-| teilweise | wie oben, aber mit `missing` |
+| vorhanden | mindestens ein Thema mit `status: ready` oder ein Link, und keine Bedingung für „teilweise“ |
+| teilweise | Material vorhanden, aber `missing`, ein Thema noch `planned`, oder der 3. oder 4. Jahrgang ist vorgesehen und hat kein eigenes Material |
 | Lücke | weder fertiges Thema noch Link |
 | optional | `optional: true` und kein Material |
 
@@ -175,7 +175,8 @@ nachgezogen werden müsste und dann veraltet.
 Verglichen wird nur, wenn die englische Zelle eines Moduls genau einer eingetragenen
 Benennung entspricht. Sammelzellen wie „class, attribute, data type“ bleiben außen vor.
 Vor dem Vergleich werden Groß- und Kleinschreibung, Formatierung und Klammerzusätze
-entfernt. Ein Konflikt wird gelöst, indem das Wort als Synonym (`also`) eingetragen oder
+entfernt. Nennt die deutsche Zelle mehrere Wörter, genügt es, wenn eines davon eingetragen
+ist. Ein Konflikt wird gelöst, indem das Wort als Synonym (`also`) eingetragen oder
 das Modul berichtigt wird.
 
 ### K8 — Prüfungen
