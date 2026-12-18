@@ -5,6 +5,7 @@
 **Module:** 44 von 57 Themen ready
 **Git:** gepusht bis einschließlich P25 `ai-result-verification` (D19) und
 der Freigabe von 29 Definitionen, auch `687990a` im Repo `fragenkatalog`.
+P26 `review-milestone-3` (D20) ist geschrieben, aber nur lokal.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.

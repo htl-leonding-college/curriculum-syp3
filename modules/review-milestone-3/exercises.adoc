@@ -1,0 +1,188 @@
+= Third milestone review — exercises
+:topic-id: review-milestone-3
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Find the gaps
+
+kind: drill
+
+The charter of a team has four objectives:
+
+. Trainers record attendance on their phones.
+. The club gets a monthly export.
+. Members see their own attendance.
+. The board of the club sees statistics.
+
+This is what you find in the repository and hear from the team:
+
+* `specs/attendance` has three scenarios. All of them were run on the deployed system, in the
+  browser of a laptop.
+* `specs/export` has two scenarios and the change is archived. The pull request says: "a month
+  with sessions: ok". Nothing is said about the second scenario, a month without sessions.
+* The change `add-member-view` is open; five of six tasks are ticked. "It is as good as
+  finished."
+* There is nothing about statistics. "We discussed that with the client; it is not needed any
+  more."
+* `specs/reminder-mail` has three scenarios, all passed.
+
+Make the coverage table. What is missing in each line, and what does the team have to do?
+
+.Solution
+[%collapsible]
+====
+[cols="2,3,3",options="header"]
+|===
+|Objective |State |To do
+
+|attendance
+|run, but on a laptop. The objective says _on their phones_
+|run the scenarios again on a phone
+
+|export
+|half covered: nobody knows what happens in a month without sessions
+|run the second scenario on the deployed system and record it
+
+|own attendance
+|not covered. A change that is not archived counts as open
+|finish it, run the scenarios, archive it. This is _needed_
+
+|statistics
+|dropped, but without a record
+|write the decision down and have the client confirm it, before the acceptance
+
+|–
+|`reminder-mail` has no objective
+|ask the client whether it is wanted. If not, remove it or at least do not extend it
+|===
+
+The last line is found only by whoever reads the table from right to left.
+====
+
+== Needed, known defect or left out?
+
+kind: drill
+
+These issues are still open in the milestone, four weeks before the acceptance. The
+acceptance criteria are: a trainer records a session on a phone; the monthly export opens in
+the spreadsheet program; a member sees only the own entries. Sort them.
+
+. Members see the entries of other members if they change the number in the address.
+. The logo is blurred on large screens.
+. The README does not say which environment variables have to be set.
+. A dark mode.
+. The button "save" is hidden behind the keyboard on small phones.
+. The export takes eight seconds.
+. Export as PDF as well; the trainers would like it.
+. The restore of the backup has never been tried.
+
+.Hints
+[%collapsible]
+====
+For each issue: which acceptance criterion fails without it? And: can somebody else run the
+system without it?
+====
+
+.Solution
+[%collapsible]
+====
+[cols="1,3",options="header"]
+|===
+|Group |Issues
+
+|*needed*
+|1: the criterion "only the own entries" fails, and personal data are disclosed. +
+3: nobody else can run the system. +
+5: the trainer cannot save on a phone. +
+8: a backup without a tested restore is a hope; the handover needs it.
+
+|*known defect*
+|2 and 6: they disturb, but the purpose is served.
+
+|*left out*
+|4 and 7: new functions. Number 7 is a wish of the users and goes into the list for the
+successor, with a reason.
+|===
+
+Number 6 can be discussed. If the criterion named a time, it would be needed. So the
+criterion decides, not the feeling.
+====
+
+== Estimate against reality
+
+kind: drill
+
+A team wrote down an estimate for every change:
+
+[cols="3,2,2",options="header"]
+|===
+|Change |Estimated (days) |Really (days)
+
+|record attendance |2–4 |5
+|book a session |3–5 |4
+|refuse a full session |1–2 |2
+|monthly export |2–3 |6
+|login with the school account |3–6 |10
+|deployment |1–2 |7
+|own attendance |2–3 |3
+|===
+
+. How many changes are within their range?
+. Compare the sum of the middle values with the sum of the real days. What is the factor?
+. Which three changes cause most of the difference, and what do they have in common?
+. What is the factor without these three?
+. Write the one sentence with a consequence.
+
+.Solution
+[%collapsible]
+====
+. Three of seven: book a session, refuse a full session, own attendance. None was finished
+  faster than its range.
+. Middle values: 3 + 4 + 1.5 + 2.5 + 4.5 + 1.5 + 2.5 = 19.5 days. Really: 5 + 4 + 2 + 6 + 10 +
+  7 + 3 = 37 days. The factor is about 1.9.
+. Export, login and deployment: 23 real days instead of 8.5. All three depend on something
+  outside the own code: the spreadsheet program of the club, the school account, the cloud.
+. The other four: 14 real days instead of 11, so about 1.3.
+. For example: "Our own code takes us about a quarter longer than we think, everything with an outside
+  dependency almost three times as long. So the accounts for the client and the installation
+  on the club's computer start tomorrow and not in the last week."
+
+A single factor of 1.9 for everything would be wrong in both directions: too pessimistic for
+the own code, too optimistic for the rest.
+====
+
+== Hold your own third milestone review
+
+kind: project
+
+*Before the review*, as a team:
+
+. Report what became of every finding of review 2, and put the scope decision into the
+  repository if there was one.
+. Fill in the coverage table with all objectives of your charter. Run every scenario on the
+  deployed system.
+. Sort the open issues of the milestone into _needed_, _known defect_ and _left out_, and
+  tidy the board accordingly.
+. Compare estimate and reality and write the one sentence.
+. Tag the version that is shown.
+
+*During the review*, with another team:
+
+. The reviewing team picks two acceptance criteria and operates the system. Your team is silent
+  and takes notes.
+. The reviewing team follows your README on a machine on which the project has never run.
+. Defects go on the list, with version, observation, severity and proposal.
+. Change roles.
+
+*Afterwards:* every defect of the group _needed_ becomes a change with a person and a sprint.
+
+*Check:* Somebody who was not at the review can read in the repository which criteria passed,
+which did not, and what is still done before the acceptance.

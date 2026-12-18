@@ -691,6 +691,20 @@ Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a):
 *Geprüft (2026-12-18):* Das Beispiel wurde gebaut: Build grün mit 3 Tests trotz der vier
 eingebauten Fehler; die Ausgabe von `BookingCheck.java` in der Lösung ist die echte.
 
+### D20 — Inhalt von P26 `review-milestone-3` (Nachtrag 2026-12-18)
+
+Aufbau wie die Reviews 1 und 2, samt Board (D17). Leitfrage: Könnte das Projekt heute
+abgenommen werden?
+
+- *Abdeckungstabelle:* jedes Ziel des Projektauftrags mit Abnahmekriterium, Szenario und
+  Ergebnis, auch die gestrichenen Ziele.
+- *Generalprobe:* Das prüfende Team bedient das deployte System, das eigene Team hilft
+  nicht (wie bei der Abnahme in `governance-acceptance`).
+- *Nichts Neues mehr:* offene Issues sind nötig, bekannter Mangel oder weggelassen.
+- *Schätzung gegen Wirklichkeit* mit einer Schlussfolgerung; verlangt von
+  `projekt-governance` (Szenario „Meilenstein-Review“). Die Güte der Schätzung wird
+  nicht beurteilt.
+
 ## Jahresrahmen
 
 ```

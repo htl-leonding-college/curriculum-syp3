@@ -684,6 +684,7 @@ topics:
     taught_in: jg3
     prerequisite_for: none
     requires: [review-milestone-2, governance-acceptance]
+    status: ready
 
   - id: ai-tutorial-graph
     title: "Tutorial: graph engineering with git worktrees"

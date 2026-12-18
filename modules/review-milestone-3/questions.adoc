@@ -1,0 +1,146 @@
+= Third milestone review — questions
+:topic-id: review-milestone-3
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== What does the third review ask, compared with the first two?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+The first asks whether the project has started properly, the second whether it will finish, the
+third whether it could be accepted. So the evidence changes too: first charter and first
+archived changes, then throughput and a deployed slice, now every objective covered and a system
+that others can operate. "That is still coming" was acceptable before; now it is a gap.
+
+Points the answer must contain:
+
+* Started properly, will finish, could be accepted
+* Evidence: objectives covered by scenarios that were run
+* After it comes the acceptance, so surprises have to appear now
+====
+
+== What is a coverage table, and why do you read it in both directions?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+It lists every objective of the charter with its acceptance criterion, the scenario that shows
+it and the result. From left to right it shows objectives without a scenario: something promised
+is missing. From right to left it shows capabilities without an objective: something was built
+that nobody ordered. Dropped objectives stay in the table, with the decision.
+
+Points the answer must contain:
+
+* Objective, criterion, scenario, result
+* Gap in one direction, unrequested work in the other
+* Dropped objectives remain, with a written decision
+====
+
+== Why does the team not touch the keyboard during the rehearsal, and why does it not explain anything?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Because at the acceptance the client operates the system, and nobody from the team stands next to
+the users later. A team shows the paths it knows work. Others take different ones and find the
+misleading label or the missing message. Every explanation the team wants to give is therefore a
+finding and is written down.
+
+Points the answer must contain:
+
+* Same condition as at the acceptance
+* The team knows which paths work and avoids the others
+* The need to explain is a finding
+====
+
+== The rehearsal with another team went without defects. Is the acceptance then certain?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+No. The rehearsal shows that outsiders can operate the system and that the criteria they tried are
+fulfilled. Whether the system meets the actual need, only the client can say; that is validation.
+Besides, only the criteria that were tried have been checked, with this version and on this
+device.
+
+Points the answer must contain:
+
+* The reviewing team does not replace the client
+* Verification against criteria, validation by the client
+* Valid only for the tried criteria and the named version
+====
+
+== After the third review nothing new is started. Why, and how do you sort what is still open?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+New functions bring new faults, and the time to find and correct them is missing. Every open issue
+goes into one of three groups: needed, if an acceptance criterion fails without it or nobody else
+can run the system; known defect, if it disturbs but the purpose is served; left out, with a
+reason. Needed issues stay in the milestone and have a person and a sprint. The list of what is
+left out goes into the handover.
+
+Points the answer must contain:
+
+* Reason: new faults, too little time
+* Needed, known defect, left out
+* The acceptance criterion decides, not the wish
+====
+
+== Your estimates were nearly all too low. What do you learn from that?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+First that it is a pattern and not bad luck, because the deviation always goes in the same
+direction. Then I look for the kind of work that is furthest outside the range. Often that is work
+with a dependency on others, such as accounts or deployment. From this follows a consequence: start
+such work earlier and give it a wider range. Multiplying everything by one factor does not help if
+the kinds of work differ so much.
+
+Points the answer must contain:
+
+* Same direction means a pattern
+* Distinguish by kind of work
+* A concrete consequence, not only the finding
+====
+
+== Which two roles does the reviewing team have, and what does it look for in each?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+As user it operates the deployed system and asks: can I fulfil the criterion without help, what
+happens if I do something wrong, do I understand the messages? As successor it reads the repository
+and asks: can I start the system with the README alone, do I find the decisions and their reasons,
+do I know what is not finished? Each finding names version, observation, severity and a proposal.
+
+Points the answer must contain:
+
+* User: operates the system without help
+* Successor: starts it and understands it from what is written
+* Findings with version, observation, severity, proposal
+====
