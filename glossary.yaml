@@ -16,7 +16,7 @@
 terms:
   # -------------------------------------------------------------- Projektmanagement
   - id: project
-    status: planned
+    status: ready
     en:
       term: project
       definition: >-
@@ -30,7 +30,7 @@ terms:
     source: own
 
   - id: output
-    status: planned
+    status: ready
     en:
       term: output
       definition: The product or service that a project delivers.
@@ -41,7 +41,7 @@ terms:
     source: own
 
   - id: outcome
-    status: planned
+    status: ready
     en:
       term: outcome
       definition: >-
@@ -55,7 +55,7 @@ terms:
     source: own
 
   - id: acceptance-criterion
-    status: planned
+    status: ready
     en:
       term: acceptance criterion
       definition: >-
@@ -70,7 +70,7 @@ terms:
 
   # ------------------------------------------------- Anforderungen und Spezifikation
   - id: requirement
-    status: planned
+    status: ready
     en:
       term: requirement
       definition: >-
@@ -84,7 +84,7 @@ terms:
     source: own
 
   - id: specification
-    status: planned
+    status: ready
     en:
       term: specification
       also: [spec]
@@ -99,7 +99,7 @@ terms:
     source: own
 
   - id: requirements-specification
-    status: planned
+    status: ready
     en:
       term: requirements specification
       definition: >-
@@ -113,7 +113,7 @@ terms:
     source: own
 
   - id: functional-specification
-    status: planned
+    status: ready
     en:
       term: functional specification
       definition: >-
@@ -138,7 +138,7 @@ terms:
 
   # ------------------------------------------------- Vorgehensmodelle und Auslieferung
   - id: version-control
-    status: planned
+    status: ready
     en:
       term: version control
       definition: >-
@@ -154,7 +154,7 @@ terms:
     source: own
 
   - id: continuous-integration
-    status: planned
+    status: ready
     en:
       term: continuous integration
       also: [CI]
@@ -170,7 +170,7 @@ terms:
     source: own
 
   - id: continuous-delivery
-    status: planned
+    status: ready
     en:
       term: continuous delivery
       definition: >-
@@ -186,7 +186,7 @@ terms:
     source: own
 
   - id: deployment
-    status: planned
+    status: ready
     en:
       term: deployment
       definition: >-
@@ -202,7 +202,7 @@ terms:
 
   # ------------------------------------------------------------- Container und Betrieb
   - id: image
-    status: planned
+    status: ready
     en:
       term: image
       also: [container image]
@@ -218,7 +218,7 @@ terms:
     source: own
 
   - id: container
-    status: planned
+    status: ready
     en:
       term: container
       definition: >-
@@ -233,7 +233,7 @@ terms:
     source: own
 
   - id: orchestration
-    status: planned
+    status: ready
     en:
       term: orchestration
       also: [container orchestration]
@@ -251,7 +251,7 @@ terms:
 
   # ---------------------------------------------------------- Arbeiten mit KI-Agenten
   - id: ai-agent
-    status: planned
+    status: ready
     en:
       term: AI agent
       also: [agent]

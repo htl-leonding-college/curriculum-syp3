@@ -18,7 +18,7 @@
 - [x] 2.3 Abgleich mit den Terminologie-Abschnitten der Module nach K7; Prüfung: Tests für abweichende Übersetzung, Synonym, Klammerzusatz, Sammelzelle und beide Spaltenreihenfolgen
 - [x] 2.4 `glossary.yaml` mit den 16 Begriffen der ersten Lieferung als Entwurf (`planned`), abgestimmt mit den Aussagen der Module; Prüfung: `--only glossary` ohne Befund
 - [x] 2.5 Dokumentation des Glossars und der Freigabe in `README.adoc`; Prüfung: der beschriebene Weg führt bei einem Testbegriff von `planned` zu `ready`
-- [ ] 2.6 Freigabe der 16 Definitionen durch den Lehrenden; Prüfung: alle 16 stehen auf `ready`, die Prüfung ist ohne Befund
+- [x] 2.6 Freigabe der 16 Definitionen durch den Lehrenden; Prüfung: alle 16 stehen auf `ready`, die Prüfung ist ohne Befund
 
 ## 3. Seiten und Testverzeichnis
 
