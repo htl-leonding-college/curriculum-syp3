@@ -466,7 +466,7 @@ terms:
     source: own
 
   - id: validation
-    status: planned
+    status: ready
     en:
       term: validation
       definition: >-

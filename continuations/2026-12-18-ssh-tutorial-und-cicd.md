@@ -3,9 +3,10 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich P25 `ai-result-verification` (D19) und
-der Freigabe von 29 Definitionen, auch `687990a` im Repo `fragenkatalog`.
-P26 `review-milestone-3` (D20) ist geschrieben, aber nur lokal.
+**Git:** gepusht bis einschließlich P26 `review-milestone-3` (D20) und
+der Freigabe von 30 Definitionen, auch `687990a` im Repo `fragenkatalog`.
+Es fehlen drei Module: `uml-use-case` (L23), `revealjs-presentations` (P24),
+`assessment-written-and-oral`. Der Lehrende will damit noch warten (2026-12-18).
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -98,7 +99,7 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  29 Definitionen sind freigegeben; Entwurf: `validation`.
+  30 Definitionen sind freigegeben, es gibt keine offenen Entwürfe.
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
 * **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux
