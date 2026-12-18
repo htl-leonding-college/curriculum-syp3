@@ -298,7 +298,7 @@ terms:
 
   # ---------------------------------------------------------- Arbeiten mit KI-Agenten
   - id: cluster
-    status: planned
+    status: ready
     en:
       term: cluster
       definition: >-
@@ -313,7 +313,7 @@ terms:
     source: own
 
   - id: pod
-    status: planned
+    status: ready
     en:
       term: pod
       definition: >-
@@ -327,7 +327,7 @@ terms:
     source: own
 
   - id: scaling
-    status: planned
+    status: ready
     en:
       term: scaling
       definition: >-
