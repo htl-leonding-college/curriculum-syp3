@@ -2,7 +2,7 @@
 # Stoffkatalog SYP/ITP über die Jahrgänge 3 bis 5: wo ein Thema eingeführt,
 # vertieft und zur Matura geprüft wird.
 #
-# Regeln (build-topic-catalogue/design.md — K1 bis K5):
+# Regeln (openspec/changes/archive/2026-12-18-build-topic-catalogue/design.md — K1 bis K5):
 #   * Nur Verweise, kein Stoff. Definitionen stehen in glossary.yaml.
 #   * topics: IDs aus curriculum.yaml. Titel, Jahrgang und Stand kommen von
 #     dort und stehen hier nicht.

@@ -90,7 +90,8 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 * **Neue Linie:** 3. Jg ordnet Konzepte und Technologien ein und nutzt sie, mit Wert auf
   Begriffsbestimmungen; 4. Jg wiederholt und geht ins Detail. Das Curriculum des 3. Jg
   bleibt 2026/27, wie es ist.
-* **Change `build-topic-catalogue`** (19/19 Aufgaben, noch nicht archiviert): `catalogue.yaml` (33 Einträge,
+* **Change `build-topic-catalogue`** ist archiviert (`openspec/changes/archive/2026-12-18-…`),
+  die Specs stehen in `openspec/specs/curriculum/`: `catalogue.yaml` (33 Einträge,
   Verweise und Maturanummern) und `glossary.yaml` (16 zweisprachige Definitionen) liegen
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im

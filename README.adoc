@@ -290,4 +290,5 @@ Entscheidungen und offene Punkte stehen in `openspec/changes/`:
 
 * `define-syp3-curriculum` — Inhalt, Jahresrahmen, Sequenz
 * `setup-curriculum-repository` — Repository, Prüfung, Generatoren, Publikation
-* `build-topic-catalogue` — Stoffkatalog über die Jahrgänge 3 bis 5, Begriffe
+* `archive/2026-12-18-build-topic-catalogue` — Stoffkatalog über die Jahrgänge 3 bis 5,
+  Begriffe (abgeschlossen; der geltende Stand steht in `openspec/specs/`)

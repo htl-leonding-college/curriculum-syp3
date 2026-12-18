@@ -4,7 +4,7 @@ Der Stoffkatalog (``catalogue.yaml``) verweist über die Jahrgänge 3 bis 5 auf
 Material, das Glossar (``glossary.yaml``) trägt die maßgeblichen Definitionen.
 Was ``curriculum.yaml`` schon weiß — Titel, Jahrgang, Bearbeitungsstand —, steht
 in keiner der beiden Dateien, sondern wird hier abgeleitet
-(build-topic-catalogue/design.md — K1, K2, K5, K6).
+(openspec/changes/archive/2026-12-18-build-topic-catalogue/design.md — K1, K2, K5, K6).
 """
 
 from __future__ import annotations

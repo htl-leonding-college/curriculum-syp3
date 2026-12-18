@@ -1,7 +1,7 @@
 # ============================================================================
 # Maßgebliche Begriffsbestimmungen für SYP und ITP, Jahrgänge 3 bis 5.
 #
-# Regeln (build-topic-catalogue/design.md — K6, K7):
+# Regeln (openspec/changes/archive/2026-12-18-build-topic-catalogue/design.md — K6, K7):
 #   * status: planned = Entwurf, der Text erscheint NICHT auf der Site.
 #             ready   = vom Lehrenden freigegeben. Agenten setzen das nie
 #                       von sich aus.
