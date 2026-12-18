@@ -1,0 +1,282 @@
+= Describing an application of several services
+:topic-id: compose-basics
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Say which problem a compose file solves, and place it between the
+  `Dockerfile` and the orchestrator
+* [[lo-2]] Read a compose file and match every line to the `docker run` option it
+  replaces
+* [[lo-3]] Start an application of several services, look at its state and its
+  logs, and remove it again
+* [[lo-4]] Explain what _declarative_ means, using the second `docker compose up`
+* [[lo-5]] Tell `stop` and `down` apart
+
+== From typed commands to a file
+
+So far you have started every container with a command of its own. For two
+containers that talk to each other it already took three commands:
+
+[source,bash]
+----
+docker network create lab-net
+docker run -d --name web --network lab-net -p 8081:80 \
+  -v "$PWD/html:/usr/share/nginx/html:ro" nginx:1.27
+docker run -d --name cache --network lab-net redis:7-alpine
+----
+
+It works — and the knowledge of how the application is put together now lives in
+your shell history. The next person in the team has to ask you. *Docker Compose*
+moves that knowledge into a file which is committed like source code:
+
+[source,yaml]
+.compose.yaml
+----
+services:
+  web:                                  # <1>
+    image: nginx:1.27                   # <2>
+    ports:
+      - "8081:80"                       # <3>
+    volumes:
+      - ./html:/usr/share/nginx/html:ro # <4>
+  cache:
+    image: redis:7-alpine
+----
+<1> a *service* (Dienst): its name is also the name under which the others reach it
+<2> the image, with its version — the same rule as on the command line
+<3> host port first, container port second, in quotation marks
+<4> a bind mount; the path is relative to the file, so it works on every machine
+
+One command starts everything:
+
+[source,bash]
+----
+docker compose up -d
+----
+
+Nothing in the file is new. Every line is an option you have typed before:
+
+[cols="1,1",options="header"]
+|===
+|On the command line |In the compose file
+
+|`docker run … nginx:1.27`
+|`image: nginx:1.27`
+
+|`--name web`
+|the key `web:` under `services:`
+
+|`-p 8081:80`
+|`ports:`
+
+|`-v "$PWD/html:…"`
+|`volumes:`
+
+|`-e LOG_LEVEL=info`
+|`environment:`
+
+|`docker network create`, `--network`
+|nothing — Compose creates one network for the file and puts every service in it
+|===
+
+== Where it sits in the project flow
+
+Three descriptions, three questions. They do not compete; each one takes the
+result of the one before it.
+
+[plantuml,compose-in-the-flow,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+rectangle "Dockerfile\n<i>What is in one image?" as D #FAF0D9
+rectangle "image" as I #E3ECF8
+rectangle "compose.yaml\n<i>Which services make up\n<i>the application?" as C #FAF0D9
+rectangle "application on\n**one** machine" as A #E4F0E4
+rectangle "Kubernetes manifest\n<i>How does it keep running\n<i>on a cluster?" as K #FAF0D9
+rectangle "application on\n**many** machines" as M #E4F0E4
+
+D --> I : docker build
+I --> C : is named in
+C --> A : docker compose up
+I --> K : is named in
+K --> M : kubectl apply
+@enduml
+----
+
+[cols="1,2,2",options="header"]
+|===
+|Step in the project |What you need |Tool
+
+|Develop and test
+|the application and its database on your own computer, the same for the whole
+ team
+|*Docker Compose*
+
+|Integrate
+|images, built and tested by the pipeline from a commit
+|GitHub Actions
+
+|Deploy to one server
+|the same services, started from the published images
+|Docker Compose
+
+|Deploy to a cluster
+|containers that are distributed, scaled and replaced automatically
+|an orchestrator such as Kubernetes
+|===
+
+Compose starts containers on one machine and leaves them there. If the machine
+fails, the application is gone. Moving containers to another machine is
+{glossary}#orchestration[orchestration^], and that is a different tool.
+
+== Describe the state, not the steps
+
+`docker run` is an instruction: _do this now_. A compose file is a description:
+_this is how it shall be_. That is the difference between *imperative* and
+*declarative* (deklarativ), and you can watch it. Start the application, then
+change the host port in the file from `8081` to `8082` and run the same command
+again:
+
+----
+$ docker compose up -d
+ Container lab-site-cache-1 Running
+ Container lab-site-web-1 Recreated
+ Container lab-site-web-1 Started
+----
+
+Compose compared the file with what is running. `cache` already matched, so it was
+left alone; `web` did not, so it was replaced. Run the command a third time and
+nothing happens at all:
+
+----
+$ docker compose up -d
+ Container lab-site-cache-1 Running
+ Container lab-site-web-1 Running
+----
+
+That is why there is no separate "update" command, and why the file can be trusted:
+what is described is what runs. You will meet the same idea again in Kubernetes —
+and you know it from `openspec/specs/`, where the target state is described and
+the change is derived from it.
+
+== The commands you need
+
+All of them are run in the directory that contains `compose.yaml`.
+
+[cols="2,3",options="header"]
+|===
+|Command |What it does
+
+|`docker compose up -d`
+|brings the application to the described state, in the background
+
+|`docker compose ps`
+|lists the services; with `-a` also those that have stopped
+
+|`docker compose logs -f web`
+|shows what a service writes, and follows it; without a name, all services
+
+|`docker compose exec web sh`
+|opens a shell in the running container of a service
+
+|`docker compose config`
+|checks the file and prints how Compose understood it
+
+|`docker compose stop`
+|stops the containers and keeps them; `start` continues
+
+|`docker compose down`
+|stops and *removes* the containers and the network
+|===
+
+`stop` and `down` are easily confused. After `stop` the containers still exist,
+including anything written into them. After `down` they are gone, and the next
+`up` starts fresh ones from the images. Files on the host and named volumes
+survive both.
+
+.The name of the project
+NOTE: Compose names everything after the directory: in `lab-site/` the containers
+are called `lab-site-web-1` and `lab-site-cache-1`, the network
+`lab-site_default`. Two applications in two directories therefore do not get in
+each other's way — as long as they do not want the same host port.
+
+== Decisions
+
+* The file is called `compose.yaml`, lies in the root of the repository and is
+  committed.
+* The command is `docker compose`, with a space. `docker-compose` is the old,
+  separate program.
+* Every image has a version tag. `latest` is not used, in the compose file either.
+* No `container_name:` and no `version:`. Compose assigns unique names itself, and
+  `version:` is obsolete.
+* An application of more than one container is started with Compose, not with a
+  list of commands in the README.
+
+== Pitfalls
+
+* *Indentation.* YAML nests by spaces, never by tabs. One space too few and the
+  message is `did not find expected key`. `docker compose config` finds it before
+  `up` does.
+* *Ports without quotation marks.* YAML can read `22:22` as a number in base 60.
+  Always write `"8081:80"`.
+* *Running the command in the wrong directory:* `no configuration file provided`.
+* *Changing something inside a container.* The next `down` and `up` discards it.
+  Change the file or the image.
+* *Taking Compose for an orchestrator.* It starts what is described on one machine;
+  nobody moves the containers when that machine fails.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|English |Deutsch
+
+|service
+|Dienst
+
+|compose file
+|Compose-Datei
+
+|declarative / imperative
+|deklarativ / imperativ
+
+|desired state
+|Sollzustand
+
+|host port, container port
+|Port am Host, Port im Container
+
+|orchestration
+|Orchestrierung
+|===
+
+The binding definitions of _service_, _container_, _image_ and _orchestration_ are
+in the {glossary}[list of definitions^].
+
+== Further reading
+
+* https://docs.docker.com/compose/[Docker documentation: Docker Compose^]
+* https://docs.docker.com/reference/compose-file/[Docker documentation: Compose file
+  reference^] — every key, with examples
+* Module `docker-basics` — the same two containers, started by hand
+* Module `compose-multi-service` — an application with a database

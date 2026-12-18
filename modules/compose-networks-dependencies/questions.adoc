@@ -1,0 +1,142 @@
+= Networks, dependencies and start order — questions
+:topic-id: compose-networks-dependencies
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== How does the application find its database, and why not at `localhost`?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Compose creates a network for the application and puts every service into it. In this
+network the name of the service is resolved to the current IP address of its container.
+The address of the database is therefore simply `db:5432`.
+
+`localhost` always means "this machine itself", and for a program in a container that
+is its own container. The application would ask itself for a database. On the laptop,
+without containers, `localhost` was right, because both programs ran on the same
+machine.
+
+Points the answer must contain:
+
+* One network per application, created by Compose
+* The service name is resolved to the address; IP addresses change
+* `localhost` in a container is the container itself
+====
+
+== Which services of your application publish a port, and why?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Only those that somebody outside has to reach: the web interface or the API. The
+database does not publish any. The application reaches it through the common network,
+on the container port, without `ports:`.
+
+A published port is open for everybody who can reach the host. For a look into the
+database `docker compose exec db psql …` is enough. If a port is needed for a tool on
+one's own computer, it is bound to `127.0.0.1`.
+
+Points the answer must contain:
+
+* `ports:` connects host and container, not two services
+* Publish the application, not the database
+* Reason: every open port can be attacked
+* Between services the container port counts
+====
+
+== `depends_on: [db]` is in the file, and the application still fails at the start. Why?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The short form of `depends_on` controls only the order. The container of the database
+is started first, then that of the application. Started means that the process exists.
+PostgreSQL still needs a few seconds to set up its data directory, and during this time
+it refuses connections.
+
+The application connects immediately, receives `connection refused` and exits. Whether
+that happens depends on the speed of the machine and on whether the volume already
+exists. That is why the mistake often appears only on somebody else's computer.
+
+Points the answer must contain:
+
+* Order of starting is not readiness
+* _Started_ = process exists; _ready_ = accepts connections
+* The effect depends on timing, so "it works for me" proves nothing
+====
+
+== How do you make a service wait until the database is ready?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+The database gets a health check: a command that is run regularly in the container, for
+PostgreSQL `pg_isready`. The application states `depends_on` in the long form with
+`condition: service_healthy`.
+
+[source,yaml]
+----
+  app:
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U reader -d reader"]
+      interval: 5s
+      retries: 10
+----
+
+Compose starts the database, repeats the check until it succeeds, and only then starts
+the application. A fixed `sleep` would be too short on one machine and too long on
+another.
+
+The condition applies only to the start. If the database fails later, the application
+itself has to cope with it.
+
+Points the answer must contain:
+
+* Health check on the database, condition on the application
+* `pg_isready` or a comparable command that tests the ability to work
+* Better than `sleep`, because it asks instead of guessing
+* Applies to the start, not to failures during operation
+====
+
+== Two messages: `no such host` and `connection refused`. What is the difference?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+`no such host` comes from the name resolution. There is no running service with this
+name, so the request never left. The cause is a typing error in the address, or the
+other service has stopped.
+
+`connection refused` comes later: the name was resolved and the machine was reached, but
+no program listens on this port. Either the service is not ready yet, or the port is
+wrong. If the address in the message is `127.0.0.1` or `[::1]`, the application is
+asking itself — `localhost` in the configuration.
+
+Points the answer must contain:
+
+* `no such host` = name wrong or service not running
+* `connection refused` = host reached, nothing listens on the port
+* The address in the message distinguishes `localhost` from the other service
+====

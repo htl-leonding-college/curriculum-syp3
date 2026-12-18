@@ -232,6 +232,53 @@ terms:
         anderen abgeschottet ist und seine Umgebung mitbringt.
     source: own
 
+  - id: service
+    status: planned
+    en:
+      term: service
+      definition: >-
+        A part of an application that runs on its own and offers something to the
+        others, which reach it under a fixed name.
+    de:
+      term: Dienst
+      also: [Service]
+      definition: >-
+        Ein Teil einer Anwendung, der eigenständig läuft und den anderen etwas
+        anbietet. Sie erreichen ihn unter einem festen Namen.
+    source: own
+
+  - id: declarative-description
+    status: planned
+    en:
+      term: declarative description
+      also: [declarative]
+      definition: >-
+        A description of the state that shall exist. The steps that lead there are
+        left to a tool. The opposite, giving the steps, is called imperative.
+    de:
+      term: deklarative Beschreibung
+      also: [deklarativ]
+      definition: >-
+        Eine Beschreibung des Zustands, der herrschen soll. Die Schritte dorthin
+        bleiben einem Werkzeug überlassen. Das Gegenteil, die Vorgabe der Schritte,
+        heißt imperativ.
+    source: own
+
+  - id: health-check
+    status: planned
+    en:
+      term: health check
+      definition: >-
+        A test that is repeated regularly and shows whether a service can do its
+        work, and not only whether its process exists.
+    de:
+      term: Zustandsprüfung
+      also: [Healthcheck]
+      definition: >-
+        Eine regelmäßig wiederholte Prüfung, die zeigt, ob ein Dienst seine Arbeit
+        tun kann, und nicht nur, ob sein Prozess existiert.
+    source: own
+
   - id: orchestration
     status: ready
     en:

@@ -1,0 +1,309 @@
+= Networks, dependencies and start order
+:topic-id: compose-networks-dependencies
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+:glossary: https://htl-leonding-college.github.io/curriculum-syp3/glossary.html
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Explain how services find each other, and why `localhost` is wrong inside
+  a container
+* [[lo-2]] Decide which services publish a port and which do not
+* [[lo-3]] Tell _started_ from _ready_, and say what `depends_on` alone does not do
+* [[lo-4]] Give a service a health check, and let another service wait for it
+* [[lo-5]] Deduce from an error message whether the name, the port or the time is
+  wrong
+
+== Services find each other by name
+
+Compose creates one network per application and puts every service into it. In this
+network Docker answers the question "which address does `db` have?". The name of the
+service is therefore the only address you ever write down:
+
+[source,bash]
+----
+$ docker compose exec app getent hosts db
+172.19.0.2        db  db
+----
+
+The number changes when a container is replaced. The name does not.
+
+The commonest mistake follows from a habit. On your laptop the database is at
+`localhost`. *Inside a container, `localhost` is the container itself.* An application
+that looks for its database at `localhost:5432` asks itself, and nobody is listening:
+
+----
+app-1  | dial tcp [::1]:5432: connect: connection refused
+----
+
+[plantuml,compose-localhost,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+
+actor "browser on\nthe host" as U
+rectangle "network lab-reader_default" as N #F0F2F5 {
+  rectangle "**app**\nlistens on 8080" as A #E4F0E4
+  rectangle "**db**\nlistens on 5432" as B #E3ECF8
+}
+
+U --> A : "localhost:8083\n(published)"
+A --> B : "db:5432"
+A --> A : "localhost:5432\nis app itself:\nnobody listens"
+U ..> B : "no published port:\nnot reachable"
+@enduml
+----
+
+== What is published, and what is not
+
+`ports:` opens a door from the host into the network. Inside the network no door is
+needed: `app` reaches `db` on port 5432 although the file does not mention that port.
+
+[cols="1,1,2",options="header"]
+|===
+|Service |`ports:` |Why
+
+|the application
+|yes
+|people reach it with a browser
+
+|the database
+|no
+|only the application talks to it
+
+|a tool for administration
+|only on your own computer
+|bind it to the host itself: `"127.0.0.1:8084:8080"`
+|===
+
+Every published port is a port somebody else can try. A database with a weak password
+and `ports: "5432:5432"` on a server with a public address is found within a short
+time. To look into the database you do not need a port, only
+`docker compose exec db psql -U reader`.
+
+== Started is not ready
+
+In the previous lesson the application gave up because the database was not ready. The
+obvious idea is to state the dependency:
+
+[source,yaml]
+----
+services:
+  app:
+    depends_on:
+      - db
+----
+
+Try it: the application still exits. `depends_on` in this short form controls only the
+*order* in which the containers are started. It waits until the process of `db`
+exists, not until PostgreSQL accepts connections.
+
+Compose cannot know when a service is ready. The service has to say so. That is a
+*health check*: a command that is run regularly inside the container and whose exit
+code means "I can work" or "I cannot".
+
+[source,yaml]
+.compose.yaml — the two additions
+----
+services:
+  app:
+    image: miniflux/miniflux:2.3.6
+    depends_on:
+      db:
+        condition: service_healthy      # <1>
+    # … ports and environment as before
+
+  db:
+    image: postgres:17-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U reader -d reader"] # <2>
+      interval: 5s                      # <3>
+      timeout: 3s
+      retries: 10                       # <4>
+      start_period: 10s                 # <5>
+    # … environment and volumes as before
+----
+<1> wait until the health check of `db` succeeds
+<2> `pg_isready` comes with PostgreSQL and asks the database whether it accepts
+    connections; the check runs *inside* `db`, so here `localhost` is right
+<3> the pause between two checks
+<4> after so many failures in a row the service counts as `unhealthy`
+<5> during this time failures do not count; the service is still starting
+
+[plantuml,compose-start-order,svg]
+----
+@startuml
+<style>
+sequenceDiagram {
+  participant { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+  arrow { LineColor #5A6B7D; FontColor #21303F }
+  lifeLine { LineColor #7C93AD }
+  note { BackgroundColor #FAF0D9; LineColor #7C93AD; FontColor #21303F }
+}
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+hide footbox
+
+participant "docker compose" as C
+participant db
+participant app
+
+C -> db : start container
+note right of db : started,\nbut not ready
+C -> db : pg_isready?
+db --> C : no
+C -> db : pg_isready?
+db --> C : yes → healthy
+C -> app : start container
+app -> db : connect to db:5432
+db --> app : ok
+@enduml
+----
+
+Now a single command is enough, and it takes a few seconds longer because it waits:
+
+----
+$ docker compose up -d
+ Container lab-reader-db-1 Started
+ Container lab-reader-db-1 Waiting
+ Container lab-reader-db-1 Healthy
+ Container lab-reader-app-1 Started
+
+$ docker compose ps
+SERVICE   STATUS
+app       Up 2 seconds
+db        Up 8 seconds (healthy)
+----
+
+.Why `-h localhost` is in the check
+NOTE: While the image sets up a new database, it runs a temporary server that answers
+only inside the container, through a file instead of the network. Without `-h`,
+`pg_isready` asks that server and reports success too early. With `-h localhost` it asks
+over the network — the way the application will. A health check must test what the
+others really need.
+
+== What it does not solve
+
+The condition applies to the *start*. If the database fails later, Compose does not
+stop the application. An application must therefore be able to cope with a lost
+connection: report the error, try again, recover. The reader does that: with the
+database stopped it answers `503`, and as soon as the database is back it answers
+`200` again — without a restart.
+
+`restart: unless-stopped` starts a service again whenever it exits. It belongs on a
+server. It is not a replacement for the health check: the application would crash and
+restart until it happens to fit, and the log would be full of errors that are none.
+
+Kubernetes has the same idea under the name _probe_.
+
+== Name, port or time?
+
+Three messages, three causes. Whoever can tell them apart saves an hour.
+
+[cols="3,2,3",options="header"]
+|===
+|Message |What is wrong |What to do
+
+|`lookup database on 127.0.0.11:53: no such host`
+|*the name* — there is no running service called `database`
+|compare the address with the service names in the file; `docker compose ps -a`
+
+|`dial tcp [::1]:5432: connection refused`
+|*the host* — the application asks itself
+|replace `localhost` by the name of the service
+
+|`dial tcp 172.19.0.2:5432: connection refused`
+|*the time* or *the port* — `db` was found, nothing listens there yet
+|health check; if the service is healthy, check the *container* port
+
+|`password authentication failed`
+|neither — the connection works
+|compare the password with the one the volume was created with
+
+|`dependency failed to start: container … is unhealthy`
+|the health check fails
+|`docker compose logs db`, then run the check by hand with `exec`
+|===
+
+== Decisions
+
+* Services address each other by the name of the service, never by an IP address and
+  never by `localhost`.
+* Only what a person has to reach publishes a port. The database does not.
+* Every database in a compose file has a health check, and every service that needs
+  it waits with `condition: service_healthy`.
+* No `sleep` in a start script. A fixed waiting time is too short on one machine and
+  too long on the next.
+* One network per application, the one Compose creates. Separate networks for
+  separate groups of services exist, but two or three services do not need them.
+
+== Pitfalls
+
+* `localhost` in the address of the database.
+* Using the *host* port between services: `db:15432` fails although `15432:5432` is
+  published. Inside the network only the container port counts.
+* `depends_on` as a list, in the belief that it waits until the service is ready.
+* A condition `service_healthy` without a health check on the other side:
+  `container … has no healthcheck configured`.
+* A health check that calls a program the image does not contain. The service works
+  and is still `unhealthy`; `curl` is missing in many small images.
+* Publishing the database port "for a moment" and committing it.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|English |Deutsch
+
+|service
+|Dienst
+
+|health check
+|Zustandsprüfung, Healthcheck
+
+|dependency
+|Abhängigkeit
+
+|start order
+|Startreihenfolge
+
+|started / ready
+|gestartet / betriebsbereit
+
+|name resolution
+|Namensauflösung
+
+|to publish a port
+|einen Port veröffentlichen
+|===
+
+The binding definitions of _service_ and _health check_ are in the
+{glossary}[list of definitions^].
+
+== Further reading
+
+* https://docs.docker.com/compose/how-tos/startup-order/[Docker documentation: control
+  startup order^]
+* https://docs.docker.com/compose/how-tos/networking/[Docker documentation: networking in
+  Compose^]
+* https://www.postgresql.org/docs/17/app-pg-isready.html[PostgreSQL documentation:
+  pg_isready^]
+* Module `compose-multi-service` — the application used here
+* Module `docker-basics` — containers in a shared network

@@ -1,0 +1,173 @@
+= Describing an application of several services — questions
+:topic-id: compose-basics
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Which problem does a compose file solve, and where does it sit in the project flow?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+An application usually consists of several containers: the program, its database,
+perhaps a cache. Started by hand, each needs a command of its own with ports,
+volumes and a common network. That knowledge is then in somebody's shell history.
+A compose file writes it down, is committed with the source code, and one command
+starts everything.
+
+[plantuml,q-compose-in-the-flow,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+left to right direction
+rectangle "Dockerfile\none image" as D #FAF0D9
+rectangle "compose.yaml\none application,\none machine" as C #E4F0E4
+rectangle "Kubernetes manifest\none application,\na cluster" as K #E3ECF8
+D --> C
+D --> K
+@enduml
+----
+
+It stands between two other descriptions. The `Dockerfile` says what is in *one*
+image. The compose file says which services make up the application on *one*
+machine. An orchestrator such as Kubernetes keeps the application running on *many*
+machines. In the project, Compose is used for development and testing, and for
+deployment to a single server.
+
+Points the answer must contain:
+
+* Several containers, started and connected by one committed file
+* `Dockerfile` = one image; Compose = one application on one machine;
+  orchestrator = cluster
+* Used in development and testing, and on a single server
+* Compose does not move containers when the machine fails
+====
+
+== Explain this compose file line by line
+
+covers: lo-2
+
+[source,yaml]
+----
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8081:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+  cache:
+    image: redis:7-alpine
+----
+
+.Answer
+[%collapsible]
+====
+Two services, `web` and `cache`. The key is the name of the service, and it is also
+the name under which the other service reaches it.
+
+`image` names the image with its version. `ports` publishes container port 80 on
+host port 8081: host first, then container. It replaces `-p 8081:80`. `volumes`
+mounts the directory `html` next to the file into the container, read-only; it
+replaces `-v`.
+
+`cache` publishes no port. It can be reached by `web`, but not from the host. No
+network is mentioned, because Compose creates one and puts both services in it.
+
+Points the answer must contain:
+
+* Service name = name in the network
+* Port order: host, then container
+* Bind mount relative to the file, `:ro` = read-only
+* `cache` is reachable inside the network only; the network is created
+  automatically
+====
+
+== The application does not respond. Which commands do you use, and in which order?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+From the overview to the detail:
+
+. `docker compose ps -a` — is every service running, or has one exited? Without `-a`
+  a stopped service is simply missing from the list.
+. `docker compose logs <service>` — what did it write before it stopped? The reason
+  is usually in the last lines.
+. `docker compose config` — did Compose understand the file the way it was meant?
+. `docker compose exec <service> sh` — look from the inside, if it is running.
+
+After the repair, `docker compose up -d` brings the application to the described
+state. `docker compose down` removes it completely.
+
+Points the answer must contain:
+
+* `ps -a` first, then `logs`, then `exec`
+* `-a`, because stopped services are otherwise invisible
+* The repair goes into the file, not into the running container
+====
+
+== What does "declarative" mean? Use `docker compose up` as your example.
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+Imperative means giving the steps: create a network, start this container, start
+that one. Declarative means describing the state that shall exist and leaving the
+steps to the tool.
+
+The second `docker compose up -d` shows it. Compose compares the file with what is
+running. If nothing has changed, it does nothing. If the port of one service has
+changed, exactly that container is replaced and the others keep running. The same
+command is used for the first start and for every change.
+
+The advantage: the file says what is running. With a list of commands you would have
+to know which of them have already been executed. Kubernetes works the same way, on
+a cluster.
+
+Points the answer must contain:
+
+* Imperative = steps, declarative = target state
+* Compose compares the described with the actual state
+* Only what differs is replaced; repeating the command is harmless
+* Another example: Kubernetes, or the target state in `openspec/specs/`
+====
+
+== What is the difference between `docker compose stop` and `docker compose down`?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+`stop` ends the processes and keeps the containers. `docker compose ps -a` lists
+them as `Exited`, and `start` continues with the same containers.
+
+`down` ends them and removes the containers and the network. The next `up` creates
+new ones from the images.
+
+Both leave files on the host and named volumes alone. Only `down -v` deletes the
+named volumes too, and with them the data.
+
+Points the answer must contain:
+
+* `stop`: containers remain, `start` continues
+* `down`: containers and network are removed
+* Named volumes survive `down`; `-v` deletes them
+====

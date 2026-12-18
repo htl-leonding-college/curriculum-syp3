@@ -623,6 +623,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [docker-volumes-config]
+    status: ready
 
   - id: compose-multi-service
     title: Application with a database
@@ -634,6 +635,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-basics]
+    status: ready
 
   - id: compose-networks-dependencies
     title: Networks, dependencies and start order
@@ -645,6 +647,7 @@ topics:
     taught_in: jg3
     prerequisite_for: jg4
     requires: [compose-multi-service]
+    status: ready
 
   - id: revealjs-presentations
     title: Presentations from the same source

@@ -1,0 +1,138 @@
+= Application with a database — questions
+:topic-id: compose-multi-service
+:icons: font
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Describe an application with a database as a compose file
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+Two services. `app` is the program; it publishes a port, because people have to reach
+it. `db` is the database; it publishes none, because only `app` talks to it.
+
+`app` receives the address of the database as an environment variable. The host name
+in it is simply `db`, the name of the service. `db` receives user, password and
+database name, and a named volume for its data directory. The volume is declared at
+the end of the file.
+
+Points the answer must contain:
+
+* Two services with separate tasks, each with a pinned image
+* The service name is the host name
+* Only the application publishes a port
+* A named volume for the data of the database
+====
+
+== Which command deletes the data of your database?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+Only `docker compose down -v`, or deleting the volume directly with
+`docker volume rm`.
+
+`stop` keeps everything. `down` removes the containers and the network but leaves
+named volumes alone, so the next `up` finds the old data. The data do not lie in the
+container but on the volume; that is why containers may be replaced at any time.
+
+Without a volume in the file the answer would be different: the data would then be
+lost to you with the first `down`.
+
+Points the answer must contain:
+
+* `down` keeps named volumes, `down -v` deletes them
+* The data lie on the volume, not in the container
+* The container is disposable, the volume is not
+====
+
+== How does the password get into the database service without being in the repository?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+The compose file contains only a placeholder such as `${DB_PASSWORD}`. Compose
+replaces it with the value from the file `.env` next to it. `.env` is listed in
+`.gitignore`. A file `.env.example` with the names but without values is committed, so
+that the others know what they have to set.
+
+If the value is missing, Compose warns and uses an empty string. With
+`${DB_PASSWORD:?…}` it stops with an error instead.
+
+Points the answer must contain:
+
+* Placeholder in the file, value in `.env`
+* `.env` ignored, `.env.example` committed
+* A missing value: only a warning, unless `:?` is used
+* A password that was committed once has to be changed
+====
+
+== `app` shows `Exited (1)`. How do you proceed?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+`docker compose ps -a` shows which service has stopped and its exit code; anything
+other than 0 is an error. Then `docker compose logs app`: the cause is in the last
+lines.
+
+Three typical messages tell three different stories:
+
+|===
+|Message |Meaning
+
+|`connection refused`
+|the host was found, nothing listens on the port: the database is not ready yet
+
+|`no such host`
+|the name is wrong, or that service is not running
+
+|`password authentication failed`
+|the database answers, but the password does not match the one in the volume
+|===
+
+Points the answer must contain:
+
+* First the state with `-a`, then the log of the stopped service
+* Read the message instead of restarting blindly
+* At least two messages with their meaning
+====
+
+== How do you save the database of a running application, and how do you restore it?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+With the tool of the database: `docker compose exec -T db pg_dump -U <user> <database>`
+writes the content as SQL into a file. The database may keep running, and the dump is
+consistent. Copying the data directory of a running database can catch it in the
+middle of writing.
+
+To restore, start only the database, wait until it is ready, feed the file into
+`psql`, and start the application afterwards. Otherwise the application creates its
+empty tables first and the dump collides with them.
+
+Points the answer must contain:
+
+* `pg_dump` inside the container, output into a file on the host
+* Consistent although the database is running
+* Order: database, restore, application
+* A backup counts only after a successful restore
+====

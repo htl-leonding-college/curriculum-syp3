@@ -1,0 +1,141 @@
+= Application with a database — exercises
+:topic-id: compose-multi-service
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Start somebody else's application
+
+kind: drill
+
+Create a directory `lab-reader` with the `compose.yaml` from the lesson and a `.env`
+with two passwords of your own.
+
+. Start the application and look at the state of *all* services.
+. If `app` has exited, find the reason in its log before you do anything else.
+. Get it running and log in as `admin` at http://localhost:8083.
+. Look into the database: which tables did the application create, and who is in the
+  table `users`?
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+docker compose up -d
+docker compose ps -a
+docker compose logs app          # connection refused: the database was not ready
+docker compose up -d             # a few seconds later
+docker compose exec db psql -U reader -c "\dt"
+docker compose exec db psql -U reader -c "select username, is_admin from users"
+----
+
+`connection refused` means that the name was resolved and the machine was reached,
+but no program was listening on the port yet. On a fast computer or with an existing
+volume the first start may succeed. That makes the mistake worse, not better: it
+then appears on somebody else's machine.
+
+You have just operated an application with a login and a database without installing
+either of them.
+====
+
+== Who survives what?
+
+kind: drill
+
+. Leave a trace in the database:
++
+[source,bash]
+----
+docker compose exec db psql -U reader -c \
+  "create table note(t text); insert into note values ('still here')"
+----
+. Write down whether the trace will survive `stop` and `start`, `down` and `up`,
+  `down -v` and `up`. Then test all three.
+. Find the volume with `docker volume ls`. Where does its name come from?
+
+.Solution
+[%collapsible]
+====
+It survives `stop`/`start` and `down`/`up`. After `down -v` it is gone, and `select`
+reports that the relation `note` does not exist.
+
+The volume is called `lab-reader_dbdata`: the name of the project — the directory —
+and the name from the file. A second copy of the project in another directory
+therefore has a database of its own.
+
+Remember the middle case. Many people avoid `down` out of fear for their data. The
+data are lost only with `-v`.
+====
+
+== Save, destroy, restore
+
+kind: drill
+
+. Save the database of the reader into `backup.sql` and open the file in an editor.
+  What does it contain?
+. Destroy the data with `docker compose down -v`.
+. Restore them. The note from the previous exercise and your login must work again.
+. Why does the order of database, restore and application matter?
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+docker compose exec -T db pg_dump -U reader reader > backup.sql
+docker compose down -v
+docker compose up -d db
+docker compose logs db           # wait for "ready to accept connections"
+docker compose exec -T db psql -U reader reader < backup.sql
+docker compose up -d
+----
+
+The file is readable SQL: `CREATE TABLE`, then the data, then keys and indexes. It can
+also be read by another version of PostgreSQL, which a copy of the data directory
+cannot.
+
+If the application starts first, it creates its tables in the empty database, and the
+dump fails with many messages of the form `… already exists`.
+====
+
+== The password that nobody can change
+
+kind: drill
+
+Stop the application, change `DB_PASSWORD` in `.env`, and start it again. Explain the
+message in the log, and repair it *without* losing the data.
+
+.Solution
+[%collapsible]
+====
+The log says `password authentication failed for user "reader"`. The application uses
+the new password; the database still has the old one, because `POSTGRES_PASSWORD` is
+read only when the data directory is empty.
+
+[source,bash]
+----
+docker compose exec db psql -U reader -c "ALTER USER reader PASSWORD 'the-new-one'"
+docker compose up -d
+----
+
+`down -v` would also have "worked" — with an empty database.
+====
+
+== Your project with its database
+
+kind: project
+
+. Add the database to the `compose.yaml` of your project, with a named volume.
+. Move every password into `.env`, commit `.env.example`, and check with
+  `git status` that `.env` is ignored.
+. Write the commands for saving and restoring into the README, and run both once.
+. Let a team member clone the repository and start the application. Write down every
+  question they ask.

@@ -272,6 +272,7 @@ entries:
   - id: multi-service-applications
     area: operation
     title: {en: Applications of several services, de: Anwendungen aus mehreren Diensten}
+    terms: [service, declarative-description, health-check]
     topics: [compose-basics, compose-multi-service, compose-networks-dependencies]
     years:
       jg3:
@@ -285,7 +286,7 @@ entries:
   - id: orchestration
     area: operation
     title: {en: Container orchestration, de: Container-Orchestrierung}
-    terms: [orchestration]
+    terms: [orchestration, declarative-description]
     topics: [minikube-basics, minikube-deploy, minikube-services]
     years:
       jg3:

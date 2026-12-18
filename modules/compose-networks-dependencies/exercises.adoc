@@ -1,0 +1,134 @@
+= Networks, dependencies and start order — exercises
+:topic-id: compose-networks-dependencies
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+All exercises continue with the directory `lab-reader` from `compose-multi-service`.
+
+== Repair the first start
+
+kind: drill
+
+. Run `docker compose down -v` and `docker compose up -d`. Does the application
+  start? Look at the log.
+. Add `depends_on:` with `- db` and repeat step 1. What has changed?
+. Replace it by the long form with `condition: service_healthy`. What does Compose
+  say *before* you add the health check?
+. Add the health check and repeat step 1. Watch the output of `up`.
+
+.Solution
+[%collapsible]
+====
+. With an empty volume the database needs a few seconds to set itself up. The
+  application usually exits with `connection refused`.
+. The order is now fixed, the result is the same. The container of `db` exists before
+  that of `app`, but PostgreSQL is not ready yet.
+. The condition refers to a health check that does not exist. Compose starts the
+  database and then refuses to start `app`:
+  `container lab-reader-db-1 has no healthcheck configured`.
+. `Waiting`, then `Healthy`, and only then `app` is started. The whole command takes
+  a few seconds longer, and it works every time.
+
+The `-v` in step 1 matters. With an existing volume the database is ready almost at
+once, and the mistake hides.
+====
+
+== Cause the errors on purpose
+
+kind: drill
+
+Make one change at a time, start the application, and write down the message. Undo the
+change before the next one.
+
+. Replace `@db/` by `@database/` in `DATABASE_URL`.
+. Replace `@db/` by `@localhost/`.
+. Misspell `pg_isready` in the health check, with `retries: 2` and
+  `start_period: 1s`.
+
+For each message: is the name, the host or the health check at fault, and which word
+of the message told you so?
+
+.Solution
+[%collapsible]
+====
+. `lookup database on 127.0.0.11:53: no such host` — the name. `lookup` is the question
+  to the name service; `127.0.0.11` is the one Docker runs in every container.
+. `dial tcp [::1]:5432: connect: connection refused` — the host. `[::1]` is
+  `localhost`, so the application is talking to itself. The database is running and
+  healthy all the time.
+. `dependency failed to start: container lab-reader-db-1 is unhealthy` — the health
+  check. `docker compose ps -a` shows `db` as `Up … (unhealthy)` and `app` as
+  `Created`. The database itself is fine; only the question was wrong.
+
+`connection refused` and `no such host` look alike at first sight and have different
+causes. Read the address in the message first.
+====
+
+== Who can reach what?
+
+kind: drill
+
+With the application running, predict for each line whether it works. Then try it.
+
+[source,bash]
+----
+curl http://localhost:8083/healthcheck                  # a
+docker compose exec app getent hosts db                  # b
+(echo > /dev/tcp/127.0.0.1/5432) && echo open            # c  (in bash, on the host)
+docker compose exec db psql -U reader -c "select 1"      # d
+----
+
+Then explain to a partner why the database needs no `ports:`.
+
+.Solution
+[%collapsible]
+====
+*a* works: port 8080 of `app` is published on 8083. *b* works: both are in the same
+network, and the name is resolved. *c* fails with `Connection refused`, unless another
+PostgreSQL happens to run on your computer: the port of `db` is not published. *d*
+works: the command runs inside the container, no port is involved.
+
+The application reaches the database through the network, and you reach it through
+`exec`. A published port would serve only those who should not get in.
+====
+
+== Take the database away
+
+kind: drill
+
+. With the application running, stop only the database:
+  `docker compose stop db`.
+. What does `docker compose ps -a` say about `app`? What does
+  `curl -i http://localhost:8083/healthcheck` answer?
+. Start the database again and repeat the request after a few seconds.
+
+.Solution
+[%collapsible]
+====
+`app` is still `Up`. The condition in `depends_on` applies only to the start. The
+request is answered with status `503` and `Database Connection Error`. Once the
+database is back, the answer is `200` again, and nobody restarted the application.
+
+That is good behaviour, and it comes from the application, not from Compose. Check how
+your own project behaves in the same situation.
+====
+
+== Make your project start with one command
+
+kind: project
+
+. Give the database of your project a health check, and let the application wait for
+  it.
+. Remove every published port that nobody outside the network needs.
+. Run `docker compose down -v` and `docker compose up -d` three times in a row. It has
+  to work three times.
+. Stop the database while the application is running. Record in an issue what happens
+  and what should happen.

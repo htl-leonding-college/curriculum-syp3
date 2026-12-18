@@ -1,0 +1,151 @@
+= Describing an application of several services — exercises
+:topic-id: compose-basics
+:icons: font
+:source-highlighter: rouge
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Write down what you used to type
+
+kind: drill
+
+Create a directory `lab-site` with a page `html/index.html` of your own.
+
+. Write the `compose.yaml` from the lesson *without copying it*: a service `web`
+  (`nginx:1.27`, host port 8081, your page mounted read-only) and a service `cache`
+  (`redis:7-alpine`).
+. Check the file before you start anything. What does the output contain that you
+  did not write?
+. Start the application and open your page in the browser.
+. Prove that `web` can find `cache` by its name, and that `cache` answers.
+
+.Solution
+[%collapsible]
+====
+[source,yaml]
+----
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8081:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+  cache:
+    image: redis:7-alpine
+----
+
+[source,bash]
+----
+docker compose config        # step 2
+docker compose up -d         # step 3, then http://localhost:8081
+docker compose exec web getent hosts cache      # step 4
+docker compose exec cache redis-cli ping
+----
+
+`config` prints the file the way Compose understood it. It adds the project name
+`lab-site`, the absolute path of `./html`, and a network `lab-site_default` to which
+both services belong. Nobody asked for the network: it is the part that
+`docker network create` and `--network` did by hand.
+
+`getent` prints an IP address next to `cache`, `redis-cli` answers `PONG`. `cache`
+has no `ports:` entry and is reachable all the same — from inside the network.
+====
+
+== Predict, then run
+
+kind: drill
+
+Write down for each step what you expect. Only then run it.
+
+. Run `docker compose up -d` a second time without changing anything.
+. Change the host port to `8082` and run it again. Which container is replaced?
+. Change the text in `html/index.html` and reload the page. Do you need a command?
+. `docker compose stop`, then `docker compose ps` and `docker compose ps -a`.
+. `docker compose start`, then `docker compose down`, then `docker compose ps -a`.
+
+.Solution
+[%collapsible]
+====
+. Nothing happens. Both containers are reported as `Running`, because the described
+  state already exists.
+. Only `web` is recreated. `cache` matches its description and is left alone.
+. No command. The page is a bind mount; nginx reads the file on every request. It
+  would be different if the page had been copied into the image.
+. `ps` shows nothing, `ps -a` shows both containers as `Exited`. They still exist.
+. After `start` they run again. After `down` the list is empty: the containers and
+  the network are gone, your `html/` directory is not.
+
+If your prediction was wrong in step 2, read the section on describing a state
+again — that step is the whole idea of the lesson.
+====
+
+== Find the mistakes
+
+kind: drill
+
+Three files, each with one mistake. Find it by reading, then let
+`docker compose config` confirm it.
+
+[source,yaml]
+.a
+----
+services:
+  web:
+    image: nginx:1.27
+   ports:
+      - "8081:80"
+----
+
+[source,yaml]
+.b
+----
+services:
+  cache:
+    imagee: redis:7-alpine
+----
+
+[source,yaml]
+.c
+----
+services:
+  web:
+    image: nginx
+    ports:
+      - "80:8081"
+----
+
+.Solution
+[%collapsible]
+====
+*a* — `ports:` is indented by three spaces and belongs to nothing. The message is
+`did not find expected key`, with the line in which the surrounding block begins.
+
+*b* — a typing error in a key. Compose rejects keys it does not know.
+
+*c* — the file is valid, and that makes this the dangerous one. The ports are the
+wrong way round: host port 80 leads to container port 8081, where nothing listens.
+And the image has no version. `config` checks the form, not the meaning.
+====
+
+== Describe your own application
+
+kind: project
+
+. List the services your project will consist of: the application, its database,
+  anything else. One line each: what does it do, who talks to it?
+. Draw the line: which of them must be reachable from your browser, which only from
+  the other services?
+. Write a first `compose.yaml` in the root of your repository. Use published images;
+  where your own image does not exist yet, leave a comment with its future name.
+. Replace the start instructions in your README by `docker compose up -d`, and let
+  a team member who was not involved follow them.
+
+Step 4 is the test. If that person has to ask you something, the answer belongs in
+the file or in the README.
