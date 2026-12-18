@@ -17,7 +17,7 @@ if [[ "${SKIP_CHECK}" -eq 0 ]]; then
 fi
 
 echo "==> Generatoren"
-for generator in gen-mindmap gen-nav gen-ue-overview gen-questions; do
+for generator in gen-mindmap gen-nav gen-ue-overview gen-questions gen-catalogue; do
   "${PYTHON}" "tools/${generator}.py" >/dev/null
 done
 
@@ -29,6 +29,7 @@ cp site/index.adoc "${SITE_DIR}/index.adoc"
 # Lösungen einer Seite auf einmal aufklappt.
 cp templates/site/docinfo-footer.html "${SITE_DIR}/docinfo-footer.html"
 cp "${BUILD_DIR}"/nav.adoc "${BUILD_DIR}"/ue-overview.adoc "${BUILD_DIR}"/stoffstruktur.puml "${SITE_DIR}/"
+cp "${BUILD_DIR}"/catalogue.adoc "${BUILD_DIR}"/glossary.adoc "${SITE_DIR}/"
 mkdir -p "${SITE_DIR}/questions"
 cp "${BUILD_DIR}"/questions/* "${SITE_DIR}/questions/"
 # Nur fertige Module gehen auf die Site — ein Skelett mit TODO-Platzhaltern
@@ -46,6 +47,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "${PWD}:/documents" -w /d
     -a imagesdir@=images \
     -a docinfo=shared -a docinfodir="/documents/${SITE_DIR}" \
     "${SITE_DIR}/index.adoc" "${SITE_DIR}"/questions/index.adoc \
+    "${SITE_DIR}/catalogue.adoc" "${SITE_DIR}/glossary.adoc" \
     $(find "${SITE_DIR}/modules" -name '*.adoc' 2>/dev/null | tr '\n' ' ')
 
 echo "==> Präsentationen (revealjs)"

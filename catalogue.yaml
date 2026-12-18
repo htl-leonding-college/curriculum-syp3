@@ -1,0 +1,342 @@
+# ============================================================================
+# Stoffkatalog SYP/ITP über die Jahrgänge 3 bis 5: wo ein Thema eingeführt,
+# vertieft und zur Matura geprüft wird.
+#
+# Regeln (build-topic-catalogue/design.md — K1 bis K5):
+#   * Nur Verweise, kein Stoff. Definitionen stehen in glossary.yaml.
+#   * topics: IDs aus curriculum.yaml. Titel, Jahrgang und Stand kommen von
+#     dort und stehen hier nicht.
+#   * years.<jg>: aim (was geschieht, englisch), links (Material außerhalb des
+#     Curriculums), level nur bei Abweichung vom Regelfall:
+#       jg3 classify = einordnen und nutzen | jg4 detail = vertiefen |
+#       jg5 review   = wiederholen
+#     Ein Jahrgang mit Themen aus curriculum.yaml oder — im 5. — mit
+#     Maturanummer gehört von selbst dazu.
+#   * matura: NUR Nummern. Titel, Text und Lösungen der Fragen gehören weder
+#     hierher noch sonst ins Repository.
+#   * Ohne matura ist purpose Pflicht: wozu wird das Thema unterrichtet?
+#   * missing: kurzer Hinweis auf eine Teillücke, die sich nicht ableiten lässt.
+#   * links: nur dauerhafte Quellen, keine Lecture Notes einer Klasse.
+#   * Die id ist Sprungmarke auf der Site und ändert sich nie.
+#
+# Geprüft von tools/check-curriculum.py (catalogue, coverage, glossary),
+# dargestellt von tools/gen-catalogue.py.
+# ============================================================================
+
+meta:
+  site: https://htl-leonding-college.github.io/curriculum-syp3
+  matura:
+    edition: "2026"     # Ausgabe des Schülerkatalogs, auf die sich die Nummern beziehen
+    questions: 31
+
+areas:
+  - id: project-management
+    title: {en: Project management, de: Projektmanagement}
+  - id: requirements
+    title: {en: Requirements and specification, de: Anforderungen und Spezifikation}
+  - id: modelling
+    title: {en: Modelling and design, de: Modellierung und Entwurf}
+  - id: quality
+    title: {en: Quality assurance, de: Qualitätssicherung}
+  - id: delivery
+    title: {en: Process models and delivery, de: Vorgehensmodelle und Auslieferung}
+  - id: operation
+    title: {en: Containers and operation, de: Container und Betrieb}
+  - id: ai
+    title: {en: Working with AI agents, de: Arbeiten mit KI-Agenten}
+  - id: tools
+    title: {en: Tools, de: Werkzeuge}
+
+entries:
+  # -------------------------------------------------------------- Projektmanagement
+  - id: project-basics
+    area: project-management
+    title: {en: What a project is, de: Was ein Projekt ist}
+    terms: [project]
+    topics: [governance-project-basics]
+    matura: [1]
+
+  - id: project-organisation
+    area: project-management
+    title: {en: How projects are organised, de: Wie Projekte organisiert sind}
+    matura: [2, 3]
+
+  - id: project-goals
+    area: project-management
+    title: {en: Stakeholders and goals, de: Stakeholder und Ziele}
+    terms: [output, outcome]
+    topics: [governance-stakeholders-goals]
+    matura: [4]
+
+  - id: project-charter
+    area: project-management
+    title: {en: Project application and charter, de: Projektantrag und Projektauftrag}
+    topics: [governance-project-charter, bridge-charter-to-specs]
+    matura: [5]
+
+  - id: team-and-reporting
+    area: project-management
+    title: {en: Leading a team and reporting, de: Team führen und berichten}
+    matura: [6]
+
+  - id: ideas-and-decisions
+    area: project-management
+    title: {en: Finding ideas and deciding, de: Ideen finden und entscheiden}
+    topics: [governance-idea-generation, governance-weighted-scoring]
+    matura: [7]
+
+  - id: project-planning
+    area: project-management
+    title: {en: Planning work and milestones, de: Arbeit und Meilensteine planen}
+    topics:
+      - governance-milestones
+      - governance-estimation-hygiene
+      - bridge-progress-and-milestones
+    matura: [8, 9]
+    missing: Planning methods beyond milestones and estimates
+
+  - id: acceptance
+    area: project-management
+    title: {en: Acceptance and handover, de: Abnahme und Übergabe}
+    terms: [acceptance-criterion]
+    topics: [governance-acceptance]
+    purpose: Close the own project and the diploma thesis with a verifiable result
+
+  # ------------------------------------------------- Anforderungen und Spezifikation
+  - id: requirements-elicitation
+    area: requirements
+    title: {en: Eliciting requirements, de: Anforderungen erheben}
+    terms: [requirement]
+    topics: [governance-requirements-elicitation]
+    matura: [10]
+
+  - id: specification
+    area: requirements
+    title: {en: From requirements document to specification, de: Vom Pflichtenheft zur Spezifikation}
+    terms: [specification, requirement, requirements-specification, functional-specification]
+    topics: [sdd-why-specs, sdd-specs-replace-requirements]
+    years:
+      jg4: {}
+    matura: [11, 12]
+
+  - id: spec-driven-development
+    area: requirements
+    title: {en: Spec-driven development, de: Spec-Driven Development}
+    terms: [specification]
+    topics:
+      - sdd-openspec-artifacts
+      - sdd-change-lifecycle
+      - openspec-hands-on
+      - sdd-principle-not-tool
+    matura: [11, 31]
+
+  # --------------------------------------------------------- Modellierung und Entwurf
+  - id: uml-overview
+    area: modelling
+    title: {en: UML at a glance, de: UML im Überblick}
+    topics: [uml-overview]
+    purpose: Choose the diagram type that answers the question at hand
+
+  - id: domain-model
+    area: modelling
+    title: {en: Domain model with class and object diagrams, de: Domänenmodell mit Klassen- und Objektdiagramm}
+    topics: [uml-class-object]
+    years:
+      jg3: {level: detail}
+    matura: [11]
+
+  - id: behaviour-diagrams
+    area: modelling
+    title: {en: Modelling behaviour, de: Verhalten modellieren}
+    topics: [uml-activity-state]
+    matura: [13, 17]
+
+  - id: use-cases
+    area: modelling
+    title: {en: Use cases and user stories, de: Use Cases und User Storys}
+    topics: [uml-use-case]
+    matura: [14]
+
+  - id: architecture-diagrams
+    area: modelling
+    title: {en: Modelling structure and distribution, de: Aufbau und Verteilung modellieren}
+    topics: [uml-architecture]
+    matura: [15]
+
+  - id: usability
+    area: modelling
+    title: {en: User interfaces people can use, de: Benutzbare Oberflächen}
+    matura: [16]
+
+  - id: design-patterns
+    area: modelling
+    title: {en: Design patterns, de: Entwurfsmuster}
+    years:
+      jg4: {aim: "Recognise, name and weigh common patterns"}
+    optional: true
+    purpose: Describe and judge what AI agents produce
+
+  - id: software-architectures
+    area: modelling
+    title: {en: Software architectures, de: Softwarearchitekturen}
+    years:
+      jg4: {aim: "Recognise, name and weigh common architectures"}
+    optional: true
+    purpose: Describe and judge what AI agents produce
+
+  # -------------------------------------------------------------- Qualitätssicherung
+  - id: quality-measures
+    area: quality
+    title: {en: Building quality in, de: Qualität von Anfang an}
+    years:
+      jg4: {}
+    matura: [18]
+
+  - id: software-testing
+    area: quality
+    title: {en: Software testing, de: Softwaretests}
+    topics: [process-waterfall]
+    years:
+      jg3: {aim: Place the test levels in the V-model}
+      jg4: {aim: "Kinds of tests, test doubles, Testcontainers"}
+    matura: [19, 20, 21, 22, 23]
+
+  # ------------------------------------------------- Vorgehensmodelle und Auslieferung
+  - id: process-models
+    area: delivery
+    title: {en: Process models, de: Vorgehensmodelle im Vergleich}
+    topics: [process-models-overview, process-waterfall]
+    matura: [24]
+
+  - id: scrum-and-issues
+    area: delivery
+    title: {en: Scrum and tracking work, de: Scrum und Aufgabenverfolgung}
+    topics: [process-scrum, scrum-github-projects]
+    matura: [25, 27]
+
+  - id: version-control
+    area: delivery
+    title: {en: Version control with git, de: Versionsverwaltung mit git}
+    terms: [version-control]
+    topics: [git-basics, git-branching, git-pull-requests, git-conflicts-remotes]
+    years:
+      jg3:
+        level: detail
+        links:
+          - title: "Fragenkatalog: Git (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_git
+    matura: [28]
+
+  - id: continuous-integration
+    area: delivery
+    title: {en: Continuous integration and delivery, de: Kontinuierliche Integration und Auslieferung}
+    terms: [continuous-integration, continuous-delivery]
+    topics: [gh-actions-pages]
+    years:
+      jg3: {aim: Let a pipeline build and publish the documentation}
+      jg4: {}
+    matura: [26, 29]
+
+  - id: deployment
+    area: delivery
+    title: {en: Deployment, de: Deployment}
+    terms: [deployment]
+    topics: [gh-actions-pages, minikube-deploy]
+    years:
+      jg3: {aim: Deploy an app and place the step in the project flow}
+      jg4:
+        aim: "Kubernetes objects in detail, with a database"
+        links:
+          - title: "Lab: minikube with persistent storage"
+            url: https://quarkus-seminar.github.io/2024-lab-minikube-pvc/
+    matura: [15, 29]
+
+  - id: devops
+    area: delivery
+    title: {en: Development and operations together, de: Entwicklung und Betrieb gemeinsam}
+    matura: [30]
+
+  # ------------------------------------------------------------- Container und Betrieb
+  - id: containers
+    area: operation
+    title: {en: Containers and images, de: Container und Images}
+    terms: [container, image]
+    topics: [docker-basics, docker-images, docker-volumes-config, docker-multiarch]
+    years:
+      jg3:
+        links:
+          - title: "Fragenkatalog: Docker (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_docker_und_docker_compose
+    purpose: Run the own project the same way on every machine
+
+  - id: multi-service-applications
+    area: operation
+    title: {en: Applications of several services, de: Anwendungen aus mehreren Diensten}
+    topics: [compose-basics, compose-multi-service, compose-networks-dependencies]
+    years:
+      jg3:
+        aim: "Start an application with its database, stop it, read its logs"
+        links:
+          - title: "Fragenkatalog: Docker Compose (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_docker_und_docker_compose
+      jg4: {aim: "Separate networks, profiles, own images in the compound"}
+    purpose: Start the own project with one command
+
+  - id: orchestration
+    area: operation
+    title: {en: Container orchestration, de: Container-Orchestrierung}
+    terms: [orchestration]
+    topics: [minikube-basics, minikube-deploy, minikube-services]
+    years:
+      jg3:
+        aim: Run one app on a local cluster and reach it from outside
+        links:
+          - title: "Lab: minikube"
+            url: https://quarkus-seminar.github.io/2024-lab-minikube/
+      jg4:
+        aim: "Ingress, probes, persistent storage, database"
+        links:
+          - title: "Lab: minikube with persistent storage"
+            url: https://quarkus-seminar.github.io/2024-lab-minikube-pvc/
+          - title: "Demo: web application with PostgreSQL on Kubernetes"
+            url: https://quarkus-seminar.github.io/demo-quarkus-webapp-postgres-k8s/
+          - title: "Fragenkatalog: Kubernetes (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_kubernetes
+    purpose: Know what happens to the own application after the pipeline
+
+  # ---------------------------------------------------------- Arbeiten mit KI-Agenten
+  - id: ai-agents
+    area: ai
+    title: {en: Working with AI agents, de: Arbeiten mit KI-Agenten}
+    terms: [ai-agent]
+    topics:
+      - ai-overview
+      - ai-tutorial-local
+      - ai-tutorial-leocloud
+      - ai-tutorial-ralph-loop
+      - ai-tutorial-graph
+      - ai-result-verification
+    matura: [31]
+
+  # ----------------------------------------------------------------------- Werkzeuge
+  - id: documentation-as-code
+    area: tools
+    title: {en: Documentation as code, de: Dokumentation als Quelltext}
+    topics: [asciidoctor-basics, revealjs-presentations]
+    years:
+      jg3:
+        links:
+          - title: "Fragenkatalog: Asciidoctor (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_asciidoctor
+    purpose: Keep the project documents in the same repository as the code
+
+  - id: working-environment
+    area: tools
+    title: {en: Working environment and SSH, de: Arbeitsumgebung und SSH}
+    topics: [learning-environment-setup, ssh-keys-and-sessions]
+    years:
+      jg3:
+        links:
+          - title: "Fragenkatalog: Shell and networks (German)"
+            url: https://htl-leonding-college.github.io/fragenkatalog/#_shell_netzwerke
+    purpose: Work on the own machine and on a server with the same tools

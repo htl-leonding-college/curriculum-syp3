@@ -47,9 +47,36 @@ finden `curriculum.yaml` selbst.
 |`python tools/check-curriculum.py --list`
 |Listet die Prüfungen mit ihrer Nummer aus dem Design.
 
+|`python tools/gen-catalogue.py`
+|Schreibt Stoffkatalog und Begriffsbestimmungen nach `build/`.
+
+|`python tools/gen-catalogue.py --entries domain-model,specification,ai-agents --lang de`
+|Gibt ein Testverzeichnis für die Lecture Notes einer Klasse aus (`--lang en` für
+ Englisch). Siehe unten.
+
+|`python tools/link-report.py`
+|Ruft die externen Adressen aus Katalog und Begriffsbestimmungen ab und meldet,
+ welche nicht antworten. Von Hand gestartet, nicht Teil der Pipeline.
+
 |`python -m pytest tools/tests`
 |Fixture-Testsuite: je ein roter und ein grüner Fall pro Prüfung.
 |===
+
+== Testverzeichnis für eine Klasse
+
+Vor einem Test brauchen die Schüler eine Liste, wo der Stoff steht. Sie ist ein
+Ausschnitt des Stoffkatalogs: Einträge auswählen, ausgeben, in die Lecture Notes
+der Klasse einfügen.
+
+[source,bash]
+----
+python tools/gen-catalogue.py --entries domain-model,specification,ai-agents > verzeichnis.adoc
+----
+
+Alle Adressen sind vollständig, das Verzeichnis funktioniert also auch in einem
+anderen Repository. Verweise auf einzelne Abschnitte und auf die eigene Mitschrift
+ergänzt der Lehrende dort von Hand. Die IDs der Einträge stehen in
+`catalogue.yaml`.
 
 == Konventionen
 

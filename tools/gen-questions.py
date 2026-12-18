@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     model = load(args.curriculum)
     rows = collect(model)
     target = generated.write(OUTPUT, render(model, rows), build_dir=args.build_dir)
-    payload = {"generated": generated.MARKER, "questions": rows}
+    payload = {"generated": generated.marker(), "questions": rows}
     data = generated.write(
         DATA_OUTPUT, json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
         build_dir=args.build_dir,

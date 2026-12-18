@@ -31,6 +31,13 @@ Stoffstruktur, Lernmodule und Publikationsweg für den Gegenstand SYP im
 |Mit der Klasse durchgenommene Themen (Themen-ID: Datum), in beliebiger
  Reihenfolge; die Website markiert sie unter „Lessons" mit ✓ und Datum
 
+|`catalogue.yaml`
+|Stoffkatalog über die Jahrgänge 3 bis 5: wo ein Thema eingeführt, vertieft und
+ zur Matura geprüft wird; nur Verweise
+
+|`glossary.yaml`
+|Maßgebliche Begriffsbestimmungen auf Englisch und Deutsch
+
 |`modules/<topic-id>/`
 |Lernmodul: `index.adoc`, `exercises.adoc`, `questions.adoc`, `images/`
 
@@ -74,6 +81,35 @@ Attribute als Fehler.
 Alles Abgeleitete — Mindmap, Website-Navigation, UE-Übersicht und
 Fragenkatalog-Tags — wird erzeugt und nicht von Hand gepflegt.
 
+== Stoffkatalog und Begriffsbestimmungen
+
+`curriculum.yaml` beschreibt nur den 3. Jahrgang. `catalogue.yaml` legt darüber
+eine dünne Schicht bis zur Matura. Ein Eintrag nennt Themen des Curriculums mit
+ihrer ID; Titel, Jahrgang und Bearbeitungsstand kommen aus `curriculum.yaml`, und
+ob etwas fehlt, wird daraus abgeleitet.
+
+* *Neues Thema in `curriculum.yaml`:* Ist es Voraussetzung für einen späteren
+  Jahrgang, gehört seine ID auch in einen Eintrag des Katalogs. Sonst schlägt die
+  Prüfung fehl.
+* *Maturafragen:* nur Nummern. Titel, Text und Lösungen kommen nicht ins
+  Repository.
+* *Verweise:* nur auf dauerhafte Quellen. Die Lecture Notes einer Klasse verweisen
+  auf den Katalog, nicht umgekehrt.
+* *Was gehört dazu?* Alles, was der Maturakatalog ITP verlangt und was SYP
+  unterrichtet. Im Zweifel: Bliebe das Thema gleich, wenn das Projekt in einer
+  anderen Programmiersprache geschrieben wäre? Wenn nein, gehört es zu SEW.
+
+Eine Definition in `glossary.yaml` durchläuft zwei Zustände:
+
+. `status: planned` — Entwurf. Die Site zeigt den Begriff als offen, ohne Text.
+. `status: ready` — vom Lehrenden freigegeben und damit maßgeblich. Beide Sprachen
+  und die Herkunft (`source`) sind jetzt Pflicht. Ein Agent setzt diesen Stand nur
+  auf ausdrückliche Ansage.
+
+Übersetzt der Abschnitt `Terminology` eines Moduls einen dieser Begriffe anders,
+meldet das die Prüfung. Entweder wird das Wort unter `also` als weitere Benennung
+eingetragen oder das Modul berichtigt.
+
 == Prüfen und bauen
 
 [source,bash]
@@ -103,7 +139,8 @@ PYTHON=.venv/bin/python ./local-convert.sh   # ohne aktiviertes venv
 Der Lauf in vier Schritten:
 
 . `tools/check-curriculum.py` — bricht bei Befunden ab (außer mit `--skip-check`)
-. Generatoren: Mindmap, Navigation, UE-Übersicht, Fragenkatalog nach `build/`
+. Generatoren: Mindmap, Navigation, UE-Übersicht, Fragenkatalog, Stoffkatalog und
+  Begriffsbestimmungen nach `build/`
 . Quellen sammeln: `site/index.adoc`, das Erzeugte, das gemeinsame docinfo
   und die Module mit `status: ready` nach `build/site/`
 . asciidoctor und asciidoctor-revealjs im Container
@@ -253,3 +290,4 @@ Entscheidungen und offene Punkte stehen in `openspec/changes/`:
 
 * `define-syp3-curriculum` — Inhalt, Jahresrahmen, Sequenz
 * `setup-curriculum-repository` — Repository, Prüfung, Generatoren, Publikation
+* `build-topic-catalogue` — Stoffkatalog über die Jahrgänge 3 bis 5, Begriffe

@@ -1,0 +1,268 @@
+# ============================================================================
+# Maßgebliche Begriffsbestimmungen für SYP und ITP, Jahrgänge 3 bis 5.
+#
+# Regeln (build-topic-catalogue/design.md — K6, K7):
+#   * status: planned = Entwurf, der Text erscheint NICHT auf der Site.
+#             ready   = vom Lehrenden freigegeben. Agenten setzen das nie
+#                       von sich aus.
+#   * en und de sagen dasselbe. also: weitere zulässige Benennungen.
+#   * source: own (eigene Formulierung) oder {title, url}. Kein Text aus dem
+#     Schulbuch und keiner aus den Lösungen der Maturafragen.
+#   * Jeder Begriff kommt in mindestens einem Eintrag von catalogue.yaml vor.
+#   * Übersetzt ein Modul einen dieser Begriffe, muss das Wort hier stehen.
+#   * Die id ist Sprungmarke auf der Site und ändert sich nie.
+# ============================================================================
+
+terms:
+  # -------------------------------------------------------------- Projektmanagement
+  - id: project
+    status: planned
+    en:
+      term: project
+      definition: >-
+        A piece of work that is unique, limited in time and resources, aimed at a
+        goal, and complex enough to need an organisation of its own.
+    de:
+      term: Projekt
+      definition: >-
+        Ein einmaliges Vorhaben mit einem Ziel, begrenzter Zeit und begrenzten
+        Mitteln, das so komplex ist, dass es eine eigene Organisation braucht.
+    source: own
+
+  - id: output
+    status: planned
+    en:
+      term: output
+      definition: The product or service that a project delivers.
+    de:
+      term: Ergebnis
+      also: [Liefergegenstand]
+      definition: Das Produkt oder die Leistung, die ein Projekt liefert.
+    source: own
+
+  - id: outcome
+    status: planned
+    en:
+      term: outcome
+      definition: >-
+        The change that follows when people use the output. Project goals are
+        written as outcomes.
+    de:
+      term: Wirkung
+      definition: >-
+        Die Veränderung, die eintritt, wenn das Ergebnis genutzt wird. Projektziele
+        werden als Wirkung formuliert.
+    source: own
+
+  - id: acceptance-criterion
+    status: planned
+    en:
+      term: acceptance criterion
+      definition: >-
+        A condition, agreed before the work begins, that the result must verifiably
+        meet so that the client accepts it.
+    de:
+      term: Abnahmekriterium
+      definition: >-
+        Eine vor Beginn der Arbeit vereinbarte Bedingung, die das Ergebnis
+        nachweisbar erfüllen muss, damit der Auftraggeber es abnimmt.
+    source: own
+
+  # ------------------------------------------------- Anforderungen und Spezifikation
+  - id: requirement
+    status: planned
+    en:
+      term: requirement
+      definition: >-
+        A statement of what a system must do, or how well it must do it, written so
+        that somebody can check whether it is met.
+    de:
+      term: Anforderung
+      definition: >-
+        Eine Aussage darüber, was ein System leisten muss oder wie gut es das tun
+        muss, so formuliert, dass sich die Erfüllung überprüfen lässt.
+    source: own
+
+  - id: specification
+    status: planned
+    en:
+      term: specification
+      also: [spec]
+      definition: >-
+        A precise, checkable description of what a system does, seen from outside.
+        It says what, not how.
+    de:
+      term: Spezifikation
+      definition: >-
+        Eine genaue, überprüfbare Beschreibung dessen, was ein System von außen
+        betrachtet leistet. Sie sagt, was es tut, und nicht, wie.
+    source: own
+
+  - id: requirements-specification
+    status: planned
+    en:
+      term: requirements specification
+      definition: >-
+        The document in which the client states what is needed and what for, before
+        an offer is made.
+    de:
+      term: Lastenheft
+      definition: >-
+        Das Dokument, in dem der Auftraggeber vor dem Angebot festhält, was er
+        braucht und wofür.
+    source: own
+
+  - id: functional-specification
+    status: planned
+    en:
+      term: functional specification
+      definition: >-
+        The document in which the contractor states precisely and verifiably what
+        the system will do and in which quality. It is the basis of the contract
+        and of the acceptance, and contains no design.
+    de:
+      term: Pflichtenheft
+      definition: >-
+        Das Dokument, in dem der Auftragnehmer genau und überprüfbar festhält, was
+        das System in welcher Qualität leisten wird. Es ist Grundlage des Vertrags
+        und der Abnahme und enthält keinen Entwurf.
+    note:
+      en: >-
+        The outline follows the template of the classes, with its own chapter
+        "Problemstellung" (problem statement). The textbook uses seven chapters
+        without it.
+      de: >-
+        Die Gliederung folgt der Vorlage der Klassen mit dem eigenen Kapitel
+        „Problemstellung“. Das Schulbuch kommt mit sieben Kapiteln ohne dieses aus.
+    source: own
+
+  # ------------------------------------------------- Vorgehensmodelle und Auslieferung
+  - id: version-control
+    status: planned
+    en:
+      term: version control
+      definition: >-
+        Recording every state of a set of files, so that changes can be traced,
+        undone and brought together from several people.
+    de:
+      term: Versionsverwaltung
+      also: [Versionskontrolle]
+      definition: >-
+        Das Festhalten aller Stände einer Menge von Dateien, sodass sich Änderungen
+        nachvollziehen, rückgängig machen und aus mehreren Händen zusammenführen
+        lassen.
+    source: own
+
+  - id: continuous-integration
+    status: planned
+    en:
+      term: continuous integration
+      also: [CI]
+      definition: >-
+        Merging small changes into the common branch often, where every push is
+        built and tested automatically.
+    de:
+      term: kontinuierliche Integration
+      also: [Continuous Integration]
+      definition: >-
+        Kleine Änderungen werden häufig in den gemeinsamen Branch übernommen, und
+        jeder Push wird automatisch gebaut und getestet.
+    source: own
+
+  - id: continuous-delivery
+    status: planned
+    en:
+      term: continuous delivery
+      definition: >-
+        Continuous integration that also turns every successful build into a version
+        ready for release. A person decides when it goes to production.
+    de:
+      term: kontinuierliche Auslieferung
+      also: [Continuous Delivery]
+      definition: >-
+        Kontinuierliche Integration, bei der aus jedem erfolgreichen Build zusätzlich
+        eine auslieferbare Version entsteht. Wann sie in Betrieb geht, entscheidet
+        ein Mensch.
+    source: own
+
+  - id: deployment
+    status: planned
+    en:
+      term: deployment
+      definition: >-
+        Bringing a certain version of a piece of software into an environment and
+        starting it there, so that it can be used.
+    de:
+      term: Deployment
+      also: [Inbetriebnahme, Bereitstellung, Veröffentlichung]
+      definition: >-
+        Das Einbringen und Starten einer bestimmten Version einer Software in einer
+        Umgebung, sodass sie dort verwendet werden kann.
+    source: own
+
+  # ------------------------------------------------------------- Container und Betrieb
+  - id: image
+    status: planned
+    en:
+      term: image
+      also: [container image]
+      definition: >-
+        An unchangeable package of an application and everything it needs to run. It
+        is the template from which containers are started.
+    de:
+      term: Image
+      also: [Abbild]
+      definition: >-
+        Ein unveränderliches Paket aus einer Anwendung und allem, was sie zum Laufen
+        braucht. Es ist die Vorlage, aus der Container gestartet werden.
+    source: own
+
+  - id: container
+    status: planned
+    en:
+      term: container
+      definition: >-
+        A running instance of an image: a process of the host that is isolated from
+        the others and brings its own environment.
+    de:
+      term: Container
+      also: [Behälter]
+      definition: >-
+        Eine laufende Instanz eines Images: ein Prozess des Hosts, der von den
+        anderen abgeschottet ist und seine Umgebung mitbringt.
+    source: own
+
+  - id: orchestration
+    status: planned
+    en:
+      term: orchestration
+      also: [container orchestration]
+      definition: >-
+        Automatically running containers according to a described target state:
+        starting, distributing, scaling and replacing them, usually on several
+        machines.
+    de:
+      term: Orchestrierung
+      also: [Container-Orchestrierung]
+      definition: >-
+        Der automatische Betrieb von Containern nach einem beschriebenen Zielzustand:
+        starten, verteilen, skalieren und ersetzen, meist auf mehreren Rechnern.
+    source: own
+
+  # ---------------------------------------------------------- Arbeiten mit KI-Agenten
+  - id: ai-agent
+    status: planned
+    en:
+      term: AI agent
+      also: [agent]
+      definition: >-
+        A program that uses a language model to work towards a goal in several steps.
+        It chooses tools, runs them and lets the results decide the next step.
+    de:
+      term: KI-Agent
+      also: [Agent]
+      definition: >-
+        Ein Programm, das mithilfe eines Sprachmodells in mehreren Schritten auf ein
+        Ziel hinarbeitet. Es wählt Werkzeuge, führt sie aus und richtet den nächsten
+        Schritt nach den Ergebnissen.
+    source: own

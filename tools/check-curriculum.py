@@ -17,6 +17,12 @@ from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools import adoc  # noqa: E402
+from tools.catalogue import (  # noqa: E402
+    check_module_terms,
+    check_terms,
+    load_catalogue,
+    load_glossary,
+)
 from tools.curriculum import (  # noqa: E402
     DEFAULT_PATH,
     UE_BY_KIND,
@@ -560,6 +566,27 @@ def check_attributes(model: Curriculum) -> list[Finding]:
 @check("taught", "11 Durchgenommene Themen: bekannt und mit Datum")
 def check_taught(model: Curriculum) -> list[Finding]:
     return load_taught(model)[1]
+
+
+@check("catalogue", "12 Stoffkatalog: Aufbau, Verweise und Pflichtangaben")
+def check_catalogue(model: Curriculum) -> list[Finding]:
+    catalogue = load_catalogue(model)
+    return list(catalogue.findings) if catalogue else []
+
+
+@check("coverage", "13 Stoffkatalog: alle Maturanummern und weiterführenden Themen")
+def check_coverage(model: Curriculum) -> list[Finding]:
+    catalogue = load_catalogue(model)
+    return list(catalogue.coverage_findings) if catalogue else []
+
+
+@check("glossary", "14 Begriffsbestimmungen: vollständig und ohne Widerspruch")
+def check_glossary(model: Curriculum) -> list[Finding]:
+    glossary = load_glossary(model)
+    findings = check_terms(load_catalogue(model), glossary)
+    if glossary:
+        findings += [*glossary.findings, *check_module_terms(model, glossary)]
+    return findings
 
 
 # --------------------------------------------------------------------------
