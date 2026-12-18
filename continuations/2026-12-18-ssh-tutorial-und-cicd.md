@@ -3,7 +3,8 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** alles bis einschließlich L25 gepusht, auch `687990a` im Repo `fragenkatalog`.
+**Git:** gepusht bis einschließlich L25 (`077c2d9`), auch `687990a` im Repo `fragenkatalog`.
+L18 und das Archivieren von `build-topic-catalogue` sind nur lokal.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -96,7 +97,7 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  Alle 25 Definitionen sind freigegeben.
+  25 Definitionen sind freigegeben; Entwürfe: `spec-driven-development`, `target-state`.
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
 * **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux
@@ -130,7 +131,8 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 
 * **7.8** übrige Quellen aus D16 prüfen (Huang et al., Tieu et al., IBM, LangChain,
   DataCamp). Dafür braucht es vom Lehrenden genaue Titel oder Links.
-* **UML** L25 `uml-architecture` ready (D13). Offen: L23 `uml-use-case` (6.7, erst auf Zuruf), dann L18 `sdd-principle-not-tool` (6.3, D14).
+* **UML** L25 `uml-architecture` ready (D13). Offen: L23 `uml-use-case` (6.7, erst auf Zuruf).
+* **L18 `sdd-principle-not-tool`** ready (6.3, D14), Vergleich openspec, Spec Kit 1.5, Markdown mit git.
 * **`review-milestone-3`** (P26, planned): beim Schreiben das Board einbauen wie in
   Review 1 und 2 (D17, Nachtrag 1a).
 
