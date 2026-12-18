@@ -138,7 +138,7 @@ terms:
 
   # ------------------------------------------------- Vorgehensmodelle und Auslieferung
   - id: software-architecture
-    status: planned
+    status: ready
     en:
       term: software architecture
       also: [architecture]
@@ -154,7 +154,7 @@ terms:
     source: own
 
   - id: component
-    status: planned
+    status: ready
     en:
       term: component
       definition: >-
@@ -169,7 +169,7 @@ terms:
     source: own
 
   - id: interface
-    status: planned
+    status: ready
     en:
       term: interface
       definition: >-
