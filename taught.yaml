@@ -5,7 +5,16 @@
 # Beispiel:
 #   git-basics: 2026-09-15
 
-uml-class-object: 2026-12-18
+git-branching: 2026-09-29
+governance-requirements-elicitation: 2026-10-06
+docker-basics: 2026-10-13
+docker-images: 2026-10-20
+governance-project-charter: 2026-11-03
+asciidoctor-basics: 2026-11-03
+gh-actions-pages: 2026-11-03
+process-models-overview: 2026-12-01
+process-waterfall: 2026-12-01
+process-scrum: 2026-12-01
+uml-class-object: 2026-12-15
 ai-overview: 2026-12-18
 ai-tutorial-local: 2026-12-18
-gh-actions-pages: 2026-12-18
