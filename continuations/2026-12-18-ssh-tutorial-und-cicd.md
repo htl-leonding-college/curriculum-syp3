@@ -62,11 +62,11 @@ mit einem Schüler-Konto. **Keynote läuft auf der VM nicht** — Folien ändert
 Lehrende selbst; Folien als PDF exportiert lassen sich mit `pdftotext`/`pdftocairo`
 lesen (Text ist dort in Kurven umgewandelt, also schwer zu ändern).
 
-**Anmerkungen zum CI/CD-Bild (dem Lehrenden noch nicht gesagt, kosmetisch):**
-„compile" und „build" stehen unter dem Runner-Kasten statt an den Pfeilen; „commit /
-push" vom lokalen zum entfernten Repository ist nur noch „push"; „Programmcode" und
-„zB" sind deutsch. Die Version auf der Website der Demo sagt beim Pfeil zur Registry
-„docker pull" (falsch); die Folie hat „push".
+**CI/CD-Bild:** Der Lehrende hat die Folie am 2026-12-18 korrigiert („push" zwischen
+lokalem und entferntem Repository, „code files", „ie" statt „zB") und das PNG ersetzt.
+Offen nur noch kosmetisch: „compile" und „build" stehen unter dem Runner-Kasten statt an
+den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pull"
+(falsch).
 
 ---
 
