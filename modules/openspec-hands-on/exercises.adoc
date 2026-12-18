@@ -14,9 +14,9 @@ endif::[]
 
 kind: drill
 
-In a practice repository, run a change from `openspec propose` to
-`openspec archive` for something tiny — for example, adding a `--version` flag to
-a script.
+In a practice repository, run a change from `/openspec-propose` to
+`/openspec-archive-change` for something tiny — for example, adding a `--version`
+flag to a script.
 
 .Solution
 [%collapsible]

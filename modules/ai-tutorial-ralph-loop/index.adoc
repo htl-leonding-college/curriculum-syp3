@@ -290,8 +290,8 @@ changes and why it is right.
 
 == Where the loop fits
 
-`/opsx:apply` from the openspec lesson works through the same tasks in one
-session: one context, which fills with every task. The loop gives every task a
+`/openspec-apply-change` from the openspec lesson works through the same tasks
+in one session: one context, which fills with every task. The loop gives every task a
 fresh context and keeps only what is written down. It pays off when there are
 many small tasks and nobody watching; for two tasks, one session is simpler.
 

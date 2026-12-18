@@ -28,7 +28,7 @@ that loop leaves behind, because the artefacts — not the commands — are what
 project is assessed on.
 
 .The openspec workflow — explore the idea with the agent, propose a specification, apply it (own)
-image::openspec-workflow.jpeg["A person with an idea; /opsx:explore leads to a discussion with an AI agent, /opsx:propose to a specification, /opsx:apply to the built application",700]
+image::openspec-workflow.svg["A person with an idea; /openspec-explore leads to a discussion with an AI agent, /openspec-propose to a specification, /openspec-apply-change to the built application",800]
 
 Everything rests on one distinction:
 
@@ -63,27 +63,31 @@ while the work is being done, it belongs to the change.
 The whole life of one change, from the existing application to the archive:
 
 .The life of a change — the delta spec is built, synced into the target state, then archived (own)
-image::openspec-changes.jpeg["App and spec as input; /opsx:explore leads to a discussion, /opsx:propose to a delta spec, /opsx:apply builds the changes, /opsx:sync folds the delta into the updated specification (new spec = old spec + delta spec), /opsx:archive moves the change into the archive",800]
+image::openspec-changes.svg["App and spec as input; /openspec-explore leads to a discussion, /openspec-propose to a delta spec, /openspec-apply-change builds the changes, /openspec-sync-specs folds the delta into the updated specification (new spec = old spec + delta spec), /openspec-archive-change moves the change into the archive",800]
 
 [cols="1,2",options="header"]
 |===
 |Command |What it leaves behind
 
-|`/opsx:explore`
+|`/openspec-explore`
 |nothing in the repository — a clearer idea
 
-|`/opsx:propose`
+|`/openspec-propose`
 |`changes/<id>/` with proposal, delta specs, design and tasks
 
-|`/opsx:apply`
+|`/openspec-apply-change`
 |the code, and ticked tasks
 
-|`/opsx:sync`
+|`/openspec-sync-specs`
 |`specs/` updated: new target state = old target state + delta
 
-|`/opsx:archive`
+|`/openspec-archive-change`
 |the change folder in `changes/archive/`
 |===
+
+These commands are skills: you type them in the session with the agent, not in
+the terminal. Older versions of openspec call them `/opsx:explore`,
+`/opsx:propose` and so on.
 
 == The four artefacts
 

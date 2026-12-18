@@ -46,13 +46,22 @@ stop
 @enduml
 ----
 
+In the session with the agent:
+
+[source]
+----
+/openspec-propose          create the change and its artefacts
+/openspec-apply-change     work through the tasks
+/openspec-archive-change   fold the delta into specs/
+----
+
+In the terminal, to check where the change stands:
+
 [source,bash]
 ----
-openspec propose              # create the change and its artefacts
+openspec list                 # which changes are open
 openspec status --change x    # what is still missing
-openspec apply                # work through the tasks
 openspec validate --changes   # structure is sound
-openspec archive              # fold the delta into specs/
 ----
 
 == The four artefacts
