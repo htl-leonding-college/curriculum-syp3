@@ -3,8 +3,8 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `72ca02a`; die Commits ab `9c06e20` (Abschnitt
-„Zweite Sitzung") sind nur lokal und warten auf die Freigabe.
+**Git:** gepusht bis einschließlich `abdeb3c`; das Proposal `build-topic-catalogue` und
+diese Fassung des Prompts sind nur lokal und warten auf die Freigabe.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -76,9 +76,6 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   `2627-3ihif/2627-3ihif-syp-lecture-notes`) befüllt: 22 Themen vom 2026-09-22 bis
   2026-12-15. Bei Nennung an zwei Tagen gilt der spätere. Lesson-Nummern in den Notizen
   beziehen sich auf den Stand von `curriculum.yaml` am jeweiligen Tag.
-* **Offen (5a):** Docker Compose (20.10.), Kubernetes (01.12.) und Spec-Driven
-  Development (15.12.) sind unterrichtet, aber keinem Thema zugeordnet. Der Lehrende
-  will dazu **seine eigenen Unterlagen einarbeiten**; vorher klären, welche.
 * **L24 `uml-activity-state`** ready. PlantUML: Start, Ende und Balken über
   `activityBar` und `circle` im Style-Block füllen; `skinparam conditionStyle diamond`,
   bei `repeat while` aber `InsideDiamond`, sonst fehlen die Bedingungen.
@@ -86,6 +83,24 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   heißt jetzt `/openspec-…`. L11, P10 und P14 angepasst, beide Bilder in L11 als SVG neu
   (`modules/sdd-openspec-artifacts/images/openspec-diagrams.py`).
   Achtung: `openspec init` installiert ohne `--scope project` global ins Home.
+
+---
+
+### Neuordnung des Gesamtstoffs (Jahrgänge 3 bis 5)
+
+* **Neue Linie:** 3. Jg ordnet Konzepte und Technologien ein und nutzt sie, mit Wert auf
+  Begriffsbestimmungen; 4. Jg wiederholt und geht ins Detail. Das Curriculum des 3. Jg
+  bleibt 2026/27, wie es ist.
+* **Change `build-topic-catalogue`** (nur Proposal): Stoffkatalog als Verweisschicht neben
+  `curriculum.yaml`, Definitionen zweisprachig, von den Maturafragen öffentlich nur die
+  Nummern. Offen: Abgrenzung SYP/ITP zu SEW im 4. und 5. Jg, dann Specs und Design.
+* **Compose (P21–P23) und minikube (P28–P30):** nur einordnen und nutzen. Unterlagen des
+  Lehrenden: `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg;
+  `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In
+  `taught.yaml` fehlen Compose (20.10.) und Kubernetes (01.12.) noch.
+* **Testverzeichnis der 5AHITM** (`testvorbereitung.adoc`, ITP Lecture Notes, Clone in
+  `~/ai-projekte/2627-5ahitm-itp-lecture-notes`) ist veröffentlicht.
+* **Später, eigener Change:** 4. Jg Qualitätssicherung, Design Patterns, Architekturen.
 
 ---
 
