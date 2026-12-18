@@ -35,7 +35,7 @@
 ## 5. Gesamtprüfung
 
 - [x] 5.1 Prüfung, Tests und lokaler Build laufen gemeinsam ohne Fehler; alle internen Verweise und Sprungmarken der zwei neuen Seiten treffen ein Ziel
-- [ ] 5.2 Nach der Freigabe zum Pushen: Pipeline grün, beide Seiten und eine Sprungmarke sind auf GitHub Pages erreichbar
+- [x] 5.2 Nach der Freigabe zum Pushen: Pipeline grün, beide Seiten und eine Sprungmarke sind auf GitHub Pages erreichbar
 
 ## Workflow follow-up
 

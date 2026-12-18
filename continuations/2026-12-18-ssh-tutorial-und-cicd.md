@@ -3,8 +3,8 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `0732153`; die Umsetzung von
-`build-topic-catalogue` ist nur lokal und wartet auf die Freigabe.
+**Git:** gepusht bis einschließlich `56d4f7e`; die neuen OpenSpec-Bilder und die
+Compose-Module sind nur lokal und warten auf die Freigabe.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -80,8 +80,8 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   `activityBar` und `circle` im Style-Block füllen; `skinparam conditionStyle diamond`,
   bei `repeat while` aber `InsideDiamond`, sonst fehlen die Bedingungen.
 * **OpenSpec 2.4.1:** Skills in `.agents/skills`, Links in `.claude/skills`; `/opsx:…`
-  heißt jetzt `/openspec-…`. L11, P10 und P14 angepasst, beide Bilder in L11 als SVG neu
-  (`modules/sdd-openspec-artifacts/images/openspec-diagrams.py`).
+  heißt jetzt `/openspec-…`. L11, P10 und P14 angepasst, beide Bilder in L11 sind vom
+  Lehrenden (Originale in `assets/`); die von Claude gezeichneten SVG gefielen nicht.
   Achtung: `openspec init` installiert ohne `--scope project` global ins Home.
 
 ---
@@ -91,20 +91,23 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 * **Neue Linie:** 3. Jg ordnet Konzepte und Technologien ein und nutzt sie, mit Wert auf
   Begriffsbestimmungen; 4. Jg wiederholt und geht ins Detail. Das Curriculum des 3. Jg
   bleibt 2026/27, wie es ist.
-* **Change `build-topic-catalogue`** (17/19 Aufgaben): `catalogue.yaml` (33 Einträge,
+* **Change `build-topic-catalogue`** (19/19 Aufgaben, noch nicht archiviert): `catalogue.yaml` (33 Einträge,
   Verweise und Maturanummern) und `glossary.yaml` (16 zweisprachige Definitionen) liegen
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  Offen: **2.6** Freigabe der 16 Definitionen durch den Lehrenden (bis dahin zeigt die Site
-  keinen Text), **5.2** Kontrolle auf GitHub Pages nach dem Push.
+  Die ersten 16 Definitionen sind freigegeben. Offen: Freigabe der drei neuen Begriffe
+  `service`, `declarative-description`, `health-check` (Entwurf, `planned`).
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
-* **Compose (P21–P23) und minikube (P28–P30):** nur einordnen und nutzen, Zuschnitt in K11
-  bestätigt. Unterlagen des
-  Lehrenden: `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg;
-  `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In
-  `taught.yaml` fehlen Compose (20.10.) und Kubernetes (01.12.) noch.
+* **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux
+  mit PostgreSQL; alle Befehle und Fehlermeldungen sind ausprobiert. Der Healthcheck
+  braucht `pg_isready -h localhost`, sonst meldet er während der Ersteinrichtung zu früh
+  „bereit". In `taught.yaml` fehlt Compose (20.10.) noch: welche der drei Themen?
+* **minikube (P28–P30):** nur einordnen und nutzen (K11). Unterlagen des Lehrenden:
+  `quarkus-seminar.github.io/2024-lab-minikube/` für den 3. Jg; `2024-lab-minikube-pvc` und
+  `demo-quarkus-webapp-postgres-k8s` für den 4. Jg. In `taught.yaml` fehlt Kubernetes
+  (01.12.) noch.
 * **Testverzeichnis der 5AHITM** (`testvorbereitung.adoc`, ITP Lecture Notes, Clone in
   `~/ai-projekte/2627-5ahitm-itp-lecture-notes`) ist veröffentlicht.
 * **Später, eigener Change:** 4. Jg Qualitätssicherung, Design Patterns, Architekturen.
