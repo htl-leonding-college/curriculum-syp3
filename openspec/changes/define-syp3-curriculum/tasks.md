@@ -71,3 +71,9 @@
 - [x] 8.1 `curriculum.yaml`: neues Praxisthema `scrum-github-projects` in U11, Praxis ab U11 um einen Unterricht nach hinten, Budget Praxis 58 UE; Prüfung: `tools/check-curriculum.py` ohne Befund
 - [x] 8.2 Modul `scrum-github-projects` schreiben; Prüfung: Board mit Status, Iteration-Feld Sprint und den Ansichten Sprint und Backlog, ein Issue je Change mit Meilenstein, Sprintplanung mit Sprintziel, ein Change vom Issue bis zum schließenden Pull Request
 - [x] 8.3 Meilenstein-Reviews (`review-milestone-1` bis `-3`) um das Board ergänzen, falls es Teil der Abgabe sein soll; Prüfung: Entscheidung des Lehrenden vermerkt (1a: ja; `review-milestone-1` und `-2` ergänzt, `review-milestone-3` ist noch nicht geschrieben und zeigt das Board, sobald es entsteht)
+
+## 9. Nachtrag 2026-12-18: SSH-Tutorial und CI/CD-Begriffe (D18)
+
+- [x] 9.1 `curriculum.yaml`: neues Praxisthema `ssh-keys-and-sessions` in U12, Praxis ab U12 um einen Unterricht nach hinten, Budget Praxis 60 UE; Prüfung: `tools/check-curriculum.py` ohne Befund
+- [x] 9.2 Modul `ssh-keys-and-sessions` schreiben; Prüfung: alle Aufgaben gegen einen echten Übungsserver durchgespielt (Login, Alias, `scp`, Tunnel, geänderter Host-Schlüssel, Rückzug eines Schlüssels)
+- [ ] 9.3 Abschnitt CI, Continuous Delivery, Continuous Deployment in `gh-actions-pages` mit dem Diagramm des Lehrenden (englisch, lokales git-Repository ergänzt); Prüfung: Diagramm `(own)` eingebunden, die drei Begriffe mit der Stelle der menschlichen Freigabe erklärt

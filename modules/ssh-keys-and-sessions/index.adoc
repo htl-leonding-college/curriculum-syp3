@@ -1,0 +1,443 @@
+= Tutorial: SSH keys and sessions
+:topic-id: ssh-keys-and-sessions
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:imagesdir: images
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Learning outcomes
+
+* [[lo-1]] Create a key pair for a purpose and say which half may leave your computer
+* [[lo-2]] Log in to a server with a key instead of a password, and explain the roles of `authorized_keys` and `known_hosts`
+* [[lo-3]] Give a server an alias in `~/.ssh/config` and use it with `ssh` and `scp`
+* [[lo-4]] Check which key GitHub sees, and say why it is a different key from the server key
+* [[lo-5]] Reach a port that only the server can see through an SSH tunnel
+* [[lo-6]] Explain how a pipeline uses SSH: the private key as a secret, the host key in `known_hosts`
+
+== What you set up
+
+At the end of this lesson you log in to a server with `ssh sshlab` — no IP
+address, no user name, no password. Your computer holds the private key; the
+server holds only the public half, in `authorized_keys`.
+
+.Key pair and SSH session (own)
+[plantuml,ssh-overview,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+node "your computer" as PC {
+  folder "<U+007E>/.ssh" as LOCAL {
+    file "htl_key\n(private, never leaves)" as PRIV #F8E5E5
+    file "htl_key.pub" as PUB #E4F0E4
+    file "config\n(alias sshlab)" as CFG
+    file "known_hosts\n(server's host key)" as KH
+  }
+}
+node "server  sshlab" as SRV {
+  folder "<U+007E>/.ssh " as REMOTE {
+    file "authorized_keys\n(contains htl_key.pub)" as AK #E4F0E4
+  }
+}
+LOCAL ---> REMOTE : ssh session
+@enduml
+----
+
+The server you practise on is a container on your own computer. That keeps the
+lesson independent of any cloud account, and you can throw the server away and
+start again in a second. Docker itself is the subject of a later lesson; here
+you only need the one command in Task 2.
+
+This is a tutorial, not a recipe: each task says what must work afterwards. Try
+it first; open the hints when you are stuck.
+
+== Before you start
+
+* A terminal: on Ubuntu and macOS the normal one, on Windows WSL.
+* Docker runs: `docker run --rm hello-world` prints a greeting.
+* `setup-identity.sh` from `klassen-setup` has run once. It created
+  `~/.ssh/id_ed25519` and registered it with GitHub — Task 5 builds on that.
+
+== Task 1: a key pair for servers
+
+Create a key pair called `htl_key` in `~/.ssh`, for logging in to servers. Keep
+it apart from the key you use for GitHub: one key per purpose means you can
+withdraw one without touching the other.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+ssh-keygen -t ed25519 -f ~/.ssh/htl_key -C "htl_key $(whoami)"
+----
+
+The comment after `-C` is only a label in the public key, so you recognise it
+later in an `authorized_keys` file. A passphrase is recommended: with one, a
+stolen key file is useless on its own. `ssh-add ~/.ssh/htl_key` then asks for
+it once per login session instead of every time.
+
+`ed25519` is the current default recommendation (also in the GitHub docs).
+Older guides, including the teacher's earlier notes, use `rsa` or `ecdsa`;
+those still work.
+
+[source,bash]
+----
+ls -l ~/.ssh
+----
+====
+
+*Check:* `ls -l ~/.ssh` shows `htl_key` with the permissions `-rw-------` and
+`htl_key.pub` with `-rw-r--r--`. You can say which of the two you may paste into
+a chat or a web form.
+
+== Task 2: a server to log in to
+
+Start the practice server, then log in to it *with the password* `syp3`. On
+the first connection, ssh shows you the server's fingerprint and asks whether
+you trust it. Answer `yes` and find out where that answer was stored.
+
+[source,bash]
+----
+docker run -d --name sshlab --hostname sshlab -p 2222:2222 \
+  -e USER_NAME=student -e PASSWORD_ACCESS=true -e USER_PASSWORD=syp3 \
+  -e DOCKER_MODS=linuxserver/mods:openssh-server-ssh-tunnel \
+  lscr.io/linuxserver/openssh-server:10.3_p1-r2-ls247
+----
+
+.Hints
+[%collapsible]
+====
+The server listens on port 2222, not on the default 22:
+
+[source,bash]
+----
+ssh -p 2222 student@localhost
+----
+
+The first start takes a few seconds longer, because the tunnel extension
+(`DOCKER_MODS`) is downloaded. If the login is refused, wait and try again;
+`docker logs sshlab` shows what the container is doing.
+
+Inside: `whoami`, `hostname`, `ls -la ~/.ssh`. The file `authorized_keys` exists
+and is empty. `exit` (or kbd:[Ctrl+d]) leaves the server.
+
+The trust you confirmed is now a line in `~/.ssh/known_hosts` on *your*
+computer: the server's host key, stored under `[localhost]:2222`.
+====
+
+*Check:* you were logged in as `student` on `sshlab`, and
+`grep 2222 ~/.ssh/known_hosts` finds a line.
+
+== Task 3: log in with the key
+
+Put the public half of `htl_key` on the server, then log in without being asked
+for a password. Look at what changed on the server.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+ssh-copy-id -i ~/.ssh/htl_key.pub -p 2222 student@localhost   # asks for the password one last time
+ssh -i ~/.ssh/htl_key -p 2222 student@localhost
+cat ~/.ssh/authorized_keys                                    # on the server
+----
+
+`ssh-copy-id` appends the content of `htl_key.pub` to
+`~/.ssh/authorized_keys` on the server — nothing else. Without the tool the same
+is:
+
+[source,bash]
+----
+cat ~/.ssh/htl_key.pub | ssh -p 2222 student@localhost 'cat >> ~/.ssh/authorized_keys'
+----
+
+On login, the server sends a challenge that only the matching private key can
+answer. The private key itself is never transmitted.
+====
+
+*Check:* `ssh -i ~/.ssh/htl_key -p 2222 student@localhost` logs you in without a
+password prompt, and on the server `authorized_keys` contains exactly the line
+from your `htl_key.pub`.
+
+== Task 4: an alias instead of a command line
+
+Nobody types `-i ~/.ssh/htl_key -p 2222 student@localhost` twice. Write an entry
+for the host `sshlab` in `~/.ssh/config`, so that `ssh sshlab` is enough. Then
+use the alias to copy a file to the server and back, and to run a single command
+on the server without opening a shell.
+
+.Hints
+[%collapsible]
+====
+[source,text]
+----
+Host sshlab
+    HostName localhost
+    Port 2222
+    User student
+    IdentityFile ~/.ssh/htl_key
+    IdentitiesOnly yes
+----
+
+`Host` is the alias you choose; `HostName` is the real address — an IP address
+or a name like `vm81.htl-leonding.ac.at`. `IdentitiesOnly yes` makes ssh offer
+only this key instead of trying every key it finds.
+
+[source,bash]
+----
+echo "hello from $(whoami)" > notes.txt
+scp notes.txt sshlab:            # to the home directory on the server
+ssh sshlab 'ls -l; cat notes.txt' # one command, then back
+scp sshlab:notes.txt copy.txt    # and back to your computer
+----
+
+The alias works for every tool that uses ssh underneath: `scp`, `rsync`,
+`git`, the remote features of IntelliJ and VS Code, FileZilla (with the private
+key).
+====
+
+*Check:* `ssh sshlab hostname` prints `sshlab`, and `copy.txt` has the same
+content as `notes.txt`.
+
+== Task 5: the key GitHub sees
+
+You have been using SSH with GitHub since the start of the year, through the key
+`setup-identity.sh` created. Find out which key GitHub accepts, and why your new
+`htl_key` is not on that list.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+ssh -T git@github.com            # "Hi <name>! You've successfully authenticated ..."
+gh ssh-key list                  # the keys registered with your account
+cat ~/.ssh/id_ed25519.pub        # compare with the list
+git remote -v                    # git@github.com:... means: this repository uses SSH
+----
+
+GitHub never gives you a shell — `-T` only tests the login. A repository cloned
+via `https://` can be switched over:
+
+[source,bash]
+----
+git remote set-url origin git@github.com:<owner>/<repo>.git
+----
+
+If you ever need a second GitHub key (for a second account, for example), give
+GitHub its own `Host` entry in `~/.ssh/config` with its own `IdentityFile`.
+====
+
+*Check:* `ssh -T git@github.com` greets you by your user name, and you can
+point at the line of `gh ssh-key list` that belongs to `id_ed25519.pub`.
+
+== Task 6: a tunnel to a port nobody else can see
+
+On the server, a small web server answers on port 8080. That port is not
+published — from your computer, `curl localhost:8080` fails. Reach it anyway,
+through the SSH connection.
+
+Start the web server on `sshlab` first:
+
+[source,bash]
+----
+docker exec -d -u student sshlab sh -c 'while true; do printf "HTTP/1.0 200 OK\r\n\r\nhello from sshlab\n" | nc -l -p 8080; done'
+----
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+ssh -N -L 9090:localhost:8080 sshlab     # keeps running; second terminal:
+curl http://localhost:9090/              # hello from sshlab
+----
+
+Read `-L 9090:localhost:8080` as: *my* port 9090 leads to `localhost:8080` *as
+seen from the server*. `-N` means: no shell, only the tunnel. kbd:[Ctrl+c] closes
+it.
+
+The same pattern reaches a database or an admin page on a real server that is
+deliberately not open to the internet, or the preview of a site that is built on
+a virtual machine.
+====
+
+*Check:* `curl http://localhost:9090/` prints `hello from sshlab` while the
+tunnel is open, and fails again after kbd:[Ctrl+c].
+
+== Task 7: a new server, the same name
+
+Throw the server away and start it again with the command from Task 2. Then try
+`ssh sshlab`. Read the warning, decide whether it is justified here, and fix
+the situation without deleting your whole `known_hosts`.
+
+.Hints
+[%collapsible]
+====
+[source,bash]
+----
+docker rm -f sshlab
+# ... docker run ... from Task 2
+ssh sshlab           # WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
+----
+
+The new container has new host keys. ssh cannot tell a rebuilt server from
+somebody pretending to be it, so it refuses. Here you know why the key changed;
+remove only the old entry, then copy your key again — the new server has an
+empty `authorized_keys`:
+
+[source,bash]
+----
+ssh-keygen -R '[localhost]:2222'
+ssh-copy-id -i ~/.ssh/htl_key.pub sshlab
+----
+
+On a real server you did not rebuild yourself, this warning is a reason to ask
+the administrator before you type anything else.
+====
+
+*Check:* `ssh sshlab hostname` works again, and `known_hosts` still contains
+your other entries (for example `github.com`).
+
+At the end, remove the practice server: `docker rm -f sshlab`.
+
+== SSH in a pipeline
+
+A pipeline that copies its result to a server logs in exactly as you did in
+Task 3 — only that nobody sits at the keyboard. Everything you confirmed by hand
+has to be prepared:
+
+.A build server deploying over SSH (own)
+[plantuml,ssh-pipeline,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+rectangle "IDE" as IDE {
+  file "code" as CODE
+}
+database "git repository\n(GitHub)" as REPO
+rectangle "repository secrets" as SEC #F8E5E5 {
+  file "private key\nserver, user" as KEY
+}
+node "GitHub runner\n<<ubuntu>>" as RUN {
+  artifact "build result" as ART
+}
+node "server\n<<ubuntu>>" as SRV #F0F2F5 {
+  artifact "build result " as DEP
+  file "authorized_keys\n(public key)" as AK #E4F0E4
+}
+CODE --> REPO : push
+REPO --> ART : triggered by push
+KEY --> RUN
+ART --> DEP : scp
+@enduml
+----
+
+[cols="1,2",options="header"]
+|===
+|By hand (Tasks 2–3) |In the pipeline
+
+|your private key in `~/.ssh`
+|the private key as a *repository secret*, loaded into the runner's ssh agent
+
+|you answered `yes` to the fingerprint
+|a step writes the host key into `known_hosts` (`ssh-keyscan`), better: the
+ fingerprint is stored as a secret and checked
+
+|the public key in `authorized_keys`
+|the same — a key pair made for this pipeline only, so it can be withdrawn
+ without locking anybody out
+|===
+
+The teacher's demo (see Further reading) does exactly this with a Quarkus
+application. In this course's project the pipeline stops earlier: it builds
+and checks, publishes the documentation to Pages and the image to `ghcr.io`.
+Rolling it out to minikube or the LeoCloud stays a deliberate step by hand
+(lessons on minikube) — that is continuous delivery, not continuous deployment
+(see `gh-actions-pages`).
+
+== Decisions
+
+* One key per purpose: `id_ed25519` for GitHub (from `setup-identity.sh`),
+  `htl_key` for servers, a separate pair for every pipeline that logs in
+  somewhere.
+* `ed25519` as the key type.
+* The practice server is a local container, not a cloud VM: no account, no
+  cost, and Task 7 can rebuild it in seconds. The LeoCloud is a Kubernetes
+  cluster reached with `kubectl` and a token, not with SSH.
+* The project pipeline does not log in to a server (continuous delivery); the
+  SSH deployment is explained, not built.
+
+== Pitfalls
+
+* Pasting the private key instead of the `.pub` file into a web form or an
+  `authorized_keys`. The private key starts with
+  `-----BEGIN OPENSSH PRIVATE KEY-----`; it is the half that never leaves.
+* Permissions too open. ssh ignores a private key that others can read
+  (`UNPROTECTED PRIVATE KEY FILE`) and a server ignores an `authorized_keys`
+  in a group-writable `~/.ssh`. `chmod 700 ~/.ssh`, `chmod 600 ~/.ssh/htl_key`.
+* Deleting the whole `known_hosts` to get rid of one warning. That throws away
+  every server you ever verified; `ssh-keygen -R <host>` removes one entry.
+* Answering `yes` to a changed host key on a server you did not rebuild.
+* Forgetting `IdentitiesOnly yes` with many keys: the server stops after a few
+  failed attempts (`Too many authentication failures`) before ssh gets to the
+  right key.
+* Using the same key for GitHub, servers and pipelines. One leak then opens
+  everything, and withdrawing it locks you out everywhere at once.
+
+== Terminology
+
+[cols="1,1",options="header"]
+|===
+|Deutsch |English
+
+|Schlüsselpaar
+|key pair
+
+|privater / öffentlicher Schlüssel
+|private / public key
+
+|Host-Schlüssel, Fingerabdruck
+|host key, fingerprint
+
+|SSH-Sitzung
+|SSH session
+
+|Tunnel, Portweiterleitung
+|tunnel, port forwarding
+
+|Geheimnis (in GitHub)
+|secret
+|===
+
+== Further reading
+
+* Teacher's demo "Continuous Deployment w/ gh-actions" — https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/[overview],
+  https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/create-oravm.html[key pair, `~/.ssh/config` and first login],
+  https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/gh-actions.html[a pipeline that deploys over SSH]
+  (the Oracle Cloud parts do not apply to this course)
+* GitHub Docs — https://docs.github.com/en/authentication/connecting-to-github-with-ssh[Connecting to GitHub with SSH]
+* `man ssh_config` — every option of `~/.ssh/config`
+* Module `learning-environment-setup` — where `id_ed25519` comes from
+* Module `gh-actions-pages` — continuous integration, delivery and deployment

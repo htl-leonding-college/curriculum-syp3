@@ -218,3 +218,37 @@ Points the answer must contain:
 * Only from `main`, only from a green build
 * On red, the previous state stays online
 ====
+
+== Continuous integration, delivery, deployment: what is the difference, and where does this course's project stop?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+The three stages differ in how far the chain runs before a person decides.
+
+* *Continuous integration:* every push is built and tested on a runner, and
+  changes are merged into `main` often and in small pieces. A person decides
+  whether a change is merged.
+* *Continuous delivery:* in addition, every green build produces an artefact that
+  could be released — a `.jar`, or an image in an image registry like `ghcr.io` —
+  often tried on a staging server with smoke tests. A person decides *when* it
+  goes to production, with one deliberate step.
+* *Continuous deployment:* in addition, every change that passes all checks goes
+  to production by itself. Only a failing check stops it.
+
+Each stage includes the previous one. The secrets the pipeline needs — registry
+token, server key — are repository secrets, never part of the repository.
+
+In this course the documentation is deployed continuously to Pages. The
+application stops at continuous delivery: image in `ghcr.io`, rollout to
+minikube or the LeoCloud by hand, because a school project does not have the
+automated tests that continuous deployment depends on.
+
+Points the answer must contain:
+
+* The three stages, each including the previous one
+* Where the human decision sits: merge, release, none after the merge
+* Documentation: continuous deployment; application: continuous delivery
+====

@@ -46,6 +46,7 @@ Unterrichte —, geprüft durch die Prüfungen 2, 3 und 5.
 | Veröffentlichung läuft automatisch | `gh-actions-pages` | Pipeline des Fragenkatalogs |
 | Präsentationen entstehen aus derselben Quelle | `revealjs-presentations` | Pipeline des Fragenkatalogs |
 | Eine neutrale Bauumgebung entscheidet Streitfälle | `gh-actions-pages`, `docker-multiarch` | — |
+| Anmeldung an Servern mit Schlüsseln | `ssh-keys-and-sessions` | Demo `quarkus-jar-gh-actions-demo` des Lehrenden (D18) |
 
 ## curriculum/praxis-ai
 

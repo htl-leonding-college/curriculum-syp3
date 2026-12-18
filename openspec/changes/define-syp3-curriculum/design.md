@@ -628,13 +628,56 @@ Review 2; Review 3 zeigt es ebenso, sobald das Modul geschrieben wird).
 `ai-tutorial-graph` bleibt in U26 in der Reservezone. Dürfen Mitglieder der
 Organisation keine Projects anlegen, legt der Lehrende sie an.
 
+### D18 — SSH-Tutorial und CI/CD-Begriffe (Nachtrag 2026-12-18)
+
+Anlass: Der Lehrende hat mit der Klasse das Diagramm „CI/CD - Pipeline" aus seiner Demo
+https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/ durchgearbeitet und
+wünscht, daraus zu übernehmen, was passt — ohne die Oracle Cloud, weil die Klasse
+cloud.htl-leonding.ac.at verwendet. Besonders wichtig: die Einrichtung von
+SSH-Sitzungen (`create-oravm.html`).
+
+Entscheidungen des Lehrenden (1a, 2a, 3a, 4a, 5a):
+
+- *Neues Praxismodul `ssh-keys-and-sessions` in U12*, als Tutorial im Stil von D16:
+  Schlüsselpaar je Zweck, Server-Login mit Schlüssel, `authorized_keys` und
+  `known_hosts`, Alias in `~/.ssh/config`, `scp`, GitHub über SSH, Tunnel mit `-L`.
+  Die PlantUML-Grafiken der Demo werden verwendet, soweit sie stimmen.
+- *Vor `ai-tutorial-leocloud`*: Die Praxis ab U12 rückt um einen Unterricht nach;
+  `review-milestone-3` liegt jetzt in U26, `ai-tutorial-graph` in U27, minikube in
+  U28–U30. Budget Praxis 60 UE, die Reservezone ist voll belegt.
+- *CI/CD-Begriffe als Abschnitt in `gh-actions-pages`* mit dem Diagramm des
+  Lehrenden, englisch, ergänzt um das lokale git-Repository.
+- *Die Projekt-Pipeline endet beim Image in `ghcr.io`* (Continuous Delivery);
+  Ausrollen auf minikube und LeoCloud bleibt ein bewusster Schritt von Hand. Die
+  SSH-Verteilung der Demo wird erklärt, nicht gebaut.
+- *Quelle:* die Demo in „Further reading", ohne eigenen Dank an Christian Aberger
+  (er ist dort genannt).
+
+*Übungsserver:* ein lokaler Container `lscr.io/linuxserver/openssh-server`
+(gepinnt auf `10.3_p1-r2-ls247`, amd64 und arm64) mit Passwort für den ersten Login
+und der Erweiterung `openssh-server-ssh-tunnel` (ohne sie ist `AllowTcpForwarding no`).
+Begründung: Die LeoCloud ist ein Kubernetes-Cluster ohne SSH-Zugang; ein Container
+braucht kein Konto und lässt sich in Sekunden neu bauen (Aufgabe zum geänderten
+Host-Schlüssel). Docker wird vor `docker-basics` nur als eine Befehlszeile verwendet.
+
+*Abweichungen von der Demo:* `ed25519` statt `rsa`/`ecdsa`; in der Grafik
+`ssh-overview` liegt der öffentliche Schlüssel am Server in `authorized_keys`, nicht
+als eigene Datei `htl_key.pub`. GitHub verwendet den Schlüssel `id_ed25519` aus
+`setup-identity.sh`, Server bekommen `htl_key`.
+
+*Geprüft (2026-12-18, auf der Ubuntu-VM):* Schlüssel, Passwort-Login,
+`ssh-copy-id`, Login mit Schlüssel, Alias, `scp` hin und zurück, Befehl ohne Shell,
+Tunnel `-L 9090:localhost:8080`, Warnung bei neuem Container und `ssh-keygen -R`,
+Rückzug eines Schlüssels. Nicht geprüft: macOS und WSL, `ssh -T git@github.com` mit
+einem Schüler-Konto.
+
 ## Jahresrahmen
 
 ```
 30 Unterrichte x 3 UE = 90 UE geplant
    U1      Einführung                             3 UE  =  1 T /  2 P
    U2-U25  Kernbetrieb                           72 UE  = 24 T / 48 P
-   U26-U30 Reserve / Ausfallpuffer               15 UE  (davon 9 UE belegt, D17)
+   U26-U30 Reserve / Ausfallpuffer               15 UE  (davon 11 UE belegt, D17, D18)
 ```
 
 Ein Unterricht besteht aus einem Theorieslot (1 UE) und einem Praxisslot (2 UE); ein

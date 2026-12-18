@@ -70,3 +70,17 @@ darüber entscheidet, ob etwas funktioniert, und nicht das eigene Gerät.
 #### Scenario: Unterschiedliches Verhalten auf zwei Geräten
 - **WHEN** ein Ergebnis auf einem Gerät funktioniert und auf einem anderen nicht
 - **THEN** gilt das Ergebnis der automatischen Bauumgebung als maßgeblich
+
+### Requirement: Anmeldung an Servern mit Schlüsseln
+Der Schüler SHALL sich mit einem eigenen Schlüsselpaar an einem Server anmelden,
+Server über einen Alias erreichen und erklären können, welche Hälfte des Schlüssels
+seinen Rechner nie verlässt.
+
+#### Scenario: Neuer Server
+- **WHEN** der Schüler Zugang zu einem neuen Server bekommt
+- **THEN** meldet er sich ohne Passwort mit seinem Schlüssel an, und am Server liegt
+  nur dessen öffentliche Hälfte
+
+#### Scenario: Ein Schlüssel ist kompromittiert
+- **WHEN** ein Schlüssel nicht mehr vertrauenswürdig ist
+- **THEN** zieht der Schüler genau diesen zurück, ohne andere Zugänge zu verlieren

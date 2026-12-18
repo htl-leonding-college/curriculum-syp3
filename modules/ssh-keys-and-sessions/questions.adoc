@@ -1,0 +1,186 @@
+= Tutorial: SSH keys and sessions — questions
+:topic-id: ssh-keys-and-sessions
+:icons: font
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== You create a key pair with `ssh-keygen`. Which file may leave your computer, and why do you create more than one pair?
+
+covers: lo-1
+
+.Answer
+[%collapsible]
+====
+`ssh-keygen -t ed25519 -f ~/.ssh/htl_key` creates two files. `htl_key.pub` is
+the public half: it goes to every server and service that should let you in, and
+it may be pasted anywhere. `htl_key` is the private half: it stays in `~/.ssh`,
+readable only by you (`-rw-------`), and is never sent — not even during the
+login, where the server only checks an answer that the private key can produce.
+
+One pair per purpose — GitHub, servers, each pipeline — because a key can then
+be withdrawn alone. If a pipeline's key leaks, you remove one line from one
+`authorized_keys`, and your own logins keep working.
+
+Points the answer must contain:
+
+* `.pub` is public and may be shared; the private key never leaves
+* The private key is not transmitted at login
+* Separate pairs so that one can be withdrawn without affecting the others
+====
+
+== What do `authorized_keys` and `known_hosts` contain, and on which computer is each of them?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+They answer the two directions of trust.
+
+[cols="1,1,2",options="header"]
+|===
+|File |Where |Answers the question
+
+|`~/.ssh/authorized_keys`
+|on the *server*, in the home of the user you log in as
+|"Who may log in as this user?" — one public key per line
+
+|`~/.ssh/known_hosts`
+|on *your* computer
+|"Is this really the server I talked to last time?" — its host key, stored
+ when you first answered `yes`
+|===
+
+`ssh-copy-id` appends your `.pub` to `authorized_keys`. The warning *REMOTE
+HOST IDENTIFICATION HAS CHANGED* comes from `known_hosts`: the server presents
+a different host key. That happens when a server is rebuilt — and when somebody
+pretends to be it, which is why ssh refuses instead of guessing.
+
+Points the answer must contain:
+
+* `authorized_keys` on the server, public keys of those allowed in
+* `known_hosts` on the client, host keys of servers already verified
+* A changed host key is refused, because a rebuild and an impostor look the same
+====
+
+== Write an entry in `~/.ssh/config` so that `ssh lab` logs in as `student` on port 2222 of `vm81.example.org` with `~/.ssh/htl_key`. What else does the alias give you?
+
+covers: lo-3
+
+.Answer
+[%collapsible]
+====
+[source,text]
+----
+Host lab
+    HostName vm81.example.org
+    Port 2222
+    User student
+    IdentityFile ~/.ssh/htl_key
+    IdentitiesOnly yes
+----
+
+`Host` is a name you choose; `HostName` is the real address. `IdentitiesOnly
+yes` stops ssh from offering every other key first.
+
+Every tool that uses ssh underneath understands the alias: `scp notes.txt lab:`,
+`ssh lab 'ls -l'` for one command, `rsync`, git remotes like `lab:repo.git`,
+the remote features of the IDEs. Port, user and key are written down once
+instead of in every command — and nobody has to remember the IP address.
+
+Points the answer must contain:
+
+* `Host`, `HostName`, `Port`, `User`, `IdentityFile`
+* The alias works for `scp` and other ssh-based tools as well
+====
+
+== `ssh -T git@github.com` greets you by name. Which key did ssh use, and why is your server key `htl_key` not registered with GitHub?
+
+covers: lo-4
+
+.Answer
+[%collapsible]
+====
+Without a `Host github.com` entry, ssh offers its default keys, among them
+`~/.ssh/id_ed25519` — the key `setup-identity.sh` created and `gh auth login`
+registered with the account. `gh ssh-key list` shows it; comparing with
+`cat ~/.ssh/id_ed25519.pub` proves it is the same. `-T` only tests the login:
+GitHub never gives a shell.
+
+`htl_key` is for servers. Keeping GitHub and servers on different keys means a
+server key that leaks — for example because it was copied into a pipeline —
+does not give anybody push access to your repositories, and the other way
+round.
+
+Points the answer must contain:
+
+* The default key `id_ed25519`, registered by `setup-identity.sh` / `gh auth login`
+* `gh ssh-key list` to see the registered keys
+* One key per purpose, so a leak stays limited
+====
+
+== A database on a server listens on port 5432, but only for the server itself. How do you reach it from your computer, and what does the command mean?
+
+covers: lo-5
+
+.Answer
+[%collapsible]
+====
+With a local port forwarding through the SSH connection:
+
+[source,bash]
+----
+ssh -N -L 15432:localhost:5432 lab
+----
+
+Read it as: *my* port 15432 leads to `localhost:5432` *as seen from the
+server*. On your computer, the database client then connects to
+`localhost:15432`. `-N` opens no shell, only the tunnel, and it lasts as long as
+the command runs.
+
+Nothing has to be opened in the server's firewall: the traffic travels inside
+the SSH connection that is allowed anyway. That is why admin pages and
+databases on real servers are often reachable *only* this way.
+
+Points the answer must contain:
+
+* `ssh -L <local port>:localhost:<remote port> <host>`
+* `localhost` is seen from the server
+* The port is not opened to the internet; the tunnel uses the SSH connection
+====
+
+== A pipeline should copy its build result to a server with `scp`. What has to be prepared, and why does it get its own key pair?
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+The pipeline has no person who answers questions, so everything ssh asks
+interactively must be prepared:
+
+* the *private key* as a repository secret, loaded into the runner's ssh agent
+  in a step;
+* the server's *host key* in `known_hosts` — written by `ssh-keyscan` in a step,
+  or better checked against a fingerprint stored as a secret, so that the
+  pipeline does not trust whatever answers;
+* the *public key* in `authorized_keys` of the deployment user on the server;
+* server address and user, also as secrets or variables.
+
+Its own pair, because the key lies in GitHub's secret storage and is used by
+machines. If it leaks, you remove that one line from `authorized_keys` — and
+nobody's personal login is affected.
+
+Points the answer must contain:
+
+* Private key as a secret, public key in `authorized_keys`
+* Host key in `known_hosts` (keyscan or stored fingerprint)
+* A key pair only for the pipeline, so it can be withdrawn alone
+====

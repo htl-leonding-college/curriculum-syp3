@@ -18,6 +18,7 @@ endif::[]
 * [[lo-2]] Read a failed run and find the failing step
 * [[lo-3]] Explain what a neutral build environment settles in a mixed team
 * [[lo-4]] Publish the result to GitHub Pages
+* [[lo-5]] Tell continuous integration, delivery and deployment apart by where a person still decides
 
 == The smallest useful pipeline
 
@@ -121,6 +122,47 @@ Pages serves the artefact. In the repository settings the source is "GitHub
 Actions", and a second job deploys what the build produced. A red build publishes
 nothing, so the site always shows the last state that passed.
 
+== Integration, delivery, deployment
+
+The documentation pipeline above goes all the way: a green push is on the
+website a minute later. For the application of your project, the same chain is
+longer, and the three terms say how far it runs *without a person deciding*.
+
+[cols="1,2,2",options="header"]
+|===
+|Stage |What runs automatically |Where a person decides
+
+|*Continuous integration* (kontinuierliche Integration)
+|every push is checked out on a runner, compiled and tested; changes are merged
+ into `main` often, in small pieces
+|whether a change is merged (pull request review)
+
+|*Continuous delivery* (kontinuierliche Auslieferung)
+|on top: a green build produces a releasable artefact — a `.jar`, or an image
+ pushed to an *image registry* such as `ghcr.io` — and may be run on a
+ *staging server* with *smoke tests*
+|*when* a release goes to production: one deliberate step, by button or command
+
+|*Continuous deployment* (kontinuierliche Bereitstellung)
+|on top: every change that passes all stages goes to production — no release
+ day, no button
+|nowhere after the merge; only a failing check stops it
+|===
+
+Each stage includes the one before it. Delivery without integration is a
+release process for untested code; deployment without delivery does not exist.
+
+Secrets — the key the runner needs for the registry or the server — are never in
+the repository. They are stored as *repository secrets* and handed to the
+runner at run time (module `ssh-keys-and-sessions` shows the SSH case).
+
+*In this course:* the documentation is deployed continuously — it does no harm
+if a sentence is wrong for an hour. Your application stops at continuous
+delivery: the pipeline builds, tests and pushes the image to `ghcr.io`; rolling
+it out to minikube or the LeoCloud is a step you take on purpose (lessons on
+minikube). Continuous deployment needs more automated tests than a school
+project has.
+
 == Decisions
 
 * Every project repository has a workflow that builds the documentation on push
@@ -160,9 +202,30 @@ nothing, so the site always shows the last state that passed.
 
 |Veröffentlichung
 |deployment
+
+|kontinuierliche Integration / Auslieferung / Bereitstellung
+|continuous integration / delivery / deployment
+
+|Image-Registry
+|image registry
+
+|Staging-Server
+|staging server
+
+|Rauchtest
+|smoke test
+
+|Geheimnis (in GitHub)
+|repository secret
 |===
 
 == Further reading
 
 * GitHub Actions documentation, https://docs.github.com/actions
+* Teacher's demo "Continuous Deployment w/ gh-actions",
+  https://htl-leonding-college.github.io/quarkus-jar-gh-actions-demo/ — the CI/CD
+  pipeline diagram and a pipeline that deploys a Quarkus application over SSH (the
+  Oracle Cloud parts do not apply to this course)
+* Module `ssh-keys-and-sessions` — keys, `known_hosts` and secrets for a pipeline
+  that logs in to a server
 * Module `docker-multiarch` — the architecture half of the same problem

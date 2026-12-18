@@ -1,0 +1,76 @@
+= Tutorial: SSH keys and sessions — exercises
+:topic-id: ssh-keys-and-sessions
+:icons: font
+:source-highlighter: rouge
+:experimental:
+
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+== Withdraw a key
+
+kind: drill
+
+Create a second key pair `old_key`, put it on `sshlab` next to `htl_key`, and
+log in with both. Then withdraw `old_key` without touching `htl_key`, and show
+that only `htl_key` still works.
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+ssh-keygen -t ed25519 -f ~/.ssh/old_key -C old_key
+ssh-copy-id -i ~/.ssh/old_key.pub sshlab
+ONLY_OLD="-i $HOME/.ssh/old_key -o IdentitiesOnly=yes -o PasswordAuthentication=no -p 2222"
+ssh $ONLY_OLD student@localhost hostname        # works
+ssh sshlab "sed -i '/old_key/d' ~/.ssh/authorized_keys"
+ssh $ONLY_OLD student@localhost hostname        # Permission denied
+ssh sshlab hostname                             # htl_key still works
+----
+
+Test the old key *without* the alias: `sshlab` also offers `htl_key` from the
+config, and the practice server still accepts the password — either would let
+you in and hide whether the withdrawal worked.
+
+The comment `-C old_key` is what makes the line findable in `authorized_keys`.
+Without comments, a file with ten keys is ten lines nobody dares to delete.
+====
+
+== One command, many files
+
+kind: drill
+
+Copy a whole folder `site/` with a few files to `sshlab`, list it there with a
+single `ssh` command, and copy it back under a different name.
+
+.Solution
+[%collapsible]
+====
+[source,bash]
+----
+mkdir -p site && echo "<h1>hello</h1>" > site/index.html
+scp -r site sshlab:
+ssh sshlab 'find site -type f | sort'
+scp -r sshlab:site site-copy
+diff -r site site-copy && echo identical
+----
+
+`rsync -av site/ sshlab:site/` does the same and copies only what changed — on
+the practice server it is not installed, on most real servers it is.
+====
+
+== SSH access for your project
+
+kind: project
+
+Write down for your project which SSH keys exist, what each is for and where its
+public half is registered (GitHub account, server, pipeline secret). Keep the
+list in the project documentation — names and purposes only, never a private key.
+
+// Aufgabe am eigenen Projekt — keine Musterlösung.
