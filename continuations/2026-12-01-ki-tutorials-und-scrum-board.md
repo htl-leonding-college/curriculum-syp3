@@ -1,11 +1,11 @@
 # Continuation Prompt — Curriculum SYP 3. Jahrgang
 
-**Stand:** 2026-12-01 · Plattform-Change **43/52**, Curriculum-Change **34/39**
+**Stand:** 2026-12-18 (Inhalt unverändert seit 2026-12-01) · Plattform-Change **43/52**,
+Curriculum-Change **34/39**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 42 von 56 Themen ready
-**Git:** alles bis einschließlich des Commits mit diesem Prompt ist gepusht
-(Freigaben des Lehrenden am 2026-12-01: „committe und pushe anschließend“ und
-„committe und pushe alles und update den continuation prompt“).
+**Git:** bis `549c49d` gepusht, Pipeline grün (letzter Lauf 2026-12-05). Dieses
+Update ist nur lokal committet — Push erst nach Freigabe.
 
 > Löst `2026-11-29-ki-agenten-d16-und-uml-l21-l22.md` ab (in `continuations/archiv/`).
 > Dort: Kern von D16, Form der Tutorials, LeoCloud-Testergebnisse im Detail.
@@ -31,6 +31,19 @@ Die **Theorie** ist unverändert (L18 `sdd-principle-not-tool`, L20 `process-scr
 L23–L25 UML …). Praxis-Budget 58 UE, Puffer am Jahresende 6 UE.
 
 ---
+
+## Seit 2026-12-01
+
+* **Keine Commits am Inhalt.** Arbeitsbaum sauber bis auf die bekannten Ausnahmen
+  (`chat.adoc`, `.chat.adoc.swp`, `prompts/`, Modusänderungen).
+* **`taught.yaml` ist noch leer** — es wurde noch kein Thema als durchgenommen
+  eingetragen. Beim nächsten Einstieg den Lehrenden fragen, was seit September
+  durchgenommen wurde, und mit Datum nachtragen.
+* **Vorschau-Server läuft nicht mehr.** Am 2026-12-14 wurden alle tmux-Sitzungen neu
+  angelegt (ein Test hatte `tmux kill-server` ausgeführt); `curriculum-syp3` hat nur
+  noch Fenster 0. Neu starten:
+  `tmux new-window -d -t curriculum-syp3 -n preview -c ~/ai-projekte/curriculum-syp3 'python3 -m http.server 8000 --bind 0.0.0.0 --directory build/site'`.
+  tmux in Tests nur mit eigenem Socket (`tmux -L <name>`), siehe globale CLAUDE.md.
 
 ## Nächster Auftrag
 
@@ -141,7 +154,8 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
   Dateiänderung.
 * Commit lokal ok, **Push nur nach ausdrücklicher Freigabe** für genau diese Commits.
 * Nach jeder Änderung `PYTHON=python3 bash local-convert.sh`, Vorschau
-  `http://192.168.1.80:8000/` (tmux `curriculum-syp3:1`), URL nennen.
+  `http://192.168.1.80:8000/` (tmux-Fenster `preview` in `curriculum-syp3`, bei Bedarf
+  neu starten, siehe oben), URL nennen.
 * Tutorials: Aufgaben („Task 1: …“) mit aufklappbaren `.Hints` und `*Check:*`, Vorbild
   `modules/ai-tutorial-local/index.adoc`. Fakten gegen `--help` und die Doku prüfen,
   Skripte mit Schein-Agenten testen, Links in „Further reading“ auf 200 prüfen.
@@ -150,7 +164,10 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
   der Terminology. PlantUML inline mit dem Style-Block, Diagramme vor dem Commit mit
   `cairosvg` (Wegwerf-venv im Scratchpad) ansehen.
 * Nicht committen: `chat.adoc`, `.chat.adoc.swp`, `prompts/`, Modusänderungen,
-  `assets/`.
+  `assets/`. `prompts/` auch nicht lesen.
+* Manz-Buch: nichts daraus ins Curriculum, bevor das Kapitel mit dem Lehrenden
+  besprochen ist. Lokales Wiki zur Diskussion: `assets/manz-wiki/` (OCR je Buchseite,
+  Kapitelzusammenfassungen für Kap. 2, 3, 7, 9).
 
 ## Verifikation
 
@@ -158,6 +175,6 @@ Danach, in dieser Reihenfolge, soweit der Lehrende nichts anderes sagt:
 python3 tools/check-curriculum.py      # 56 Themen, 42 ready, 0 Befunde
 python3 -m pytest tools/tests -q       # 71 passed
 PYTHON=python3 bash local-convert.sh   # exit 0
-python3 tools/rights-report.py         # 41 Bilder: own=24, quoted=8, unclear=9 → exit 1 (bekannt)
+python3 tools/rights-report.py         # 42 Bilder: own=25, quoted=8, unclear=9 → exit 1 (bekannt)
 gh run list --limit 3
 ```
