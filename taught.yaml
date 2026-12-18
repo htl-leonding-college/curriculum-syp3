@@ -5,16 +5,25 @@
 # Beispiel:
 #   git-basics: 2026-09-15
 
+course-overview: 2026-09-22
+learning-environment-setup: 2026-09-22
+governance-project-basics: 2026-09-29
+git-basics: 2026-09-29
+governance-idea-generation: 2026-09-29
 git-branching: 2026-09-29
+governance-stakeholders-goals: 2026-10-06
+git-pull-requests: 2026-10-06
 governance-requirements-elicitation: 2026-10-06
 docker-basics: 2026-10-13
 docker-images: 2026-10-20
 governance-project-charter: 2026-11-03
 asciidoctor-basics: 2026-11-03
 gh-actions-pages: 2026-11-03
+ai-overview: 2026-11-17
+ai-tutorial-local: 2026-11-17
 process-models-overview: 2026-12-01
 process-waterfall: 2026-12-01
 process-scrum: 2026-12-01
+scrum-github-projects: 2026-12-01
+sdd-why-specs: 2026-12-01
 uml-class-object: 2026-12-15
-ai-overview: 2026-12-18
-ai-tutorial-local: 2026-12-18
