@@ -3,8 +3,7 @@
 **Stand:** 2026-12-18 · Plattform-Change **43/52**, Curriculum-Change **37/42**
 **Site live:** https://htl-leonding-college.github.io/curriculum-syp3/
 **Module:** 44 von 57 Themen ready
-**Git:** gepusht bis einschließlich `2913c69` (und `687990a` im Repo `fragenkatalog`);
-L25 `uml-architecture` ist nur lokal und wartet auf die Freigabe.
+**Git:** alles bis einschließlich L25 gepusht, auch `687990a` im Repo `fragenkatalog`.
 
 > Löst `2026-12-01-ki-tutorials-und-scrum-board.md` ab (in `continuations/archiv/`).
 > Dort: Details zu P11–P13, P26 und D17.
@@ -96,8 +95,7 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   neben `curriculum.yaml`; `tools/gen-catalogue.py` erzeugt daraus `catalogue.html`,
   `glossary.html` und mit `--entries` ein Testverzeichnis für eine Klasse. Regeln stehen im
   Kopf der zwei Dateien und in `README.adoc`.
-  22 Definitionen sind freigegeben; Entwürfe: `software-architecture`, `component`,
-  `interface`.
+  Alle 25 Definitionen sind freigegeben.
 * **Beim Anlegen eines Themas** in `curriculum.yaml` mit `prerequisite_for` ungleich `none`
   die ID auch in einen Eintrag von `catalogue.yaml` aufnehmen, sonst ist die Prüfung rot.
 * **Compose (P21–P23)** ready, Zuschnitt K11. Durchgehendes Beispiel ab P22 ist Miniflux
