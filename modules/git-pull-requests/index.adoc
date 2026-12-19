@@ -189,7 +189,7 @@ gh repo create my-project --template htl-leonding-college/asciidoctor-convert-te
 |===
 
 Rule of thumb: *fork* when your work should flow back into the original;
-*template* when the original is only a starting point. GitHub Classroom uses
+*template* when the original is only a starting point. Assignments in class use
 templates for exactly that reason — every student gets a repository with the
 assignment in it, and nobody is meant to send their solution back.
 
