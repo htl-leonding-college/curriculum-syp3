@@ -10,7 +10,7 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 
 ## 2. Quiz liest die neue Gliederung (`htl-quiz`)
 
-- [x] 2.1 Change `group-question-sources` in `htl-quiz` anlegen mit den Anforderungen zu Gruppen, Export und Status; geprüft mit `openspec validate --strict`
+- [x] 2.1 Change `group-question-sources` in `htl-quiz` anlegen mit den Anforderungen zu Gruppen, öffentlichen Fragen und Export; geprüft mit `openspec validate --strict`
 - [x] 2.2 `extract_fragenkatalog.py` um Kennung, Gruppe, Thema und Matura umstellen; Tests decken mehrere Badges je Überschrift und fehlende Kennungen ab
 - [x] 2.3 Themen ohne Modul in der Zuordnungsdatei zulassen und in `topics.json` ausgeben; geprüft durch einen Lauf, dessen Ergebnis `prerequisites-shell` enthält und das Schema erfüllt
 
@@ -33,15 +33,15 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 
 - [ ] 5.1 Zuordnungsdatei auf Kennungen umschreiben und Korrekturen übernehmen; geprüft mit `check_mapping.py`, danach vom Lehrenden bestätigt
 - [x] 5.2 Auswahl der Gruppen beim Sammeln des Materials einbauen; Test zeigt, dass eine Kubernetes-Frage des 4. Jahrgangs nicht in den Vorrat des 3. Jahrgangs kommt
-- [x] 5.3 Skill-Text anpassen: Shell nicht mehr übergehen, Katalogfragen nie wörtlich stellen; geprüft durch Sammeln des Materials für `prerequisites-shell`
+- [x] 5.3 Skill-Text anpassen: Shell nicht mehr übergehen, nur öffentliche Fragen, unverändert; geprüft durch Sammeln des Materials für `prerequisites-shell`
 - [ ] 5.4 Probelauf für `prerequisites-shell`; geprüft mit `check_pool.py` und Durchsicht durch den Lehrenden
 
 ## 6. Vom Quiz in den Katalog (`htl-quiz`)
 
-- [x] 6.1 Export verwendeter Fragen in der Verwaltung; Tests decken verwendete und unverwendete Fragen ab
-- [x] 6.2 Status „veröffentlicht“ samt Datenbankänderung; Test zeigt, dass die Frage nicht mehr zugeteilt wird und alte Ergebnisse lesbar bleiben
-- [x] 6.3 Entwurf für den Katalog aus dem Export erzeugen; Tests decken den Filter nach Quelle und den Abbruch bei Bewertungsangaben ab
-- [ ] 6.4 Einmal ganz durchspielen mit Fragen, die der Lehrende auswählt; geprüft durch die Frage auf der Seite und ihren Status im Quiz
+- [x] 6.1 Export aller Fragen in der Verwaltung; geprüft im Browser
+- [x] 6.2 Fragen ohne öffentliche Quelle und veränderte Curriculum-Fragen beim Prüfen des Vorrats ablehnen; geprüft durch Tests und einen Probelauf mit echten Daten
+- [x] 6.3 Entwurf für den Katalog aus dem Export erzeugen; Tests decken den Filter nach Quelle, bereits übernommene Fragen und den Abbruch bei Bewertungsangaben ab
+- [ ] 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog übernehmen; geprüft durch die Fragen auf der Seite und eine leere Vorschlagsliste
 
 ## 7. Curriculum anpassen (`curriculum-syp3`)
 

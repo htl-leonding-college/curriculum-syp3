@@ -20,11 +20,12 @@ nur im Quiz stehen, kommen umgekehrt nie in den Katalog.
   Umbenennen nicht ändert. Bestehende Adressen funktionieren weiter.
 - **Verweise ins Curriculum.** Die 310 Fragen des Curriculums bleiben in ihren Modulen; der
   Katalog verlinkt sie beim passenden Thema.
-- **Katalog → Quiz.** Das Quiz wählt seine Fragen nach Gruppe und stellt sie umformuliert.
-  Bewertungsschlüssel und Punkte bleiben im privaten Quiz.
-- **Quiz → Katalog.** Fragen, die es nur im Quiz gibt, kommen in den Katalog, sobald sie
-  verwendet wurden und der Lehrende sie freigibt. Danach stellt das Quiz sie nicht mehr
-  wörtlich.
+- **Katalog → Quiz.** Das Quiz wählt seine Fragen nach Gruppe und stellt nur öffentliche
+  Fragen, unverändert. Wer alle Fragen beantworten kann, besteht das Quiz; es sind so viele
+  (rund 390), dass man dafür den Stoff können muss. Bewertungsschlüssel und Punkte bleiben
+  im privaten Quiz.
+- **Quiz → Katalog.** Alle Fragen, die es bisher nur im Quiz gibt, kommen in den Katalog, auch
+  noch nicht verwendete.
 
 Die Zuordnung der 83 bestehenden Fragen liegt in `zuordnung.md` und ist vor der Umsetzung
 zu bestätigen.
@@ -37,8 +38,9 @@ zu bestätigen.
 
 ## Entscheidungen des Lehrenden (2026-12-19)
 
-- Das Quiz stellt die Fragen umformuliert; Bewertungsschlüssel und Punkte bleiben privat.
-- Aus dem Quiz kommen nur Fragen, die im Katalog fehlen und bereits verwendet wurden.
+- Das Quiz stellt nur öffentliche Fragen, unverändert; Bewertungsschlüssel und Punkte bleiben
+  privat. (Ersetzt die erste Entscheidung vom selben Tag, die Fragen umzuformulieren.)
+- Aus dem Quiz kommen alle Fragen, die im Katalog fehlen, auch noch nicht verwendete.
 - Die Fragen des Curriculums bleiben in den Modulen, Katalog und Quiz lesen sie dort.
 - Eine Gruppe je Frage, Matura als Kennzeichen, Foundation und Advanced bleiben, die
   Voraussetzungen umfassen nur die Shell.
@@ -61,8 +63,8 @@ Keine. `curriculum/stoffkatalog` und `curriculum/begriffsbestimmungen` bleiben u
 
 - **`fragenkatalog`** (öffentlich): Gliederung von `index.adoc`, Filter der Seite, neue
   Prüfung vor dem Build, neue Shell-Fragen
-- **`htl-quiz`** (privat): Skill `generate-pool` samt Zuordnungsdatei, Übernahme verwendeter
-  Fragen, ein neuer Status für veröffentlichte Fragen. Die Anforderungen dazu kommen in
+- **`htl-quiz`** (privat): Skill `generate-pool` samt Zuordnungsdatei, Export aller Fragen,
+  neuer Skill `publish-questions`. Die Anforderungen dazu kommen in
   einen eigenen Change in jenem Repository.
 - **`curriculum-syp3`**: Verweise in `catalogue.yaml`, Vermerk bei P8
 - **Andere Lehrende** nutzen den Fragenkatalog ebenfalls; für sie ändert sich die

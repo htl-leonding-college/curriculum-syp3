@@ -19,8 +19,7 @@ Motivation und Entscheidungen stehen in `proposal.md`, die Anforderungen in
 - Das Quiz kennt Themen nur als `slug`, Titel und Art; sie kommen als `topics.json` vom
   Skill. Der Server muss Gruppen nicht kennen.
 - Die Datenbank merkt sich je Frage, ob sie verwendet wurde. Beim Zuteilen kommen
-  unverwendete zuerst, **verwendete aber weiterhin danach**. Gelöscht werden können
-  verwendete Fragen nicht.
+  unverwendete zuerst, verwendete danach wieder. Für einen öffentlichen Vorrat passt das.
 
 ## Goals / Non-Goals
 
@@ -28,8 +27,7 @@ Motivation und Entscheidungen stehen in `proposal.md`, die Anforderungen in
 
 - Der Katalog bleibt eine Datei, die man von Hand pflegt.
 - Gruppe, Stufe, Matura und Kennung stehen bei der Frage und sonst nirgends.
-- Server und Datenbank des Quiz ändern sich nur dort, wo es für veröffentlichte Fragen nötig
-  ist.
+- Server und Datenbank des Quiz bleiben unverändert.
 
 **Non-Goals:**
 
@@ -110,31 +108,32 @@ bleibt heuer unverändert, und Voraussetzungen haben dort kein Budget.
 ### F8 — Vom Quiz in den Katalog über einen Entwurf
 
 ```
-Quiz-Verwaltung        Skill auf dem Rechner des Lehrenden        Fragenkatalog
- verwendete Fragen ->  filtern, übersetzen, Bewertung entfernen -> Entwurf
- als Datei                                                         prüfen, einfügen
-                    <- Liste der übernommenen IDs                  committen
- Status „veröffentlicht“
+Quiz-Verwaltung     Skill auf dem Rechner des Lehrenden        Fragenkatalog
+ alle Fragen     -> filtern, übersetzen, Bewertung entfernen -> Entwurf prüfen,
+ als Datei                                                      einfügen, committen
+                    Zuordnungsdatei: Kennung und quizId      <-
 ```
 
-Gefiltert wird nach der Quelle: Nur Fragen, deren Quelle mit `generated from` beginnt, gibt
-es ausschließlich im Quiz. Der Entwurf entsteht außerhalb des öffentlichen Repositorys; erst
-was der Lehrende durchgesehen hat, kommt hinein.
+Gefiltert wird nach der Quelle: Nur Fragen, deren Quelle mit `generated` beginnt, gibt es
+ausschließlich im Quiz. Der Entwurf entsteht außerhalb des öffentlichen Repositorys; erst was der
+Lehrende durchgesehen hat, kommt hinein. Die Zuordnungsdatei merkt sich, welche Quizfrage es war,
+damit sie weder ein zweites Mal vorgeschlagen noch doppelt erzeugt wird.
 
 Die exportierte Datei enthält Musterlösungen mit Bewertung. Sie liegt nur im Arbeitsordner
 des Quiz, der von git ausgenommen ist.
 
-### F9 — Neuer Status „veröffentlicht“ im Quiz
+### F9 — Öffentliche Fragen, unverändert gestellt
 
-Zugeteilt werden nur freigegebene Fragen. Ein eigener Status nimmt eine veröffentlichte Frage
-aus dem Vorrat, ohne sie zu löschen; frühere Antworten und Noten behalten ihren Bezug.
+Der Katalog ist der Lernstoff des Quiz. Nicht Geheimhaltung, sondern die Menge der Fragen sorgt
+dafür, dass man den Stoff können muss. Curriculum-Fragen werden wörtlich übernommen, das prüft ein
+Skript. Katalogfragen werden übersetzt; die Übersetzung prüft der Lehrende bei der Freigabe.
 
-*Alternative:* auf „in Prüfung“ zurücksetzen. Verworfen: Sie stünde dann wieder in der Liste
-offener Arbeit und würde irgendwann versehentlich freigegeben.
+*Alternative:* umformulieren und veröffentlichte Fragen sperren. War bereits gebaut und wurde am
+2026-12-19 vor der Veröffentlichung vom Lehrenden verworfen.
 
 ### F10 — Anforderungen an das Quiz stehen im Quiz-Repository
 
-Diese Spec regelt, was zwischen Katalog und Quiz gilt. Export, Status und Oberfläche kommen
+Diese Spec regelt, was zwischen Katalog und Quiz gilt. Export und Prüfung kommen
 in einen eigenen Change in `htl-quiz`, weil jenes Repository privat ist und seine eigenen
 Specs führt.
 
@@ -147,8 +146,12 @@ Specs führt.
   übernehmen. → Vorher entscheiden: übernehmen oder schließen.
 - **Andere Lehrende suchen nach Technik.** → Die Themen heißen gleich, die Adressen bleiben,
   die Suche im Browser funktioniert.
-- **Wörtliche Übernahme fällt nicht automatisch auf**, weil die eine Seite deutsch und die
-  andere englisch ist. → Vorgabe im Skill und Freigabe jeder Frage durch den Lehrenden.
+- **Ein Quiz über wenige Themen hat nur wenige Fragen.** → Die Menge wirkt, wenn ein Quiz alle
+  bisher behandelten Themen umfasst.
+- **Auswendig gelernt statt verstanden.** → Bewusst in Kauf genommen; Advanced-Fragen verlangen
+  eine Anwendung.
+- **Im Vorrat stehen schon umformulierte Fragen.** → Unverwendete ersetzt der nächste Import,
+  verwendete bearbeitet der Lehrende in der Verwaltung.
 - **Die Gruppe des 5. Jahrgangs ist leer.** → Sie verweist auf den Stoffkatalog.
 
 ## Migration Plan
@@ -157,7 +160,6 @@ Specs führt.
 2. Fragenkatalog umbauen, lokal bauen, Adressen vergleichen, veröffentlichen.
 3. Zuordnungsdatei im Quiz bestätigen und den Pull Request dort übernehmen.
 4. Verweise in `curriculum-syp3` veröffentlichen.
-5. Verwendete Fragen aus dem Quiz übernehmen, sobald es welche gibt.
+5. Fragen, die es nur im Quiz gibt, in den Katalog übernehmen.
 
-Zurück geht es je Repository mit einem Revert. Die Datenbank des Quiz erlaubt danach nur einen
-Status mehr; bestehende Daten ändern sich nicht.
+Zurück geht es je Repository mit einem Revert; Daten im Quiz ändern sich nicht.

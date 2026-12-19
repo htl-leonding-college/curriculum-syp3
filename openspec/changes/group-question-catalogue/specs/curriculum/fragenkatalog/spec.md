@@ -114,40 +114,29 @@ Lösung liefern. Für einen Fragenvorrat SHALL der Lehrende die Gruppen wählen 
   Gruppe „4. Jahrgang“ steht
 - **THEN** kommt sie nicht in den Vorrat des 3. Jahrgangs
 
-### Requirement: Das Quiz stellt öffentliche Fragen umformuliert
-Eine Quizfrage, die auf einer öffentlichen Frage beruht, MUST NOT deren Wortlaut
-übernehmen. Bewertungsschlüssel und Punkte MUST NOT im Fragenkatalog oder in einem anderen
-öffentlichen Repository stehen.
+### Requirement: Das Quiz stellt nur öffentliche Fragen
+Jede neue Quizfrage SHALL auf genau einer Frage des Fragenkatalogs oder des Curriculums beruhen und
+dieselbe Aufgabe stellen, höchstens übersetzt. Bewertungsschlüssel und Punkte MUST NOT im
+Fragenkatalog oder in einem anderen öffentlichen Repository stehen.
 
-#### Scenario: Schüler hat die Lösung auswendig gelernt
-- **WHEN** ein Schüler eine Katalogfrage samt Lösung auswendig kennt und im Quiz die
-  zugehörige Frage erhält
-- **THEN** ist die Aufgabe anders gestellt, etwa mit einem anderen Beispiel, und prüft
-  denselben Inhalt
+#### Scenario: Schüler hat alle Fragen gelernt
+- **WHEN** ein Schüler alle Fragen der behandelten Themen samt Lösung kennt
+- **THEN** kennt er jede Frage, die ihm aus einem solchen Vorrat gestellt wird
 
-### Requirement: Verwendete Quizfragen kommen in den Katalog
-Eine Frage, die es nur im Quiz gibt, SHALL in den Fragenkatalog übernommen werden können,
-wenn sie in einem Quiz verwendet wurde und der Lehrende sie dafür ausgewählt hat. Sie SHALL
-dort eine Gruppe, eine Stufe und eine Lösung ohne Bewertungsschlüssel erhalten.
+#### Scenario: Frage steht nirgends öffentlich
+- **WHEN** eine neue Quizfrage keine öffentliche Frage als Quelle nennt
+- **THEN** schlägt die Prüfung des Vorrats fehl und nennt die Frage
 
-#### Scenario: Frage wurde noch nie gestellt
-- **WHEN** eine Quizfrage noch in keinem Quiz verwendet wurde
-- **THEN** wird sie nicht zur Übernahme vorgeschlagen
+### Requirement: Fragen aus dem Quiz kommen in den Katalog
+Eine Frage, die es nur im Quiz gibt, SHALL in den Fragenkatalog übernommen werden, auch wenn sie
+noch nie gestellt wurde. Sie SHALL dort eine Gruppe, eine Stufe und eine Lösung ohne
+Bewertungsschlüssel erhalten. Das Quiz MAY sie danach unverändert weiter stellen.
 
 #### Scenario: Inhalt steht schon öffentlich
-- **WHEN** eine verwendete Quizfrage auf einer Frage des Katalogs oder des Curriculums
-  beruht
+- **WHEN** eine Quizfrage auf einer Frage des Katalogs oder des Curriculums beruht oder bereits
+  übernommen wurde
 - **THEN** wird sie nicht zur Übernahme vorgeschlagen
 
 #### Scenario: Entwurf enthält Bewertungsangaben
 - **WHEN** der Entwurf für den Katalog noch Punkte oder einen Bewertungsschlüssel enthält
 - **THEN** bricht die Übernahme ab und nennt die Frage
-
-### Requirement: Veröffentlichte Quizfragen werden nicht mehr wörtlich gestellt
-Sobald eine Quizfrage im Fragenkatalog steht, MUST NOT das Quiz sie in derselben Fassung
-einem Schüler zuteilen. Eine umformulierte Fassung MAY in den Vorrat kommen.
-
-#### Scenario: Nächstes Quiz nach der Veröffentlichung
-- **WHEN** eine Quizfrage in den Katalog übernommen wurde und ein neues Quiz startet
-- **THEN** wird sie nicht zugeteilt, und frühere Ergebnisse mit dieser Frage bleiben
-  erhalten
