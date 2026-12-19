@@ -411,6 +411,10 @@ Site entsteht parallel; eine Ablösung wird separat entschieden, wenn Inhalt vor
 
 ### P8 — Neuer Fragenkatalog, bestehender bleibt unangetastet
 
+> *Teilweise abgelöst am 2026-12-19* durch den Change `group-question-catalogue`: Der bestehende
+> Fragenkatalog wird nach Jahrgängen gegliedert und ist Quelle für das HTL-Quiz. Er bleibt ein
+> eigenes Repository, und seine Adressen bleiben stabil.
+
 Der vorhandene Katalog (`htl-leonding-college.github.io/fragenkatalog`) wird **nicht**
 migriert. Er bleibt öffentlich, unverändert und weiterhin von anderen Lehrenden nutzbar;
 seine URLs und Anker bleiben stabil.

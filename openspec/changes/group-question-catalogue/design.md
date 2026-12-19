@@ -141,8 +141,8 @@ Specs führt.
 ## Risks / Trade-offs
 
 - **Katalog und Quiz ändern sich nicht gleichzeitig.** Der alte Leser versteht die neue
-  Gliederung nicht. → Der neue Leser kommt zuerst und versteht beide Formen; die alte fällt
-  danach weg.
+  Gliederung nicht. → Der Katalog wird zuerst veröffentlicht, unmittelbar danach der Change im
+  Quiz übernommen. Das laufende Quiz ist nicht betroffen, nur der Skill, der neue Fragen holt.
 - **Offener Pull Request 4 im Fragenkatalog.** Nach der Umgliederung ließe er sich kaum mehr
   übernehmen. → Vorher entscheiden: übernehmen oder schließen.
 - **Andere Lehrende suchen nach Technik.** → Die Themen heißen gleich, die Adressen bleiben,
@@ -154,10 +154,10 @@ Specs führt.
 ## Migration Plan
 
 1. Pull Request 4 entscheiden, Zuordnung bestätigen.
-2. Leser im Quiz erweitern; er versteht beide Formen.
-3. Fragenkatalog umbauen, lokal bauen, Adressen vergleichen, veröffentlichen.
-4. Zuordnungsdatei im Quiz umschreiben und bestätigen.
-5. Verweise in `curriculum-syp3` anpassen.
-6. Rückweg aus dem Quiz ergänzen, sobald die ersten Fragen verwendet wurden.
+2. Fragenkatalog umbauen, lokal bauen, Adressen vergleichen, veröffentlichen.
+3. Zuordnungsdatei im Quiz bestätigen und den Pull Request dort übernehmen.
+4. Verweise in `curriculum-syp3` veröffentlichen.
+5. Verwendete Fragen aus dem Quiz übernehmen, sobald es welche gibt.
 
-Zurück geht es je Repository mit einem Revert; Daten im Quiz ändern sich erst in Schritt 6.
+Zurück geht es je Repository mit einem Revert. Die Datenbank des Quiz erlaubt danach nur einen
+Status mehr; bestehende Daten ändern sich nicht.
