@@ -5,7 +5,7 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 ## 1. Vorbereitung
 
 - [x] 1.1 Zuordnung in `zuordnung.md` mit dem Lehrenden klären; fertig, wenn kein Hinweis mehr mit „?“ beginnt und die sechs Punkte entschieden sind
-- [ ] 1.2 Pull Request 4 des Fragenkatalogs nach Entscheidung des Lehrenden übernehmen oder schließen; fertig, wenn er nicht mehr offen ist, und neue Fragen daraus in `zuordnung.md` stehen
+- [x] 1.2 Pull Request 4 des Fragenkatalogs nach Entscheidung des Lehrenden übernehmen oder schließen; fertig, wenn er nicht mehr offen ist, und neue Fragen daraus in `zuordnung.md` stehen
 - [x] 1.3 Liste der heutigen Adressen aus der veröffentlichten Seite sichern; geprüft durch 93 Einträge (10 Abschnitte, 83 Fragen)
 
 ## 2. Quiz liest die neue Gliederung (`htl-quiz`)
@@ -27,11 +27,11 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 ## 4. Voraussetzungen
 
 - [x] 4.1 Die 15 Shell-Fragen mit Lösung für Linux und macOS schreiben; Befehle unter Linux ausgeführt, Unterschiede zu macOS aus der Dokumentation belegt
-- [ ] 4.2 Fragen vom Lehrenden durchsehen lassen und veröffentlichen; geprüft durch grüne Pipeline und Stichproben auf der Seite
+- [x] 4.2 Fragen vom Lehrenden durchsehen lassen und veröffentlichen; geprüft durch grüne Pipeline und Stichproben auf der Seite
 
 ## 5. Quiz auf die Kennungen umstellen (`htl-quiz`)
 
-- [ ] 5.1 Zuordnungsdatei auf Kennungen umschreiben und Korrekturen übernehmen; geprüft mit `check_mapping.py`, danach vom Lehrenden bestätigt
+- [x] 5.1 Zuordnungsdatei auf Kennungen umschreiben und Korrekturen übernehmen; geprüft mit `check_mapping.py`, danach vom Lehrenden bestätigt
 - [x] 5.2 Auswahl der Gruppen beim Sammeln des Materials einbauen; Test zeigt, dass eine Kubernetes-Frage des 4. Jahrgangs nicht in den Vorrat des 3. Jahrgangs kommt
 - [x] 5.3 Skill-Text anpassen: Shell nicht mehr übergehen, nur öffentliche Fragen, unverändert; geprüft durch Sammeln des Materials für `prerequisites-shell`
 - [ ] 5.4 Probelauf für `prerequisites-shell`; geprüft mit `check_pool.py` und Durchsicht durch den Lehrenden

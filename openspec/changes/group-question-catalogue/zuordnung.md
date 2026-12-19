@@ -177,6 +177,8 @@ und drei weitere aus Pull Request 4.
 
 ### GitHub Classroom (2)
 
+_Am 2026-12-19 auf Wunsch des Lehrenden samt Adressen entfernt: GitHub hat das Produkt eingestellt._
+
 | Nr | Frage | Stufe | Thema im Curriculum | Matura | Lösung | Hinweis |
 |---|---|---|---|---|---|---|
 | 85 | Wie kann man ein GitHub Classroom Assignment erstellen? | F | – | – | ja |  |

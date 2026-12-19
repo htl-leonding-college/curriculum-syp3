@@ -12,23 +12,18 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert**
 
 ## Stand je Repository
 
-| Repository | Branch | Stand |
-|---|---|---|
-| `fragenkatalog` | `main` | umgebaut, 96 Fragen, lokal committet |
-| `htl-quiz` | `agent/question-groups` | Skills, Prüfung auf öffentliche Fragen, Export aller Fragen; lokal committet, dort nie direkt auf `main` |
-| `curriculum-syp3` | `main` | Verweise und Planung, lokal committet |
-
-**Reihenfolge beim Veröffentlichen:** zuerst `fragenkatalog`, dann der Pull Request in `htl-quiz`,
-dann `curriculum-syp3`. Pull Request 4 im Fragenkatalog ist in `main` gemergt und schließt sich
-beim Push von selbst.
+| Repository | Stand |
+|---|---|
+| `fragenkatalog` | veröffentlicht, 94 Fragen; GitHub-Classroom-Fragen entfernt. Lokal offen: Commit `ci: check the catalogue before the build`, dem `gh`-Login fehlt das Recht `workflow` |
+| `htl-quiz` | Pull Request 4 (`agent/question-groups`), merged der Lehrende |
+| `curriculum-syp3` | `c6d4c9f` gepusht, spätere Commits lokal |
 
 ## Offen
 
-- 4.2 Lehrender sieht die Shell-Fragen durch, dann Push
-- 5.1 Zuordnung in `htl-quiz/content/fragenkatalog-mapping.json` bestätigen (`"confirmed": true`)
-- 5.4 Probelauf für `prerequisites-shell`
-- 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog; Export kommt vom Lehrenden, geht erst nach dem Merge in `htl-quiz`
-- 7.3 alle Links online prüfen
+- 5.4 Lehrender gibt die 17 übersetzten Shell-Fragen im Quiz frei (`htl-quiz/.cache/generate-pool/`)
+- 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog; der Export-Knopf kommt mit Pull Request 4
+- danach oben im Fragenkatalog dazuschreiben, dass das Quiz genau diese Fragen stellt (Entscheidung 6a)
+- 7.3 Links online prüfen
 
 ## Wichtig
 
