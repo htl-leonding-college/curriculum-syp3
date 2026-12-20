@@ -86,8 +86,8 @@ Multi-line admonition.
 ------
 
 The rule that costs beginners the most time is not in the markup itself: *blocks
-are separated by blank lines*. Without the blank line before a list or a table,
-the block never starts and the markup appears verbatim in the output. The
+are separated by blank lines*. Without the blank line before a list, the list
+never starts and the asterisks appear verbatim in the paragraph above. The
 related trap is an accidental four-space indent — AsciiDoc reads it as a literal
 block and turns your paragraph into monospace.
 

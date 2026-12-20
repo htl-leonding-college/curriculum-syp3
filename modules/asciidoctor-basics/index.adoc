@@ -142,8 +142,8 @@ the diagram extension, PlantUML and Graphviz, so everybody's output is identical
   is always stale.
 * A four-space indent by accident — AsciiDoc reads it as a literal block and your
   text turns into monospace.
-* Forgetting the blank line before a list or table. The block then does not start
-  and the markup shows up as text.
+* Forgetting the blank line before a list. The items then still belong to the
+  paragraph above, and the asterisks show up as text.
 * Diagram screenshots "just for now". They stay, and the source is lost.
 
 == Terminology

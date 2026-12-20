@@ -22,7 +22,7 @@ a warning. Convert it and look at the result.
 [%collapsible]
 ====
 The two errors that show up in almost every first attempt: a missing blank line
-before a list or table, so the markup is printed literally; and an accidental
+before a list, so the items run into the paragraph above; and an accidental
 four-space indent, which turns a paragraph into a literal block. Both are visible
 immediately in the HTML, which is why converting early is worth the ten seconds.
 ====
