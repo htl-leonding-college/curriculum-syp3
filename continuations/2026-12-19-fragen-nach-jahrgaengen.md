@@ -14,17 +14,16 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert**
 
 | Repository | Stand |
 |---|---|
-| `fragenkatalog` | online 94 Fragen; lokal `057f057` mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz, nicht gepusht |
-| `htl-quiz` | Pull Request 4 übernommen; lokal Branch `agent/publish-quiz-questions` (Zuordnung, zwei Übersichtsbilder in `documentation/`), nicht gepusht |
-| `curriculum-syp3` | bis `de04dbd` gepusht; lokal diese Notiz und die Berichtigung zu Leerzeilen in `asciidoctor-basics` |
+| `fragenkatalog` | online (`057f057`) mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz |
+| `htl-quiz` | Pull Request 9 (`agent/publish-quiz-questions`: Zuordnung, zwei Übersichtsbilder in `documentation/`), merged der Lehrende |
+| `curriculum-syp3` | bis `d1725ed` gepusht |
 
 ## Offen
 
 - 5.4 Lehrender gibt die 17 übersetzten Shell-Fragen im Quiz frei, ebenso 55 Fragen mit Stand `pending`, die jetzt im Katalog stehen
 - `pool-networks.json` (3 Fragen) ist noch nicht im Quiz
 - Im Quiz ändern: `docker-images-t01` löschen, `asciidoctor-basics-g01` auf Listen umschreiben, PlantUML in `uml-class-object-g02` (jede Klammer in eine eigene Zeile)
-- 6.4 nach dem Pushen: Seite prüfen, neuer Export, Vorschlagsliste muss leer sein
-- 7.3 Links online prüfen, danach den Change archivieren
+- 6.4 Seite ist geprüft; es fehlt ein neuer Export, mit dem die Vorschlagsliste leer sein muss, danach den Change archivieren
 
 ## Wichtig
 

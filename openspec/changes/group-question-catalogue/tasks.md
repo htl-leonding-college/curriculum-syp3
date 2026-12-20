@@ -47,7 +47,7 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 
 - [x] 7.1 Verweise auf den Fragenkatalog in `catalogue.yaml` um Voraussetzungen und Kubernetes im 3. Jahrgang ergänzen; geprüft mit `tools/check-curriculum.py` und Abruf der Links
 - [x] 7.2 Bei P8 in `setup-curriculum-repository/design.md` vermerken, was dieser Change ablöst; geprüft durch den Verweis auf diesen Change
-- [ ] 7.3 Alle Links zwischen Curriculum, Fragenkatalog und Testvorbereitung der 5AHITM online abrufen; keiner führt ins Leere
+- [x] 7.3 Alle Links zwischen Curriculum, Fragenkatalog und Testvorbereitung der 5AHITM online abrufen; keiner führt ins Leere
 
 ## Workflow follow-up
 
