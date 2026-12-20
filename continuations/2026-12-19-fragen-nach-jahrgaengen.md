@@ -14,7 +14,7 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert**
 
 | Repository | Stand |
 |---|---|
-| `fragenkatalog` | online (`057f057`) mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz |
+| `fragenkatalog` | online (`51d1fd1`) mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz |
 | `htl-quiz` | Pull Request 9 übernommen; Aufgabe 1.7 lokal auf `agent/question-sources-notes` abgehakt |
 | `curriculum-syp3` | bis `d1725ed` gepusht |
 
@@ -24,9 +24,12 @@ Export vom 2026-12-20: 242 Fragen, alle freigegeben. Keine steht nur im Quiz (`c
 
 - Von den 122 Quizfragen mit Quelle im Curriculum ist nur eine wörtlich gleich. Die anderen sind
   älter als die Entscheidung „unverändert“: gleicher Inhalt, meist genauer oder als Beispiel
-  gestellt. `candidates.py` vergleicht den Text nicht. Der Hinweis im Fragenkatalog („genau die
-  Fragen“) stimmt daher nicht. Entscheidung des Lehrenden offen, vorher 6.4 nicht abhaken und
-  beide Changes nicht archivieren.
+  gestellt. `candidates.py` vergleicht den Text nicht.
+- Entscheidung 2026-12-20: Fragen mit einer anderen Aufgabe kommen in den Fragenkatalog, die nur
+  genauer gestellten bleiben. Der Hinweis im Katalog ist angepasst und online (`51d1fd1`).
+- Vergleich: Alle 121 lassen sich mit den Antworten im Curriculum lösen, 31 stellen eine andere
+  Aufgabe. Entwurf in `htl-quiz/.cache/publish-questions/` (`draft-wording.json`,
+  `fragen-entwurf-2.html`), noch nicht eingefügt, wartet auf die Durchsicht des Lehrenden.
 - Falsche Nummer in der Quelle: `asciidoctor-basics-c4`, `-c5`, `-c6` gehören zu #3, #4, #5.
 
 ## Wichtig
