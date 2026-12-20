@@ -34,7 +34,7 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 - [x] 5.1 Zuordnungsdatei auf Kennungen umschreiben und Korrekturen übernehmen; geprüft mit `check_mapping.py`, danach vom Lehrenden bestätigt
 - [x] 5.2 Auswahl der Gruppen beim Sammeln des Materials einbauen; Test zeigt, dass eine Kubernetes-Frage des 4. Jahrgangs nicht in den Vorrat des 3. Jahrgangs kommt
 - [x] 5.3 Skill-Text anpassen: Shell nicht mehr übergehen, nur öffentliche Fragen, unverändert; geprüft durch Sammeln des Materials für `prerequisites-shell`
-- [ ] 5.4 Probelauf für `prerequisites-shell`; geprüft mit `check_pool.py` und Durchsicht durch den Lehrenden
+- [x] 5.4 Probelauf für `prerequisites-shell`; geprüft mit `check_pool.py` und Durchsicht durch den Lehrenden
 
 ## 6. Vom Quiz in den Katalog (`htl-quiz`)
 

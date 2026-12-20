@@ -15,15 +15,19 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert**
 | Repository | Stand |
 |---|---|
 | `fragenkatalog` | online (`057f057`) mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz |
-| `htl-quiz` | Pull Request 9 (`agent/publish-quiz-questions`: Zuordnung, zwei Übersichtsbilder in `documentation/`), merged der Lehrende |
+| `htl-quiz` | Pull Request 9 übernommen; Aufgabe 1.7 lokal auf `agent/question-sources-notes` abgehakt |
 | `curriculum-syp3` | bis `d1725ed` gepusht |
 
 ## Offen
 
-- 5.4 Lehrender gibt die 17 übersetzten Shell-Fragen im Quiz frei, ebenso 55 Fragen mit Stand `pending`, die jetzt im Katalog stehen
-- `pool-networks.json` (3 Fragen) ist noch nicht im Quiz
-- Im Quiz ändern: `docker-images-t01` löschen, `asciidoctor-basics-g01` auf Listen umschreiben, PlantUML in `uml-class-object-g02` (jede Klammer in eine eigene Zeile)
-- 6.4 Seite ist geprüft; es fehlt ein neuer Export, mit dem die Vorschlagsliste leer sein muss, danach den Change archivieren
+Export vom 2026-12-20: 242 Fragen, alle freigegeben. Keine steht nur im Quiz (`candidates.py`: 0).
+
+- Von den 122 Quizfragen mit Quelle im Curriculum ist nur eine wörtlich gleich. Die anderen sind
+  älter als die Entscheidung „unverändert“: gleicher Inhalt, meist genauer oder als Beispiel
+  gestellt. `candidates.py` vergleicht den Text nicht. Der Hinweis im Fragenkatalog („genau die
+  Fragen“) stimmt daher nicht. Entscheidung des Lehrenden offen, vorher 6.4 nicht abhaken und
+  beide Changes nicht archivieren.
+- Falsche Nummer in der Quelle: `asciidoctor-basics-c4`, `-c5`, `-c6` gehören zu #3, #4, #5.
 
 ## Wichtig
 
