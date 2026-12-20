@@ -14,14 +14,14 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert**
 
 | Repository | Stand |
 |---|---|
-| `fragenkatalog` | veröffentlicht, 94 Fragen; GitHub-Classroom-Fragen entfernt. Lokal offen: Commit `ci: check the catalogue before the build`, dem `gh`-Login fehlt das Recht `workflow` |
-| `htl-quiz` | Pull Request 4 (`agent/question-groups`), merged der Lehrende |
-| `curriculum-syp3` | `c6d4c9f` gepusht, spätere Commits lokal |
+| `fragenkatalog` | veröffentlicht, 94 Fragen; GitHub-Classroom-Fragen entfernt. Die Prüfung vor dem Build (`f2de24d`) ist gepusht; sie läuft erstmals bei der nächsten Änderung in `asciidocs/` oder `tools/` |
+| `htl-quiz` | Pull Request 4 am 2026-12-19 übernommen, Build erfolgreich |
+| `curriculum-syp3` | bis `de04dbd` gepusht |
 
 ## Offen
 
 - 5.4 Lehrender gibt die 17 übersetzten Shell-Fragen im Quiz frei (`htl-quiz/.cache/generate-pool/`)
-- 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog; der Export-Knopf kommt mit Pull Request 4
+- 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog; der Export-Knopf ist in `main`, Datei kommt vom Lehrenden
 - danach oben im Fragenkatalog dazuschreiben, dass das Quiz genau diese Fragen stellt (Entscheidung 6a)
 - 7.3 Links online prüfen
 
