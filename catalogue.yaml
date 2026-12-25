@@ -90,7 +90,6 @@ entries:
     title: {en: Planning work and milestones, de: Arbeit und Meilensteine planen}
     topics:
       - governance-milestones
-      - governance-estimation-hygiene
       - bridge-progress-and-milestones
     matura: [8, 9]
     missing: Planning methods beyond milestones and estimates

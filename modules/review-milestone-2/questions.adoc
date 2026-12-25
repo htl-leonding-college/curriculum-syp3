@@ -229,3 +229,81 @@ Points the answer must contain:
 * A change has an owner and exit condition; a rejection has a reason
 * Saying "nothing happened" plainly is an acceptable answer
 ====
+
+== How do you forecast with your own measured throughput?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+[plantuml,q-estimate-from-history,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+</style>
+skinparam shadowing false
+rectangle "archive/\n9 changes / 12 weeks" as A #E3ECF8
+rectangle "throughput\n0.75 changes per week" as T #FAF0D9
+rectangle "remaining\n6 changes" as S #FAF0D9
+rectangle "forecast\n~8 weeks" as F #ECE6F7
+A -right-> T
+T -down-> F
+S -down-> F
+@enduml
+----
+
+It beats a fresh guess for a reason unrelated to arithmetic: the measurement
+already contains everything that actually happened — the illness, the exam week,
+the afternoon lost to a broken build. A guess contains only the work somebody can
+imagine.
+
+Two conditions. Changes must be roughly *comparable in size*, which is one more
+argument for cutting them small. And you count *archived* changes, not started
+ones.
+
+Where there is no history — an unfamiliar technology — the honest move is not a
+bolder guess but a *spike*: a timeboxed investigation with a fixed budget whose
+deliverable is an estimate. "Two hours to find out, then I can tell you" is a
+professional answer, not an evasion.
+
+Points the answer must contain:
+
+* Throughput = archived changes per week, from `archive/`
+* It already contains the real interruptions; a guess does not
+* Requires comparable change sizes and counts only archived ones
+* No history → a timeboxed spike that produces the estimate
+====
+
+== When do you re-estimate, and what do you record afterwards?
+
+covers: lo-2
+
+.Answer
+[%collapsible]
+====
+An estimate describes the world as it was known at a moment. Re-estimate when
+that changes:
+
+* a named assumption turns out to be false;
+* the scope changes, in either direction;
+* a spike comes back and halves or doubles the uncertainty;
+* a milestone passes and the measured throughput differs from the assumed one.
+
+Staleness is not a fault; silence about it is. Reporting "on track" until the
+deadline removes every option the other side had for reacting — which is the real
+cost, larger than the delay itself.
+
+Afterwards, one line per archived change: what it actually took, next to what was
+estimated. Ten such lines are worth more than any method, because they are
+measurements of *you* rather than of software projects in general.
+
+Points the answer must contain:
+
+* Triggers: falsified assumption, scope change, spike result, milestone
+* Report the re-estimate when it happens; silence is the fault
+* Late bad news removes the other side's options
+* Record actual against estimated per archived change, to learn
+====

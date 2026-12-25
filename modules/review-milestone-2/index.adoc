@@ -79,6 +79,37 @@ Then the familiar three: the three sentences (finished, next, blocked), the
 archive and the board on screen, and a scenario chosen by the reviewers and run
 live.
 
+== Where the forecast numbers come from
+
+The best estimator you have is your own recent history. Count the changes in
+`archive/` since the start, divide by the weeks, and set that throughput
+(Durchsatz) against the changes still open:
+
+----
+9 archived changes in 12 weeks   ≈ 0.75 changes per week
+6 changes open or planned        ≈ 8 weeks, if nothing changes
+----
+
+That forecast beats a fresh guess because it already contains what actually
+happened — the illness, the exam week, the afternoon lost to a broken build. A
+guess contains only the work somebody can imagine. It works if the changes are
+*roughly comparable in size* and you count *archived* changes, not started ones.
+
+Where there is no history — a technology nobody in the team has used — the
+honest move is a *spike*: a timeboxed investigation with a fixed budget whose
+result is the estimate. "Two hours to find out, then I can tell you" is a
+professional answer.
+
+A forecast describes the world as it was known when you made it. Make a new one
+when
+
+* an assumption you named turns out to be false;
+* the scope changes, in either direction;
+* a spike comes back and halves or doubles the uncertainty;
+* a milestone passes and the measured throughput differs from the assumed one.
+
+Staleness is not a fault; silence about it is.
+
 == Why the deployment is non-negotiable at this review
 
 Because it is the risk that most reliably eats three weeks, and it is invisible
@@ -234,5 +265,5 @@ is named is manageable, which was true at review 1 and is more true now.
 == Further reading
 
 * Module `review-milestone-1` — the format, the criteria and the feedback rules
-* Module `governance-milestones` — the trend chart and the four levers
-* Module `governance-estimation-hygiene` — where the forecast numbers come from
+* Module `governance-milestones` — the trend chart, the four levers, and
+  expected dates as ranges

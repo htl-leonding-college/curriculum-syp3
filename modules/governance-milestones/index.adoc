@@ -21,6 +21,8 @@ endif::[]
   answered
 * [[lo-4]] Explain what a milestone trend chart shows that a status report cannot
 * [[lo-5]] Decide what happens when a milestone is missed
+* [[lo-6]] Give an expected date as a range with a named assumption, and keep it
+  apart from a commitment
 
 == A milestone has no duration
 
@@ -131,6 +133,53 @@ milestone is the deadline, a slip discovered there has no answer. One four weeks
 earlier can still be answered by cutting scope, which is a decision somebody is
 allowed to make.
 
+== Expected dates and commitments
+
+A milestone has a fixed condition, but the date at which you *expect* to reach
+it is a prediction. Say it in a form that shows how sure you are.
+
+[cols="1,1",options="header"]
+|===
+|Useless |Usable
+
+|"Done by Friday."
+|"Friday if the import format is what we think it is; otherwise a week later,
+ and I will know which on Tuesday."
+
+|"Two days."
+|"Between one and four days. I would be surprised if it were more than four."
+|===
+
+The *width of the range* (Bandbreite) says how much you know. The *assumption is
+named*, so somebody can check it. And there is a *date at which the uncertainty
+will be smaller*, which turns "we do not know" into a step you can schedule.
+
+An expected date is not yet a promise. Keep the two apart:
+
+[cols="1,1",options="header"]
+|===
+|Estimate |Commitment (Zusage)
+
+|a prediction under uncertainty
+|a promise to somebody
+
+|owned by whoever does the work
+|owned by whoever makes the promise
+
+|may be wrong without anybody breaking their word
+|may not be broken silently
+|===
+
+The damage happens when somebody hears "one to four days" and writes "Tuesday"
+into the plan without saying so. If your estimate is turned into a date, say it
+out loud: "that is a commitment now, and it assumes the import format is as
+expected." If you make a commitment and it will not hold, say so as early as you
+know.
+
+CAUTION: Pressure to lower an estimate is not an argument about the work. When
+the date is fixed, the negotiable quantity is *scope* — and that is one of the
+responses to a missed milestone below.
+
 == The trend, not the status
 
 A status report says where you are. A *milestone trend chart* says how your
@@ -201,6 +250,8 @@ replace.
   trend exists.
 * A missed milestone is answered with one of the four responses, in writing,
   within a week. Criteria are not lowered.
+* Expected dates are given as a range with a named assumption. Turning one into
+  a commitment is said out loud.
 
 == Pitfalls
 
@@ -241,11 +292,16 @@ replace.
 
 |Umfangsreduktion
 |scope reduction
+
+|Bandbreite
+|range
+
+|Zusage
+|commitment
 |===
 
 == Further reading
 
 * Module `bridge-progress-and-milestones` — the evidence the criteria are checked
   against
-* Module `governance-estimation-hygiene` — where the expected dates come from
 * Module `review-milestone-2` — the session that applies all of this

@@ -5,6 +5,9 @@
 > sieben Praxisthemen aufgeteilt (U8, U9, U17, U18, U23, U24 plus openspec-Praxis U10),
 > revealjs liegt in U22 vor dem dritten Meilenstein-Review. Aufgabe 5.1 zieht den
 > Abschnitt "Open Questions" entsprechend nach.
+> Nachtrag 2026-12-25: `governance-estimation-hygiene` ist mit der Change
+> `drop-estimation-lesson` ganz gestrichen; einzelne Aussagen stehen jetzt in
+> `governance-milestones` und `review-milestone-2`.
 >
 > Nicht in diesem Change: Ausarbeitung der Lernressourcen (eigener Change) sowie
 > Werkzeuge, Pipeline und Repository-Aufbau (`setup-curriculum-repository`).

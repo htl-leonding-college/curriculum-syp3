@@ -244,3 +244,90 @@ Points the answer must contain:
 * Describes activity, not system behaviour
 * Repair: state what would be observably true, and who checks it
 ====
+
+== How should an estimate be phrased?
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+As a *range* with a *named assumption* and, where possible, a date at which the
+uncertainty will be smaller.
+
+|===
+|Useless |Usable
+
+|"Two days."
+|"Between one and four days; I would be surprised at more than four."
+
+|"Done by Friday."
+|"Friday if the import format is what we think; otherwise a week later, and I
+ will know which on Tuesday."
+
+|"Half a day."
+|"Half a day for the part I have done before; the OAuth part is unknown — give me
+ two hours to find out."
+|===
+
+Three properties matter. The *width of the range* says how much you know, which
+the client needs more than the midpoint. The *assumption is named*, so somebody
+else can check it. And the *date of reduced uncertainty* turns an unpleasant "we
+do not know" into a schedulable step.
+
+The width is not a weakness to be minimised. One-to-four honestly reported beats
+"two days" that becomes six — and the person reporting it stays believable, which
+is the asset everything else runs on.
+
+Points the answer must contain:
+
+* Range, not a single number; width carries the confidence
+* Name the assumption so it can be checked
+* Say when the uncertainty will be smaller
+* A single number lets the listener invent a confidence you never gave
+====
+
+== What is the difference between an estimate and a commitment?
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+|===
+|Estimate |Commitment
+
+|prediction under uncertainty
+|promise to somebody
+
+|owned by whoever does the work
+|owned by whoever makes the promise
+
+|may be wrong without breaking anybody's word
+|may not be broken silently
+
+|"one to four days"
+|"you will have it Friday"
+|===
+
+Commitments are legitimate — projects need dates. What is not legitimate is
+*converting an estimate into a commitment without saying so*, which is what
+happens when somebody hears "one to four days" and writes "Tuesday" into a plan.
+The conversion happened, nobody announced it, and the person who gave the
+estimate is later held to a promise they never made.
+
+Two rules, in both directions. If somebody turns your estimate into a date, say
+so: "that is a commitment now, and it assumes the import format is as expected."
+If you make a commitment, own it — and "it will not be Friday" is said as early
+as you know, not on Friday.
+
+And when pressure comes: the negotiable quantity is *scope*, not the estimate.
+Moving scope is a charter conversation, held in the open.
+
+Points the answer must contain:
+
+* Estimate = prediction, commitment = promise; different owners
+* Silent conversion of one into the other is the actual damage
+* Announce the conversion; report a broken commitment early
+* Under pressure, scope is negotiable and the estimate is not
+====

@@ -35,20 +35,23 @@ meta:
     kernbetrieb: [2, 25]
     reserve: [26, 30]
   budget:
-    theorie: 26       # 1 Einführung + 24 Kernbetrieb + 1 Reserve
+    theorie: 25       # 1 Einführung + 23 Kernbetrieb + 1 Reserve
                       # (governance-weighted-scoring nach jg4 verschoben,
                       # die Theorie rückt nach; L27 ist frei)
+                      # (governance-estimation-hygiene gestrichen, Change
+                      # drop-estimation-lesson; L16–L25 rücken vor, die
+                      # Leistungsfeststellung bleibt L26; L25 ist frei)
     praxis: 60        # 2 Einführung + 48 Kernbetrieb + 10 Reserve
                       # (scrum-github-projects in U11 und ssh-keys-and-sessions
                       # in U12, die Praxis rückt jeweils um einen Unterricht
                       # nach; U30 ist belegt)
   # Theorie-UE je Block. Feingliederung aus define-syp3-curriculum/design.md:
-  #   governance  = 8 Governance + 1 Leistungsfeststellung (Reserve)
+  #   governance  = 7 Governance + 1 Leistungsfeststellung (Reserve)
   #   vorgehen    = 3 Vorgehensmodelle + 5 SDD + 2 Brücke
   #   modellierung= 5 UML
   #   werkzeuge   = 1 Kursüberblick (U1) + 1 Was ist Software-Engineering
   budget_je_block:
-    governance: 9
+    governance: 8
     vorgehen: 10
     modellierung: 5
     werkzeuge: 2
@@ -252,8 +255,9 @@ topics:
     requires: [sdd-change-lifecycle]
     status: ready
 
-  - id: governance-estimation-hygiene
-    title: Estimation hygiene instead of estimation methods
+
+  - id: governance-milestones
+    title: Planning milestones that can be verified
     block: governance
     theme: Planning and control
     kind: theorie
@@ -264,25 +268,13 @@ topics:
     requires: [governance-project-charter]
     status: ready
 
-  - id: governance-milestones
-    title: Planning milestones that can be verified
-    block: governance
-    theme: Planning and control
-    kind: theorie
-    ue: 1
-    lesson: 16
-    taught_in: jg3
-    prerequisite_for: jg5
-    requires: [governance-estimation-hygiene]
-    status: ready
-
   - id: governance-acceptance
     title: Acceptance and handover
     block: governance
     theme: Planning and control
     kind: theorie
     ue: 1
-    lesson: 17
+    lesson: 16
     taught_in: jg3
     prerequisite_for: jg5
     requires: [governance-milestones]
@@ -294,7 +286,7 @@ topics:
     theme: Spec-driven development
     kind: theorie
     ue: 1
-    lesson: 18
+    lesson: 17
     taught_in: jg3
     prerequisite_for: jg4
     requires: [sdd-specs-replace-requirements]
@@ -306,7 +298,7 @@ topics:
     theme: Process models
     kind: theorie
     ue: 1
-    lesson: 19
+    lesson: 18
     taught_in: jg3
     prerequisite_for: jg4
     requires: [process-models-overview]
@@ -318,7 +310,7 @@ topics:
     theme: Process models
     kind: theorie
     ue: 1
-    lesson: 20
+    lesson: 19
     taught_in: jg3
     prerequisite_for: jg4
     requires: [process-waterfall]
@@ -330,7 +322,7 @@ topics:
     theme: UML foundations
     kind: theorie
     ue: 1
-    lesson: 21
+    lesson: 20
     taught_in: jg3
     prerequisite_for: jg4
     requires: [what-is-software-engineering]
@@ -342,7 +334,7 @@ topics:
     theme: Diagram types
     kind: theorie
     ue: 1
-    lesson: 22
+    lesson: 21
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview]
@@ -354,7 +346,7 @@ topics:
     theme: Diagram types
     kind: theorie
     ue: 1
-    lesson: 23
+    lesson: 22
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview, governance-stakeholders-goals, process-scrum]
@@ -365,7 +357,7 @@ topics:
     theme: Diagram types
     kind: theorie
     ue: 1
-    lesson: 24
+    lesson: 23
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview]
@@ -377,7 +369,7 @@ topics:
     theme: Diagram types
     kind: theorie
     ue: 1
-    lesson: 25
+    lesson: 24
     taught_in: jg3
     prerequisite_for: jg4
     requires: [uml-overview, compose-basics]

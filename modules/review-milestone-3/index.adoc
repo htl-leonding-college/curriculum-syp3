@@ -316,6 +316,6 @@ Proposal: write dates as 2027-02-01
 
 * Module `review-milestone-2`: forecast and scope proposal
 * Module `governance-acceptance`: acceptance, defect list and handover
-* Module `governance-estimation-hygiene`: where the ranges come from
+* Module `governance-milestones`: expected dates as ranges, estimate and commitment
 * Module `ai-result-verification`: the section "How I checked it" in the pull request
 * Module `scrum-github-projects`: the board and the page of the milestone
