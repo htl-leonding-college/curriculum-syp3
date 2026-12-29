@@ -266,7 +266,8 @@ def render(model: Curriculum, rows: list[dict]) -> str:
                 covers = ", ".join(row["covers"]) or "—"
                 lines += [
                     f". {row['question']} "
-                    f"[.covers]#({covers})#",
+                    # Doppelt, sonst paart sich ein '#12' der Frage mit dem ersten #.
+                    f"[.covers]##({covers})##",
                 ]
             lines += [""]
     return "\n".join(lines)

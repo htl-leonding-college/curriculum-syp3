@@ -223,6 +223,22 @@ def test_questions_carry_tags_from_the_model(repo: Repo, tmp_path: Path) -> None
     assert "What does a commit contain?" in rendered
 
 
+def test_hash_in_question_does_not_pair_with_covers(repo: Repo) -> None:
+    """Ein '#12' in der Frage darf die Markierung der Lernziele nicht zerlegen."""
+    repo.write_model([topic("git-basics", kind="praxis", lesson=1, status="ready")])
+    repo.write_module(
+        "git-basics",
+        index=GOOD_INDEX,
+        questions=GOOD_QUESTIONS.replace(
+            "What does a commit contain?", 'What does "Closes #12" do?'
+        ),
+    )
+    model = repo.model()
+    rendered = questions.render(model, questions.collect(model))
+    # Nur die doppelte Raute gewinnt gegen die einzelne in der Frage.
+    assert '. What does "Closes #12" do? [.covers]##(lo-1)##' in rendered
+
+
 def test_site_output_is_english(repo: Repo, tmp_path: Path) -> None:
     """Die Klasse spricht kein Deutsch — auf der Site darf keins stehen.
 
