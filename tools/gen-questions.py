@@ -222,10 +222,11 @@ def render(model: Curriculum, rows: list[dict]) -> str:
         "endif::[]",
         "",
         f"{len(rows)} questions from {len({r['topic'] for r in rows})} modules. "
-        f"This catalogue is the authoritative one for {subject} {year} from the "
-        "school year 2026/27 on; the existing "
-        "https://htl-leonding-college.github.io/fragenkatalog[question catalogue] "
-        "stays online as an archive.",
+        "The HTL-Quiz draws on this catalogue and on the "
+        "https://htl-leonding-college.github.io/fragenkatalog/[question catalogue "
+        "in German]; "
+        "it only asks about topics already covered in class, marked with ✓ on "
+        "the link:../index.html#_lessons[start page].",
         "",
     ]
     if not rows:

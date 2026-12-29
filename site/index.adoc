@@ -19,6 +19,21 @@ governance — Lastenheft, Pflichtenheft, Projektauftrag — are given alongside
 their English names, because that is what the forms and the diploma thesis
 still call them.
 
+== Preparing for the quiz
+
+The HTL-Quiz only asks about topics already covered in class, marked with ✓
+under <<_lessons>>. Its questions are based on two public catalogues, both with
+answers. Learn from both:
+
+* link:questions/index.html[Question catalogue of this curriculum] — in English,
+  can be filtered by topic
+* https://htl-leonding-college.github.io/fragenkatalog/#jahrgang-3[Fragenkatalog]
+  — in German; the third-year questions and the
+  https://htl-leonding-college.github.io/fragenkatalog/#voraussetzungen[prerequisites]
+
+The wording in the quiz can differ, so learn to explain the answer instead of
+memorising the sentence.
+
 == Structure of the subject
 
 plantuml::stoffstruktur.puml[format=svg,opts=inline]
@@ -44,9 +59,5 @@ include::ue-overview.adoc[leveloffset=+1]
 
 * link:slides/projektthemen.html[Project topics] — the six team projects, as
   slides
-* link:questions/index.html[Question catalogue] — authoritative for SYP year 3
-  from 2026/27 on
-* https://htl-leonding-college.github.io/fragenkatalog[Existing question
-  catalogue] — other subjects and years, kept as an archive
 * https://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/[Older project pages] —
   still reachable, unchanged
