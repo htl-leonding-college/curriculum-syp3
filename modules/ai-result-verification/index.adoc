@@ -19,6 +19,7 @@ endif::[]
 * [[lo-3]] Recognise typical faults of generated code in a diff
 * [[lo-4]] Send a result back so that the agent can correct it: scenario, observed, expected
 * [[lo-5]] Explain every part you take over, and record the check in the pull request
+* [[lo-6]] Explain how a team divides the review between machines and people, and why the risk decides
 
 == "Done" is a claim
 
@@ -266,11 +267,91 @@ Explained to another team member: the refusal, the line endings, the file name.
 
 The reviewer sees what was checked, and therefore also what was not.
 
+== Who reviews when agents write the code?
+
+The five questions take time. If agents deliver many changes a day, a team can no longer read
+every line with the same care. The team behind Claude Code has described how it works: by its
+own account, about 90 percent of the code is written by the agent. The team did not abolish
+the review. It gave most of the reading to machines and keeps people for the places where a
+fault would be expensive.
+
+.Several layers of checks, each one catches what the others miss (own, after the article by the Claude Code team)
+[plantuml,ai-review-layers,svg]
+----
+@startuml
+<style>
+element { BackgroundColor #EDF3FA; LineColor #7C93AD; FontColor #21303F }
+arrow { LineColor #5A6B7D; FontColor #21303F }
+.people { BackgroundColor #FAF0D9; LineColor #C9AE6E }
+</style>
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+start
+:**Before the pull request**
+the agent runs the checks and shows the output;
+:**Review by agents**
+faults and security, every finding is answered;
+:**Automated checks**
+build, tests, style;
+:**Approval by people**
+none, one or two, depending on the risk; <<people>>
+:**Merge queue**
+all checks again, together with the current main;
+:**Release in steps**
+first a few users, then all;
+:**Watch and undo**
+a fault is reverted within minutes;
+stop
+@enduml
+----
+
+How many people have to approve depends on the _risk tier_ (Risikostufe) of the change:
+
+[cols="1,3,2",options="header"]
+|===
+|Risk |Examples |Approval by people
+
+|low
+|documentation, texts, an addition that is still switched off
+|none, once all automated checks are green
+
+|medium
+|an ordinary change to the product
+|one person
+
+|high
+|the code where a fault does the most damage
+|two people
+|===
+
+* The change decides the tier, not its author. Some places always need a person, for example
+  login, payment and the files of the pipeline.
+* The approval of an agent never counts as the approval of a person.
+* Whoever gave the agent the task answers for the result, as if they had typed it.
+
+A _merge queue_ (Merge-Warteschlange) lets changes into `main` one after the other and runs
+all checks again for each, together with what is already in `main`. Two changes can be green
+on their own and still break `main` together.
+
+People keep the work that no check can do: decide whether something should be built at all,
+judge the architecture that others will copy, read the risky code and the evidence, and
+answer for the outcome.
+
+The team reports that from June to September 2026 more than twice as many pull requests were
+merged, while the share that had to be undone fell by more than 40 percent. These are figures
+of the manufacturer about its own product: a claim as well, not an independent study.
+
+*In your project* there is no low tier. You do not have the many automated checks and the
+release in steps that make it possible. Every change is read by a person, with the five
+questions.
+
 == Decisions
 
 * Nothing an agent produced is merged before the five questions are answered.
 * The scenarios of the specification are the measure, not the agent's report.
 * The check is recorded in the pull request, in a few lines.
+* Risk tiers and the merge queue are known as terms. In the project every change is read by a
+  person.
 * Explaining is practised in pairs and without a mark.
 * In the third year you read tests and judge what they prove. Writing tests, kinds of tests
   and code quality follow in the fourth year.
@@ -283,6 +364,7 @@ The reviewer sees what was checked, and therefore also what was not.
 * Accepting a diff that is too large to read. Ask for smaller steps instead.
 * Correcting a fault by hand and forgetting the specification. If the scenario was unclear,
   the next change gets it wrong again.
+* Counting the review of an agent as the approval of a person.
 * Ticking scenarios in the pull request that nobody ran. That is now *your* false claim.
 
 == Terminology
@@ -317,10 +399,24 @@ The reviewer sees what was checked, and therefore also what was not.
 
 |veraltet
 |deprecated
+
+|Risikostufe
+|risk tier
+
+|Freigabe
+|approval
+
+|Merge-Warteschlange
+|merge queue
+
+|rückgängig machen
+|undo, revert
 |===
 
 == Further reading
 
+* A. Osmani, M. Westlee Lunt, Q. Wang: _How the Claude Code team does code review_ (2026),
+  https://claude.dev/blog/solving-code-review-at-anthropic/
 * Anthropic: _Reduce hallucinations_,
   https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 * Spracklen et al.: _We Have a Package for You! A Comprehensive Analysis of Package

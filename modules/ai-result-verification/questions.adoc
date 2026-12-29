@@ -208,3 +208,48 @@ Points the answer must contain:
 * The reviewer sees what was not checked
 * Only checks that were really carried out
 ====
+
+== A team has agents write most of its code. How does it decide which changes a person has to approve?
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+By the risk of the change, not by its author. A change to the documentation can be merged
+without a person once all automated checks are green. An ordinary change to the product needs
+one person, the code where a fault does the most damage needs two. Places such as login,
+payment and the pipeline always need a person. The approval of an agent never counts as the
+approval of a person, and whoever gave the agent the task answers for the result.
+
+Without many automated checks and a quick way back there is no low tier. In our project a
+person therefore reads every change.
+
+Points the answer must contain:
+
+* The risk tier follows from the change: none, one or two people, with an example
+* An agent does not replace the approval of a person
+* The low tier needs automated checks and a quick way back
+====
+
+== Two pull requests are both green. After both are merged, `main` is broken. How can that happen, and what prevents it?
+
+covers: lo-6
+
+.Answer
+[%collapsible]
+====
+Each pull request was checked on its own, without the other one. For example, one renames a
+method and the other adds a new call with the old name. There does not have to be a merge
+conflict, because different lines are changed.
+
+A merge queue prevents it. It lets the changes in one after the other and runs all checks
+again for each, together with what is already in `main`. The second change turns red before
+it is merged.
+
+Points the answer must contain:
+
+* Each one was checked without the other
+* An example of two changes that do not fit together
+* Merge queue: all checks again with the current `main`, before the merge
+====

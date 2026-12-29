@@ -335,6 +335,13 @@ in the background (`claude agents` lists them). These are convenient — and
 they work only with Claude. The script works with any agent that has a print
 mode; try `AGENT=agy`.
 
+Such tools take over more and more of the graph. Boris Cherny, who created Claude Code, wrote
+in December 2026 that he does 95 percent of his work in _Projects_ instead of switching
+between many terminals. There you hand over the tasks in one conversation; Claude starts a
+session for each, in parallel, and shows which one is waiting for you. The nodes, the merge
+and the review are still there, you only no longer write the edges yourself. (Projects are a
+beta version and can change.)
+
 == Decisions
 
 * The graph is a shell script. Its edges are `&`, `wait`, the order of lines
@@ -389,6 +396,10 @@ mode; try `AGENT=agy`.
   https://git-scm.com/docs/git-worktree
 * Anthropic: _Run parallel sessions with worktrees_,
   https://code.claude.com/docs/en/worktrees
+* Anthropic: _Let Claude coordinate ongoing work with Projects_,
+  https://code.claude.com/docs/en/claude-projects
+* Boris Cherny: post on X, 23 December 2026,
+  https://x.com/bcherny/status/2135821783450460597
 * Feng et al.: _Graph Engineering in the Era of LLM Agents: From Individual
   Intelligence to System Intelligence_, arXiv:2608.21156 (2026),
   https://arxiv.org/abs/2608.21156

@@ -116,6 +116,10 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
 * **Testverzeichnis der 5AHITM** (`testvorbereitung.adoc`, ITP Lecture Notes, Clone in
   `~/ai-projekte/2627-5ahitm-itp-lecture-notes`) ist veröffentlicht.
 * **Später, eigener Change:** 4. Jg Qualitätssicherung, Design Patterns, Architekturen.
+  Zur Qualitätssicherung auch Code-Review mit Agenten: `REVIEW.md`, Befunde als Important, Nit
+  und Pre-existing, Begrenzung der Review-Runden, Vorfälle als Testfälle für den Reviewer.
+  Quelle: https://claude.dev/blog/solving-code-review-at-anthropic/; der Überblick steht seit
+  2026-12-29 in `ai-result-verification` (Entscheidung 1a).
 
 ---
 
