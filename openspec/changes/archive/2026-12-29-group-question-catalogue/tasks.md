@@ -41,7 +41,7 @@ Gepusht wird in jedem Repository erst nach ausdrücklicher Freigabe.
 - [x] 6.1 Export aller Fragen in der Verwaltung; geprüft im Browser
 - [x] 6.2 Fragen ohne öffentliche Quelle und veränderte Curriculum-Fragen beim Prüfen des Vorrats ablehnen; geprüft durch Tests und einen Probelauf mit echten Daten
 - [x] 6.3 Entwurf für den Katalog aus dem Export erzeugen; Tests decken den Filter nach Quelle, bereits übernommene Fragen und den Abbruch bei Bewertungsangaben ab
-- [ ] 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog übernehmen; geprüft durch die Fragen auf der Seite und eine leere Vorschlagsliste
+- [x] 6.4 Alle Fragen, die es nur im Quiz gibt, in den Katalog übernehmen; geprüft durch die Fragen auf der Seite und eine leere Vorschlagsliste
 
 ## 7. Curriculum anpassen (`curriculum-syp3`)
 

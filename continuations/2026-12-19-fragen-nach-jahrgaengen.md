@@ -1,35 +1,31 @@
-# Weiter mit: Fragenkatalog nach Jahrgängen, Quelle für das Quiz
+# Erledigt: Fragenkatalog nach Jahrgängen, Quelle für das Quiz
 
-Stand 2026-12-20. Der Stand davor und die Arbeitsweise stehen in
+Stand 2026-12-29. Der Stand davor und die Arbeitsweise stehen in
 `2026-12-18-ssh-tutorial-und-cicd.md`.
 
-## Worum es geht
+## Worum es ging
 
-Change `openspec/changes/group-question-catalogue` (Proposal, Design F1 bis F10, `zuordnung.md`).
+Change `group-question-catalogue`, archiviert als
+`openspec/changes/archive/2026-12-29-group-question-catalogue` (Proposal, Design F1 bis F10,
+`zuordnung.md`); die Anforderungen stehen jetzt in `openspec/specs/curriculum/fragenkatalog`.
 Der Fragenkatalog gliedert sich in Voraussetzungen, 3., 4. und 5. Jahrgang; das HTL-Quiz holt
-seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen, unverändert** (Entscheidung vom
+seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen** (Entscheidung vom
 2026-12-19): Die Schüler sollen alle Fragen lernen können, die Menge macht die Schwierigkeit.
 
-## Stand je Repository (2026-12-20)
+## Stand je Repository (2026-12-29)
 
 | Repository | Stand |
 |---|---|
-| `fragenkatalog` | online (`51d1fd1`) mit 165 Fragen, vier neuen Themen und dem Hinweis auf das Quiz |
-| `htl-quiz` | Pull Request 9 übernommen; Aufgabe 1.7 lokal auf `agent/question-sources-notes` abgehakt |
-| `curriculum-syp3` | bis `d1725ed` gepusht |
+| `fragenkatalog` | online (`8a3e2b7`) mit 196 Fragen, darunter die 31 aus dem Quiz mit anderer Aufgabe |
+| `htl-quiz` | `group-question-sources` archiviert (PR 11); Zuordnung der 31 Fragen in PR 12, wartet auf Merge |
+| `curriculum-syp3` | Change archiviert und gepusht |
 
-## Offen
+## Ergebnis
 
-Export vom 2026-12-20: 242 Fragen, alle freigegeben. Keine steht nur im Quiz (`candidates.py`: 0).
-
-- Von den 122 Quizfragen mit Quelle im Curriculum ist nur eine wörtlich gleich. Die anderen sind
-  älter als die Entscheidung „unverändert“: gleicher Inhalt, meist genauer oder als Beispiel
-  gestellt. `candidates.py` vergleicht den Text nicht.
-- Entscheidung 2026-12-20: Fragen mit einer anderen Aufgabe kommen in den Fragenkatalog, die nur
-  genauer gestellten bleiben. Der Hinweis im Katalog ist angepasst und online (`51d1fd1`).
-- Vergleich: Alle 121 lassen sich mit den Antworten im Curriculum lösen, 31 stellen eine andere
-  Aufgabe. Entwurf in `htl-quiz/.cache/publish-questions/` (`draft-wording.json`,
-  `fragen-entwurf-2.html`), noch nicht eingefügt, wartet auf die Durchsicht des Lehrenden.
+- Von den 122 Quizfragen mit Quelle im Curriculum ist nur eine wörtlich gleich. Alle lassen sich
+  mit den Antworten im Curriculum lösen. 31 stellen eine andere Aufgabe und stehen jetzt im
+  Fragenkatalog, die übrigen 90 sind nur genauer gestellt und bleiben (Nachtrag zu F9).
+- Der Hinweis im Katalog sagt, dass das Quiz manche Fragen genauer oder mit Beispiel stellt.
 - Falsche Nummer in der Quelle: `asciidoctor-basics-c4`, `-c5`, `-c6` gehören zu #3, #4, #5.
 
 ## Wichtig

@@ -131,6 +131,11 @@ Skript. Katalogfragen werden übersetzt; die Übersetzung prüft der Lehrende be
 *Alternative:* umformulieren und veröffentlichte Fragen sperren. War bereits gebaut und wurde am
 2026-12-19 vor der Veröffentlichung vom Lehrenden verworfen.
 
+*Nachtrag 2026-12-29:* 121 Quizfragen mit Quelle im Curriculum sind älter als diese Entscheidung
+und anders formuliert. Alle lassen sich mit den Antworten im Curriculum lösen. 31 davon stellen
+eine andere Aufgabe; sie stehen seit `8a3e2b7` im Fragenkatalog. Die übrigen 90 sind nur genauer
+oder mit einem Beispiel gestellt und bleiben so; der Hinweis im Katalog sagt das.
+
 ### F10 — Anforderungen an das Quiz stehen im Quiz-Repository
 
 Diese Spec regelt, was zwischen Katalog und Quiz gilt. Export und Prüfung kommen
