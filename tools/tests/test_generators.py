@@ -239,6 +239,21 @@ def test_hash_in_question_does_not_pair_with_covers(repo: Repo) -> None:
     assert '. What does "Closes #12" do? [.covers]##(lo-1)##' in rendered
 
 
+def test_filter_table_renders_code_and_escapes_html(repo: Repo) -> None:
+    """Die Tabelle ist rohes HTML — Backticks und '<' muss der Generator umsetzen."""
+    repo.write_model([topic("git-basics", kind="praxis", lesson=1, status="ready")])
+    repo.write_module(
+        "git-basics",
+        index=GOOD_INDEX,
+        questions=GOOD_QUESTIONS.replace(
+            "What does a commit contain?", "What does `git add <file>` do?"
+        ),
+    )
+    model = repo.model()
+    rendered = questions.render(model, questions.collect(model))
+    assert "<td>What does <code>git add &lt;file&gt;</code> do?</td>" in rendered
+
+
 def test_site_output_is_english(repo: Repo, tmp_path: Path) -> None:
     """Die Klasse spricht kein Deutsch — auf der Site darf keins stehen.
 

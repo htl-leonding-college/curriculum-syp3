@@ -8,7 +8,9 @@ Jahrgang, Thema — stammen aus dem Modell und stehen nicht im Fragentext.
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -110,6 +112,11 @@ def _value_labels(model: Curriculum) -> dict[str, dict[str, str]]:
     }
 
 
+def _inline_html(text: str) -> str:
+    """Frage als HTML: die Tabelle ist ein Passthrough, Asciidoctor rührt sie nicht an."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False))
+
+
 def _filter_ui(rows: list[dict], labels: dict[str, dict[str, str]]) -> str:
     """Auswahlfelder und Tabelle als HTML — die Merkmale sind Datenattribute."""
     options = {
@@ -134,7 +141,7 @@ def _filter_ui(rows: list[dict], labels: dict[str, dict[str, str]]) -> str:
             attrs=" ".join(f'data-{field}="{row[field]}"' for field in FILTER_FIELDS),
             lesson=row["slot"],
             topic_title=row["topic_title"],
-            question=row["question"],
+            question=_inline_html(row["question"]),
             covers=", ".join(row["covers"]) or "—",
         )
         for row in rows
