@@ -17,7 +17,7 @@ seine Fragen von dort. Das Quiz stellt **nur öffentliche Fragen** (Entscheidung
 | Repository | Stand |
 |---|---|
 | `fragenkatalog` | online (`8a3e2b7`) mit 196 Fragen, darunter die 31 aus dem Quiz mit anderer Aufgabe |
-| `htl-quiz` | `group-question-sources` archiviert (PR 11); Zuordnung der 31 Fragen in PR 12, wartet auf Merge |
+| `htl-quiz` | `group-question-sources` archiviert (PR 11); Zuordnung der 31 Fragen übernommen (PR 12) |
 | `curriculum-syp3` | Change archiviert und gepusht |
 
 ## Ergebnis
