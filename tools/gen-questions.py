@@ -117,7 +117,31 @@ def _inline_html(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False))
 
 
-def _filter_ui(rows: list[dict], labels: dict[str, dict[str, str]]) -> str:
+def _outcome_texts(model: Curriculum, rows: list[dict]) -> dict[tuple[str, str], str]:
+    """Text je Lernziel, ohne AsciiDoc-Zeichen: er steht im title-Attribut."""
+    used = {row["topic"] for row in rows}
+    return {
+        (topic.id, outcome.id): re.sub(r"`|\b_|_\b", "", outcome.text)
+        for topic in model.topics
+        if topic.id in used and topic.index_path.is_file()
+        for outcome in adoc.read(topic.index_path).outcomes()
+    }
+
+
+def _covers_html(row: dict, outcomes: dict[tuple[str, str], str]) -> str:
+    """Lernziele als Links ins Modul; der Tooltip zeigt den Wortlaut."""
+    return ", ".join(
+        f'<a href="../modules/{row["topic"]}/index.html#{ref}" '
+        f'title="{html.escape(outcomes.get((row["topic"], ref), ""))}">{ref}</a>'
+        for ref in row["covers"]
+    ) or "—"
+
+
+def _filter_ui(
+    rows: list[dict],
+    labels: dict[str, dict[str, str]],
+    outcomes: dict[tuple[str, str], str],
+) -> str:
     """Auswahlfelder und Tabelle als HTML — die Merkmale sind Datenattribute."""
     options = {
         field: sorted({str(row[field]) for row in rows}) for field in FILTER_FIELDS
@@ -142,7 +166,7 @@ def _filter_ui(rows: list[dict], labels: dict[str, dict[str, str]]) -> str:
             lesson=row["slot"],
             topic_title=row["topic_title"],
             question=_inline_html(row["question"]),
-            covers=", ".join(row["covers"]) or "—",
+            covers=_covers_html(row, outcomes),
         )
         for row in rows
     )
@@ -213,6 +237,7 @@ def render(model: Curriculum, rows: list[dict]) -> str:
     titles = {block.id: block.title for block in model.blocks}
     subject = model.meta.get("gegenstand", "SYP")
     year = year_label(model.meta)
+    outcomes = _outcome_texts(model, rows)
     lines = [
         f"= Question catalogue — {subject}, {year}".rstrip(", "),
         ":toc: left",
@@ -235,6 +260,10 @@ def render(model: Curriculum, rows: list[dict]) -> str:
         "it only asks about topics already covered in class, marked with ✓ on "
         "the link:../index.html#_lessons[start page].",
         "",
+        "The label after a question, for example _lo-2_, names the learning outcome "
+        "it checks: _lo_ stands for learning outcome, the number is its position in "
+        "the list at the top of the module. Click the label to go there.",
+        "",
     ]
     if not rows:
         lines += ["No questions yet — every module carries its own.", ""]
@@ -246,7 +275,7 @@ def render(model: Curriculum, rows: list[dict]) -> str:
             "attributes come from `curriculum.yaml`, not from the text of the "
             "question.",
             "",
-            _filter_ui(rows, _value_labels(model)),
+            _filter_ui(rows, _value_labels(model), outcomes),
             "",
         ]
 
@@ -270,11 +299,11 @@ def render(model: Curriculum, rows: list[dict]) -> str:
                 "",
             ]
             for row in topic_rows:
-                covers = ", ".join(row["covers"]) or "—"
+                covers = _covers_html(row, outcomes)
                 lines += [
                     f". {row['question']} "
                     # Doppelt, sonst paart sich ein '#12' der Frage mit dem ersten #.
-                    f"[.covers]##({covers})##",
+                    f"[.covers]##(+++{covers}+++)##",
                 ]
             lines += [""]
     return "\n".join(lines)

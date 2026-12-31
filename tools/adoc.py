@@ -8,7 +8,7 @@ Zeilennummer nennen kann.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 ATTRIBUTE_RE = re.compile(r"^:([A-Za-z0-9_-]+):\s*(.*?)\s*$")
@@ -92,6 +92,10 @@ class Document:
             match = OUTCOME_RE.match(line)
             if match:
                 found.append(Outcome(id=match.group(1), text=match.group(2), line=offset))
+            elif found and line.startswith(" ") and line.strip():
+                # Eingerückte Folgezeile: gehört zum Lernziel darüber.
+                last = found[-1]
+                found[-1] = replace(last, text=f"{last.text} {line.strip()}")
         return tuple(found)
 
     def questions(self) -> tuple[Question, ...]:

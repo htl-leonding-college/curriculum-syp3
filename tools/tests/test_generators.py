@@ -236,7 +236,28 @@ def test_hash_in_question_does_not_pair_with_covers(repo: Repo) -> None:
     model = repo.model()
     rendered = questions.render(model, questions.collect(model))
     # Nur die doppelte Raute gewinnt gegen die einzelne in der Frage.
-    assert '. What does "Closes #12" do? [.covers]##(lo-1)##' in rendered
+    assert '. What does "Closes #12" do? [.covers]##(+++<a ' in rendered
+
+
+def test_covers_link_to_the_learning_outcome(repo: Repo) -> None:
+    """Das Kürzel führt ins Modul, der Tooltip zeigt das ganze Lernziel."""
+    repo.write_model([topic("git-basics", kind="praxis", lesson=1, status="ready")])
+    repo.write_module(
+        "git-basics",
+        index=GOOD_INDEX.replace(
+            "Record a change as a commit",
+            'Use `git commit` and say what "done"\n      _really_ means',
+        ),
+        questions=GOOD_QUESTIONS,
+    )
+    model = repo.model()
+    rendered = questions.render(model, questions.collect(model))
+    link = (
+        '<a href="../modules/git-basics/index.html#lo-1" '
+        'title="Use git commit and say what &quot;done&quot; really means">lo-1</a>'
+    )
+    # Einmal in der Tabelle, einmal in der Liste.
+    assert rendered.count(link) == 2
 
 
 def test_filter_table_renders_code_and_escapes_html(repo: Repo) -> None:
