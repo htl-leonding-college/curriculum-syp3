@@ -22,7 +22,7 @@ endif::[]
 
 Every process model (Vorgehensmodell), from the 1970s to this morning, runs the same loop:
 
-.The invariant pattern behind every process model (own)
+.The invariant pattern behind every process model, rendered with Gemini (own)
 image::invariant-pattern.jpg["A loop of six steps: 1. clarify the goal, 2. bound the scope, 3. state the requirement precisely, 4. build, 5. verify, 6. take the change under control, then back to step 1. No model skips a step; the models differ only in how often they go round and how long errors survive before anybody notices",900]
 
 What differs is not the steps. It is *how often you go round* — and therefore how

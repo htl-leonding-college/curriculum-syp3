@@ -22,9 +22,8 @@ mean, and which tempo fits.
 [%collapsible]
 ====
 The interesting one is the payroll system: verification is external (an audit),
-being wrong is expensive and visible, so the loop stays long even though the
-technology would allow a short one. Tempo follows the cost of error, not the
-tooling.
+and being wrong is expensive and visible. So the team verifies more in each pass,
+but keeps the loop short.
 ====
 
 == Find the loop in Kanban
