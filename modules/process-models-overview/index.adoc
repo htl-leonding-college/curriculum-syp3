@@ -17,20 +17,13 @@ endif::[]
 * [[lo-1]] Name the invariant pattern behind every process model
 * [[lo-2]] Place waterfall, Scrum and spec-driven development by their tempo
 * [[lo-3]] Explain why the choice of process model does not touch governance
-* [[lo-4]] Choose a suitable tempo for a given situation and justify it
 
 == One pattern
 
 Every process model (Vorgehensmodell), from the 1970s to this morning, runs the same loop:
 
-----
-clarify the goal
-  -> bound the scope
-    -> state the requirement precisely
-      -> build
-        -> verify
-          -> take the change in under control
-----
+.The invariant pattern behind every process model (own)
+image::invariant-pattern.jpg["A loop of six steps: 1. clarify the goal, 2. bound the scope, 3. state the requirement precisely, 4. build, 5. verify, 6. take the change under control, then back to step 1. No model skips a step; the models differ only in how often they go round and how long errors survive before anybody notices",900]
 
 What differs is not the steps. It is *how often you go round* — and therefore how
 expensive it is to be wrong.
@@ -96,14 +89,16 @@ the school, the client or the examiner sees — which is why it can be done at a
 
 == Choosing a tempo
 
-* The consequences of being wrong are irreversible and expensive (a bridge, a
-  medical device, a payment run) — go slower, verify more before building.
-* The requirements are known and stable, the domain is understood — a long loop
-  wastes nothing.
+* Being wrong is expensive or irreversible (a medical device, a payment run) —
+  keep the loop short and verify more in each pass. Release only when everything
+  has been checked.
+* An authority has to approve the project — every change has its own small spec,
+  a review and a history. That is the documentation the approval needs.
 * You are exploring, the requirement becomes clear by trying — the shortest loop
   you can verify.
 
-Nobody picks a model for their whole life. They pick a tempo for a situation.
+The cost of an error decides how much you verify, not how long you wait before
+you verify.
 
 == Decisions
 

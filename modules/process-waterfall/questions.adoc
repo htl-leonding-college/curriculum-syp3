@@ -89,32 +89,9 @@ Points the answer must contain:
 * Passing verification does not imply passing validation
 ====
 
-== When does a sequential model fit, and what is its main risk?
-
-covers: lo-4
-
-.Answer
-[%collapsible]
-====
-It fits when the requirements are known and stable, when an external body checks
-documents (medical devices, rail, public administration), or when a fixed price
-is agreed for a fixed scope. In those cases a long loop wastes little, and the
-documents the model produces are needed anyway.
-
-The main risk is the length of the loop: the client sees the working system for
-the first time at the acceptance test, often months after the requirements were
-written. If the requirements were wrong, everything built on them has to be
-redone.
-
-Points the answer must contain:
-
-* Stable, completely describable requirements, or documents required externally
-* Risk: feedback from the client comes very late
-====
-
 == What is hybrid project management?
 
-covers: lo-5
+covers: lo-4
 
 .Answer
 [%collapsible]

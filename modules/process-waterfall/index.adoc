@@ -17,8 +17,7 @@ endif::[]
 * [[lo-1]] Name the phases of the waterfall model and describe how a phase hands over to the next
 * [[lo-2]] Explain the V-model: which test level checks which specification or design level
 * [[lo-3]] Distinguish validation from verification
-* [[lo-4]] Judge when a sequential model fits a project and name its main risk
-* [[lo-5]] Explain hybrid project management: the V-model steers the project, Scrum steers the work
+* [[lo-4]] Explain hybrid project management: the V-model steers the project, Scrum steers the work
 
 == Kinds of process models
 
@@ -184,12 +183,11 @@ This is the picture of governance from module `process-models-overview`, with
 the governance drawn as a V. It is also how this course works: charter and
 milestones are fixed, the team works in short loops beneath them.
 
-== When a sequential model fits
+== Where you still meet it
 
-* The requirements are known, stable and can be written down completely.
-* Being wrong is expensive or dangerous, and an external body checks documents
-  (medical devices, rail, public administration).
-* The contract is a fixed price for a fixed scope.
+You still meet sequential models where a contract fixes price and scope in
+advance, or where an organisation approves documents phase by phase. The team
+can still work in short loops underneath, see <<_hybrid_project_management>>.
 
 Its main risk is the long loop: the client sees the system for the first time at
 the acceptance test, months after the requirements were written.

@@ -170,35 +170,3 @@ Points the answer must contain:
 * Out of writing code, into specifying precisely and verifying the result
 * A months-long loop invests effort where it is now least needed
 ====
-
-== When would you still choose a long loop?
-
-covers: lo-4
-
-.Answer
-[%collapsible]
-====
-When *being wrong is irreversible or very expensive*, and when *the requirements
-are actually known*.
-
-* A bridge, a medical device, a payment run, an aircraft component: you cannot
-  iterate into correctness after deployment, so verification has to happen before
-  building, in detail, and once.
-* A regulated environment where the specification is part of the approval: the
-  document is a legal artefact, not only a working aid.
-* A well-understood domain with stable requirements — the twentieth payroll
-  system for the same rules. A long loop wastes nothing here, because there is
-  little to learn by trying.
-
-The decision is *per situation, not per person and not per company*. The same
-team can run a long loop for the part that touches money and a short one for the
-reporting view next to it. What makes the choice defensible is naming the
-consequence of being wrong: if it is cheap and reversible, iterate; if it is
-neither, verify first.
-
-Points the answer must contain:
-
-* Irreversible or expensive consequences, stable and well-understood
-  requirements, regulated environments
-* The choice is per situation, not per person
-====

@@ -27,20 +27,29 @@ technology would allow a short one. Tempo follows the cost of error, not the
 tooling.
 ====
 
-== Find the loop in a model you were not taught here
+== Find the loop in Kanban
 
 kind: drill
 
-Look up Kanban or the spiral model and identify the six steps of the invariant
-pattern in it.
+Look up Kanban and identify the six steps of the invariant pattern in it.
 
 .Solution
 [%collapsible]
 ====
-They are always there. Kanban's "definition of done" is the verification step,
-its WIP limit bounds the scope, and the pull signal controls when a change is
-taken in. Being able to find the pattern in an unfamiliar model is the point of
-learning it as a pattern.
+. *Clarify the goal:* the team and the client decide which card is worth doing
+  next.
+. *Bound the scope:* one card is one small piece of work, and the WIP limit says
+  how many cards may be in progress at the same time.
+. *State the requirement precisely:* the card says what is wanted and when it is
+  done.
+. *Build:* the card is in the column "In progress".
+. *Verify:* the card is in the column "Review" or "Test" and has to meet the
+  definition of done.
+. *Take the change under control:* only a checked card moves to "Done"; then the
+  team pulls the next one.
+
+Kanban has no sprints. Each card goes round the loop on its own, as soon as
+there is a free place on the board.
 ====
 
 == Justify the tempo for your project
