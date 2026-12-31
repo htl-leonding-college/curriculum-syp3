@@ -111,8 +111,9 @@ den Pfeilen. Die Website der Demo sagt beim Pfeil zur Registry noch „docker pu
   Fehlermeldungen sind mit `kubectl` 1.32.2 auf einem k3s-Testcluster ausprobiert, nicht
   mit minikube selbst (zu wenig Speicher auf der VM): `minikube start`, `stop`,
   `service`, `image load` einmal auf einem Laptop nachspielen. Für den 4. Jg:
-  `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s`. In `taught.yaml` steht nur
-  `minikube-basics` (01.12.).
+  `2024-lab-minikube-pvc` und `demo-quarkus-webapp-postgres-k8s`. `minikube-basics` ist seit
+  31.12. nicht mehr in `taught.yaml`: am 01.12. nur kurz erwähnt, erst nach der Lektion
+  wieder eintragen.
 * **Testverzeichnis der 5AHITM** (`testvorbereitung.adoc`, ITP Lecture Notes, Clone in
   `~/ai-projekte/2627-5ahitm-itp-lecture-notes`) ist veröffentlicht.
 * **Später, eigener Change:** 4. Jg Qualitätssicherung, Design Patterns, Architekturen.
