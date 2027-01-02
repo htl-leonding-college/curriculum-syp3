@@ -62,7 +62,13 @@ independently, so a milestone does not wait for unrelated work.
 
 kind: project
 
-Propose, implement and archive the first change of your own project, and record
-the archived change as the evidence for your first milestone.
+. Propose the first change of your own project and open it as a pull request.
+  *Stop here:* nobody writes code yet.
+. Implement the change only after it has been reviewed and approved.
+. Archive it in the pull request of the implementation, so that code and archive
+  reach `main` together. The archived change is evidence for your first
+  milestone.
+
+In class, steps 2 and 3 follow in later lessons.
 
 // Aufgabe am eigenen Projekt — keine Musterlösung.
