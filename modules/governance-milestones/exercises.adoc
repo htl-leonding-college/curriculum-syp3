@@ -132,8 +132,8 @@ kind: project
 . Make sure one falls at least four weeks before your final deadline.
 . Start the trend record: for each milestone, note today's expected date. Repeat
   at every review, in the same file.
-. Agree the plan with your client or teacher, and record it in the charter or
-  next to it.
+. Agree the plan with your client or teacher, and record it in the GitHub
+  milestones of your repository. The frozen charter is not edited any more.
 
 Step 5 costs four lines per review and is the only part of this module that
 produces information you cannot get any other way.

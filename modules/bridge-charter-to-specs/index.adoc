@@ -45,7 +45,7 @@ where the living version of that field is kept.
 |a scenario is an acceptance condition in miniature
 
 |Meilenstein + Termin / milestone
-|a change archived by that date
+|one or more changes archived by that date
 |the evidence is a state of the repository, not a claim
 
 |Verantwortlich / responsible
@@ -84,8 +84,9 @@ acceptance, not in every scenario.
 
 == Milestones without status reports
 
-A milestone is "change X archived by date Y". That makes progress a fact about
-the repository:
+A milestone is "these changes are archived by date Y". It usually needs several
+changes, and each change belongs to one milestone. That makes progress a fact
+about the repository:
 
 [source,bash]
 ----
@@ -102,7 +103,10 @@ a school team ever gets.
 
 * Every charter objective maps to at least one capability under
   `openspec/specs/`.
-* Every milestone names the change that must be archived for it, and its date.
+* Every milestone names the changes that must be archived for it, and its date.
+* The charter keeps the milestones and their dates. Which changes belong to a
+  milestone is recorded in the GitHub milestones of the repository, one issue per
+  change.
 * Responsibility is per change; shared ownership of everything means nobody is
   responsible for anything.
 * Progress is read from the repository, not reported in prose.
@@ -111,7 +115,7 @@ a school team ever gets.
 
 * Copying the charter text into the specs. Then you maintain two versions of the
   same sentence and they diverge.
-* Milestones without a named change. "Frontend ready" cannot be archived.
+* Milestones without named changes. "Frontend ready" cannot be archived.
 * Specs that grow past the charter without anyone noticing. The gap should be a
   decision, taken visibly, not a drift.
 * Treating `openspec list` as bookkeeping. It is the status report — that is why

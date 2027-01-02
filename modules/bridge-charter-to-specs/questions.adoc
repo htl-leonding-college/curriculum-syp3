@@ -41,7 +41,7 @@ The charter is not replaced. Each field has a place in the repository where the
 |a scenario is an acceptance condition in miniature
 
 |Meilenstein + Termin / milestone
-|a change archived by that date
+|one or more changes archived by that date
 |the evidence is a state of the repository, not a claim
 
 |Verantwortlich / responsible
@@ -63,7 +63,7 @@ Points the answer must contain:
 * Initial situation to `config.yaml` context, objectives to the set of specs
 * Research objective to proposal Why, planned deliverable to requirements and
   scenarios
-* Milestone to an archived change, responsibility to change ownership plus git
+* Milestone to archived changes, responsibility to change ownership plus git
   history
 ====
 
@@ -112,7 +112,7 @@ Points the answer must contain:
 * One capability per objective, not one per feature idea
 ====
 
-== Why is "change archived by date" a better milestone than a status report?
+== Why is "changes archived by date" a better milestone than a status report?
 
 covers: lo-3
 
@@ -131,8 +131,8 @@ feeling, and two people writing that sentence about the same project can mean
 very different states.
 
 There is a second effect that only shows up at the review. Because the milestone
-is a specific archived change, the review can compare *estimate against reality*
-— how long the team thought this change would take against when it was actually
+names specific changes, the review can compare *estimate against reality* — how
+long the team thought each change would take against when it was actually
 archived. That comparison is the only calibration data a school team gets, and it
 requires both numbers to refer to the same, unambiguous thing.
 

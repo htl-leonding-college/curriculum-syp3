@@ -46,7 +46,12 @@ still a wish.
 
 kind: project
 
-For each milestone in your charter, name the change that must be archived and by
-when, and record it in the milestone plan.
+Your charter is approved and frozen (tag `baseline-v1`). Its milestones and dates
+are the yardstick and are not edited any more.
+
+For each milestone, name the changes (each with its delta specs) that must be
+archived by its date. A milestone usually needs several changes. Record this in
+the GitHub milestones of your repository: same names and dates as in the charter,
+one issue per change, attached to its milestone.
 
 // Aufgabe am eigenen Projekt — keine Musterlösung.
